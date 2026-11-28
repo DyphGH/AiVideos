@@ -7,19 +7,14 @@
 - Depois de mudar `remotion/art-src/*.js`, correr `sh build-art.sh` para regenerar `remotion/src/art.js`.
 - Regras de conteúdo (hook, retenção, duração) estão na memória do utilizador (`/topics/shorts-regras.md`).
 
-## Regra de publicação Hit0Ms (pedida pelo Daniel a 26/11/2026 — sobrepõe-se a pub.ig e às horas dos pedidos)
-- No máximo **2 vídeos Hit0Ms por dia**: um às **12:00** e outro às **18:00** (Lisboa).
-- Instagram: o das **12:00** sai como **REEL normal** (aparece aos seguidores); o das **18:00** sai como **TRIAL_REEL** (só não-seguidores).
-- Facebook (REEL), TikTok e YouTube: **os dois saem normais** nas duas horas.
-- Story com link (+30 min): só para o reel normal das 12:00 (o trial não aparece aos seguidores, não faz sentido mandá-los lá).
-- Se um pedido Hit0Ms vier para outra hora (ex.: 15:00), agenda-o na vaga livre (12:00 ou 18:00) desse dia ou do dia seguinte e diz isso na nota.
-- Os desafios em imagem do Facebook não contam para este limite.
-
-## Agentes (pedido do Daniel a 26/11/2026)
-- As instruções das tarefas agendadas estão em `agentes/` (`agentes-da-manha.txt` às 06:00, `oficina.txt` de hora a hora). Para mudar o comportamento, muda estes ficheiros (as tarefas leem-nos do GitHub em cada ronda).
-- Por dia, sozinhos: 2 Hit0Ms (12:00 e 18:00) prontos a aprovar + 1 guião 2 Factos verificado à espera da voz. Nada sai sem o Daniel carregar em ✓ Aprovar no Estúdio (estado "pronto" → "aprovado"/"agendado").
-- Pesquisa: contas do nicho (lista em estado/agentes.espiar, editável na página) + as contas dele. Na 2 Factos nunca repetir um tema que ele já fez.
-- Hit0Ms tem dois formatos: "queda" (`hit0ms/engine/vNN`) e "aprox" (`hit0ms/aprox`, ver README — agulha → balão e afins).
-- Legendas da 2 Factos: sempre sincronizadas com a voz via `factos-canvas/align3.py` (o engine.html usa os tempos de cada bloco). Nunca dividir a linha em partes iguais.
-- Primeira hora de cada vídeo: `agentes/primeira-hora.txt` (2 tarefas: 12:25/18:25/23:25 e 12:50/18:50/22:50). Respondem a todos os comentários do vídeo que saiu há menos de 65 min.
-- Poupar limite (pedido do Daniel a 28/11): Oficina só de 2 em 2 horas (9h–23h, horas ímpares) e termina logo se não houver trabalho; agentes da manhã com no máximo 6 pesquisas web e 12 ideias.
+## Rotina diária (pedido do Daniel a 28/11/2026 — substitui as regras anteriores de publicação e agentes)
+- Só existe UMA tarefa de trabalho: às **09:00** (`agentes/manha-09h.txt`). Vê o que está a dar certo e:
+  - 3 posts em imagem (desafios) no **Facebook da Hit0Ms** às **12:00, 15:00 e 18:00**;
+  - vídeo **Hit0Ms às 12:00** + story com link às 12:30;
+  - vídeo **Hit0Ms às 18:00** + story com link às 18:30 (por ter story, sai como REEL normal no IG);
+  - guião da **2 Factos para as 12:30** (só a ideia/guião; o Daniel gera a voz e manda o MP3 numa conversa, e aí faz-se o vídeo).
+  - Hit0Ms: Instagram REEL + Facebook REEL + TikTok + YouTube. 2 Factos: Instagram TRIAL_REEL + Facebook REEL + TikTok + YouTube + story com link (+30 min).
+- Comentários: só na **primeira hora de cada vídeo**, a cada ~25 min (`agentes/primeira-hora.txt`; tarefas às 12:25, 12:50, 13:20, 18:25, 18:50, modelo Haiku).
+- Não há Oficina nem rondas extra (poupar limite). As tarefas leem as instruções do GitHub em cada execução: para mudar o comportamento, muda os ficheiros em `agentes/`.
+- Hit0Ms tem dois formatos: "queda" (`hit0ms/engine/vNN`) e "aprox" 3D (`hit0ms/aprox`, ver README).
+- Legendas da 2 Factos: sempre sincronizadas com a voz via `factos-canvas/align3.py`. Nunca dividir a linha em partes iguais.
