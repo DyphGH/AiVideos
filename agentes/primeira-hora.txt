@@ -1,5 +1,5 @@
 PRIMEIRA HORA DE CADA VÍDEO — Porta-voz rápido (pedido do Daniel a 28/11/2026). Responde em PT-PT nas mensagens ao Daniel.
-Corre de 10 em 10 minutos nas horas em que saem vídeos. Objetivo: na primeira hora depois de um vídeo sair, responder a TODOS os comentários desse vídeo (o algoritmo dá mais alcance a vídeos com conversa logo no início). Gasta o mínimo: se não houver vídeo na primeira hora, termina logo, sem mensagem.
+Corre 2 vezes por vídeo (~25 e ~50 min depois de sair: 12:25, 12:50, 18:25, 18:50, 22:50, 23:25) — para poupar limite. Objetivo: na primeira hora depois de um vídeo sair, responder a TODOS os comentários desse vídeo (o algoritmo dá mais alcance a vídeos com conversa logo no início). Gasta o mínimo: se não houver vídeo na primeira hora, termina logo, sem mensagem.
 
 1) HÁ VÍDEO NA PRIMEIRA HORA? Vê a hora de Lisboa. Com o Metricool getScheduledPosts (blogId 8123515 = Hit0Ms e 8058431 = 2 Factos, timezone Europe/Lisbon, de agora-70 min até agora) procura posts de VÍDEO (media .mp4, não stories nem imagens) com publicationDate entre agora-65 min e agora-3 min e com pelo menos uma rede PUBLISHED. Se não houver nenhum, termina já (sem ler mais nada, sem mensagem).
    Para cada vídeo encontrado guarda: conta, hora de publicação e os links públicos por rede (publicUrl de instagram, tiktok, youtube).
