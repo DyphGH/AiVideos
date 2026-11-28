@@ -5,7 +5,13 @@ CONTAS
 - 2 Factos: Metricool blogId 8058431. Português do Brasil, público com muitas crianças, voz "Gabriel" que o Daniel gera no ElevenLabs.
 Repositório GitHub DyphGH/AiVideos (clona com --depth 1; lê o CLAUDE.md). Tudo o que criares: commit + push para main (git -c user.name=Daniel -c user.email=<email da conta do utilizador>, linhas de atribuição habituais). MP4/imagens entram no repo só para ter URL público (raw.githubusercontent.com/DyphGH/AiVideos/<SHA>/…) para o Metricool.
 
-1) O QUE ESTÁ A DAR CERTO (rápido): Windsor.ai get_data (sem force_refresh), últimos 7 dias, instagram + tiktok_organic das duas contas e facebook_organic da Hit0Ms: views/likes/comentários por vídeo e por post de imagem. Tira 3 conclusões curtas (que objetos/temas/formatos e que tipo de desafio em imagem rendem mais) e usa-as nas escolhas abaixo. Evita repetir objetos/temas já feitos (vê hit0ms/engine/v*/config.js, hit0ms/aprox/v*, fb/hit0ms/, roteiros/ só pelos nomes).
+0) PRIMEIRO VÊ O QUE JÁ ESTÁ AGENDADO PARA HOJE (antes de tudo, para poupar limite): Metricool getScheduledPosts para hoje (00:00–23:59 Lisboa, timezone Europe/Lisbon) nos blogIds 8123515 (Hit0Ms) e 8058431 (2 Factos). Para cada vaga, se já houver um post agendado ou publicado à volta dessa hora (±1 h), SALTA esse ponto:
+   - FB Hit0Ms 12:00 / 15:00 / 18:00 (posts de imagem, só facebook) → salta cada imagem que já exista;
+   - vídeo Hit0Ms 12:00 (+ story 12:30) → salta o ponto 3 (e a story, se já existir);
+   - vídeo Hit0Ms 18:00 (+ story 18:30) → salta o ponto 4;
+   - 2 Factos 12:30 (ou qualquer vídeo 2 Factos já agendado para hoje) → salta o ponto 5.
+   Se tudo já estiver feito, NÃO faças mais nada (nem análise) e manda só: "✅ Hoje já está tudo agendado: <lista curta>". Se só faltar parte, faz só essa parte e na mensagem final diz o que já estava agendado.
+1) O QUE ESTÁ A DAR CERTO (rápido, só se houver alguma coisa para fazer): Windsor.ai get_data (sem force_refresh), últimos 7 dias, instagram + tiktok_organic das duas contas e facebook_organic da Hit0Ms: views/likes/comentários por vídeo e por post de imagem. Tira 3 conclusões curtas (que objetos/temas/formatos e que tipo de desafio em imagem rendem mais) e usa-as nas escolhas abaixo. Evita repetir objetos/temas já feitos (vê hit0ms/engine/v*/config.js, hit0ms/aprox/v*, fb/hit0ms/, roteiros/ só pelos nomes).
 
 2) 3 POSTS EM IMAGEM — Facebook da Hit0Ms às 12:00, 15:00 e 18:00 (Lisboa): desafios (contar triângulos/quadrados/círculos, encontra o diferente, ilusões, contagem…) no estilo dos anteriores (fb/hit0ms/engine). Imagem 1080x1350, @hit0ms visível. Conta a resposta de novo de forma independente para confirmar que está certa. Agenda cada um no Metricool: providers [facebook], facebookData {type:"POST"}, legenda em inglês + firstCommentText com uma dica.
 
