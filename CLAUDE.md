@@ -21,3 +21,4 @@
 - Pesquisa: contas do nicho (lista em estado/agentes.espiar, editável na página) + as contas dele. Na 2 Factos nunca repetir um tema que ele já fez.
 - Hit0Ms tem dois formatos: "queda" (`hit0ms/engine/vNN`) e "aprox" (`hit0ms/aprox`, ver README — agulha → balão e afins).
 - Legendas da 2 Factos: sempre sincronizadas com a voz via `factos-canvas/align3.py` (o engine.html usa os tempos de cada bloco). Nunca dividir a linha em partes iguais.
+- Primeira hora de cada vídeo: `agentes/primeira-hora.txt` (6 tarefas agendadas, minutos :04/:14/:24/:34/:44/:54 às 12h, 13h, 18h, 22h e 23h — o mínimo de cada tarefa é 1 hora, por isso são 6). Respondem a todos os comentários do vídeo que saiu há menos de 65 min.
