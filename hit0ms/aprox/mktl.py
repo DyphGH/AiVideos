@@ -2,10 +2,17 @@
 # Cada tentativa: aproximação (fica mais rápida a cada nível) → 0ms (toque, congelado 1 frame) → rebenta (hold) → rewind.
 import json,sys
 d=sys.argv[1];secs=[float(x) for x in sys.argv[2:]] or [2.2,1.6,1.15,0.8]
-FPS=30;HOLD=26;RW=10;att=[];f=0
+# Regra do Daniel (29/11/2026): vídeos da Hit0Ms SEMPRE com 10 s certos (300 frames).
+# As aproximações são escaladas (mantendo a proporção entre níveis) para caber; o resto vai para o hold.
+FPS=30;HOLD=26;RW=10;TARGET=10*FPS;att=[];f=0
+appr=[round(s*FPS) for s in secs];room=TARGET-len(secs)*(HOLD+RW)
+if sum(appr)>room:
+    k=room/sum(appr);appr=[max(12,round(x*k)) for x in appr]
+holds=[HOLD]*len(secs);extra=TARGET-sum(appr)-len(secs)*(HOLD+RW)
+for i in range(len(secs)):holds[i]+=extra//len(secs)+(1 if i<extra%len(secs) else 0)
 for i,s in enumerate(secs):
-    n=round(s*FPS);a=dict(level=i+1,speed=round(secs[0]/s,2),start=f,contact=f+n,hold=HOLD,rw=RW);a['end']=a['contact']+HOLD+RW;att.append(a);f=a['end']
-pad=(-f)%15;att[-1]['hold']+=pad;att[-1]['end']+=pad;f+=pad
+    n=appr[i];a=dict(level=i+1,speed=round(secs[0]/s,2),start=f,contact=f+n,hold=holds[i],rw=RW);a['end']=a['contact']+holds[i]+RW;att.append(a);f=a['end']
+assert f==TARGET,(f,TARGET)
 max_speed=max(a['speed'] for a in att)
 for a in att:a['speed']=round(a['speed']/max_speed,2)
 off=att[-1]['contact']+6

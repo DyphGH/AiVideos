@@ -16,5 +16,6 @@
   - Hit0Ms: Instagram REEL + Facebook REEL + TikTok + YouTube. 2 Factos: Instagram TRIAL_REEL + Facebook REEL + TikTok + YouTube + story com link (+30 min).
 - Comentários: só na **primeira hora de cada vídeo**, a cada ~25 min (`agentes/primeira-hora.txt`; tarefas às 12:25, 12:50, 13:20, 18:25, 18:50, modelo Haiku).
 - Não há Oficina nem rondas extra (poupar limite). As tarefas leem as instruções do GitHub em cada execução: para mudar o comportamento, muda os ficheiros em `agentes/`.
+- **Hit0Ms: SEMPRE 10 s certos e no estilo dos que bombaram no Facebook — ler `hit0ms/ESTILO-FB.md` antes de cada vídeo.**
 - Hit0Ms tem dois formatos: "queda" (`hit0ms/engine/vNN`) e "aprox" 3D (`hit0ms/aprox`, ver README).
 - Legendas da 2 Factos: sempre sincronizadas com a voz via `factos-canvas/align3.py`. Nunca dividir a linha em partes iguais.
