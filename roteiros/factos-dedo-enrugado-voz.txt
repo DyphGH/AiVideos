@@ -1,0 +1,21 @@
+2 FATOS (BR) — Por que o dedo enruga no banho  (~20 s)
+Texto no topo desde o frame 0: "SEU DEDO ENRUGA... E NÃO É POR CAUSA DA ÁGUA"
+
+VOZ DO GABRIEL
+[curious] Seu dedo enruga no banho… e não é porque a pele bebe água.
+[excited] É o seu cérebro! Os nervos mandam os vasinhos debaixo da pele apertarem… e a pele afunda.
+[amazed] A prova: se o nervo do dedo for cortado, ele não enruga mais.
+[curious] E pra quê? Os cientistas acham que é pra segurar coisa molhada, igual pneu de chuva.
+[playful] Mas até hoje tem cientista discutindo isso.
+[excited] O seu dedo enruga rápido ou demora? Comenta aí!
+
+FONTES
+- Nature News (2013), "Why fingers wrinkle in the bath" — enrugamento é controlado pelo sistema nervoso (vasoconstrição); dedos com nervo cortado não enrugam (observado desde os anos 1930): https://www.nature.com/articles/nature.2013.12175
+- Kareklas, Nettle & Smulders (2013), Biology Letters — dedos enrugados ajudam a manusear objetos molhados (Universidade de Newcastle): https://www.ncl.ac.uk/press/articles/archive/2013/01/getagrip-whywegetwrinklyfingersandtoes.html
+- Haseleu et al. (2014), PLoS ONE — não encontrou essa vantagem → por isso "ainda tem cientista discutindo": https://pubmed.ncbi.nlm.nih.gov/24416318/
+
+NOTAS DE MONTAGEM
+- Frame 0: mão desenhada a sair da água com as pontas dos dedos enrugadas + texto do topo.
+- "vasinhos apertarem": corte da pele com vasos a encolher e a superfície a afundar em rugas.
+- "pneu de chuva": dedo enrugado ao lado de um pneu com sulcos.
+- Legendas sincronizadas com align3.py, zona segura (y≈1450).

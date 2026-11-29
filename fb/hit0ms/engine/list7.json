@@ -1,0 +1,119 @@
+[
+ {
+  "n": "30-spot-the-5",
+  "mode": "grid",
+  "icon": "letter",
+  "font": "60px Anton",
+  "char": "S",
+  "odd": "5",
+  "ink": "#2a1406",
+  "t1": "SPOT THE 5 AMONG THE S'S",
+  "t2": "ONLY 1 IN 10 FIND IT IN 10 SECONDS",
+  "acc": "#ffc27a",
+  "bg1": "#2a1004",
+  "bg2": "#8a3a10",
+  "panel": "#fff8f0",
+  "lab": "#8a5a3a",
+  "cols": 10,
+  "rows": 12,
+  "or": 8,
+  "oc": 6,
+  "sc": 1
+ },
+ {
+  "n": "31-triangles-20",
+  "mode": "tri",
+  "t1": "HOW MANY TRIANGLES?",
+  "t2": "COUNT EVERY SINGLE ONE",
+  "acc": "#ffe066",
+  "bg1": "#0f2418",
+  "bg2": "#1f6b45",
+  "panel": "#f4fbf6",
+  "ink": "#12301f",
+  "apex": [
+   540,
+   250
+  ],
+  "base": [
+   [
+    200,
+    830
+   ],
+   [
+    880,
+    830
+   ]
+  ],
+  "inner": [
+   370,
+   540,
+   710
+  ],
+  "hy": 600,
+  "ans": 20,
+  "bd": [
+   "TOP PART (BLUE): 10 TRIANGLES",
+   "WHOLE SHAPE: 10 MORE  →  10 + 10 = 20"
+  ]
+ },
+ {
+  "n": "32-legs-spiders-mix",
+  "mode": "legs3",
+  "t1": "HOW MANY LEGS?",
+  "t2": "COUNT CAREFULLY... MOST PEOPLE MISS SOME",
+  "acc": "#ffb3e6",
+  "bg1": "#22081e",
+  "bg2": "#6e1f5e",
+  "panel": "#fff7fc",
+  "ink": "#2a0b26",
+  "ans": 31,
+  "items": [
+   [
+    "spider",
+    265,
+    400,
+    0.82
+   ],
+   [
+    "reindeer",
+    540,
+    540,
+    0.84
+   ],
+   [
+    "spider",
+    815,
+    400,
+    0.82
+   ],
+   [
+    "elf",
+    175,
+    815,
+    1.15
+   ],
+   [
+    "dog",
+    425,
+    800,
+    0.82
+   ],
+   [
+    "stool",
+    680,
+    800,
+    0.9
+   ],
+   [
+    "elf",
+    905,
+    815,
+    1.15
+   ]
+  ],
+  "bd": [
+   "SPIDERS 2×8 + REINDEER 4 + DOG 4",
+   "STOOL 3 + ELVES 2×2  →  16+4+4+3+4 = 31"
+  ]
+ }
+]
