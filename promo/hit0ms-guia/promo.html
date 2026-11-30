@@ -9,8 +9,9 @@ html,body{margin:0;background:#000}canvas{display:block}
 <script>
 // Promo do guia Hit0Ms. Tempos em frames (30 fps) na tabela S: mudar aqui para sincronizar com a voz.
 const W=1080,H=1920,FPS=30;
-// sincronizado com voz.mp3 (Mark, ElevenLabs, 25.2 s)
-const S={hook:0,count:77,no:131,hero:229,wall:420,guide:515,cta:728,total:840};
+// sincronizado com voz-final.mp3 (Mark, ElevenLabs, 29.8 s: voz.mp3 até 24.0 s + voz-fim.mp3)
+// CTA (frames desde S.cta): want 0, comment 31, pause 44, send 60, or 102
+const S={hook:0,count:77,no:131,hero:229,wall:420,guide:515,cta:730,total:945};
 const NO_AT=[131,161,193],HERO_AT=[229,291,356,420],CHECK_AT=[64,89,132,168];
 let CAP=[];
 const TOTAL_VIEWS=6849799;
@@ -112,17 +113,21 @@ function sGuide(f){const t=f-S.guide,L=S.cta-S.guide;if(t<0||t>L+8)return;const 
   g.save();g.globalAlpha=cl(it*2);g.translate(sx,0);rr(x0,y-58,W-2*x0,116,58);g.fillStyle='rgba(255,255,255,.1)';g.fill();
   g.beginPath();g.arc(x0+62,y,40,0,7);g.fillStyle='#39ff88';g.fill();const ck=eo(lin(t,at+4,at+12));g.strokeStyle='#0b2a18';g.lineWidth=11;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(x0+44,y+2);g.lineTo(x0+44+14*Math.min(1,ck*2),y+2+14*Math.min(1,ck*2));if(ck>.5)g.lineTo(x0+58+26*(ck-.5)*2,y+16-34*(ck-.5)*2);g.stroke();
   txt(s,x0+130,y+4,66,'#fff',{fam:'I',align:'left'});g.restore()})}
-function sCTA(f){const t=f-S.cta;if(t<0)return;const tin=lin(t,0,10);const sc=1+1.5*(1-eo(tin));const [sx,sy]=shake(f,S.cta+9,20,10);
- g.save();g.globalAlpha=cl(tin*2);g.translate(W/2+sx,H*.44+sy);g.scale(sc,sc);g.rotate(-.03);
- txt('WANT THE GUIDE?',0,-330,88,'#fff',{fam:'I',stroke:12,strokeCol:'#12082e'});
- rr(-480,-260,960,330,50);g.fillStyle='#ff2d55';g.shadowColor='rgba(255,45,85,.8)';g.shadowBlur=70;g.fill();g.shadowColor='transparent';
- txt('COMMENT',0,-195,78,'rgba(255,255,255,.92)');txt('“PAUSE”',0,-45,160,'#fff');
- txt("& I'LL SEND YOU THE LINK",0,145,64,'#fff',{fam:'I',stroke:10,strokeCol:'#12082e'});g.restore();
- const t2=lin(t,14,24);if(t2>0){const sc2=1+.8*(1-eo(t2));g.save();g.globalAlpha=cl(t2*2);g.translate(W/2,H*.66);g.scale(sc2,sc2);
+const CTA={comment:31,pause:44,send:60,or:102};
+function sCTA(f){const t=f-S.cta;if(t<0)return;
+ const ta=eo(lin(t,0,8));g.save();g.globalAlpha=ta;g.translate(W/2,H*.44-360+(1-ta)*40);txt('WANT THE GUIDE?',0,0,92,'#fff',{fam:'I',stroke:12,strokeCol:'#12082e'});g.restore();
+ const tp=lin(t,CTA.comment,CTA.comment+10);if(tp>0){const sc=1+1.5*(1-eo(tp));const [sx,sy]=shake(f,S.cta+CTA.comment+9,20,10);
+  g.save();g.globalAlpha=cl(tp*2);g.translate(W/2+sx,H*.44+sy);g.scale(sc,sc);g.rotate(-.03);
+  rr(-480,-260,960,330,50);g.fillStyle='#ff2d55';g.shadowColor='rgba(255,45,85,.8)';g.shadowBlur=70;g.fill();g.shadowColor='transparent';
+  txt('COMMENT',0,-195,78,'rgba(255,255,255,.92)');
+  const pp=lin(t,CTA.pause,CTA.pause+8);if(pp>0){g.save();g.translate(0,-45);g.scale(1+.6*(1-eo(pp)),1+.6*(1-eo(pp)));g.globalAlpha=cl(pp*2);txt('“PAUSE”',0,0,160,'#fff');g.restore()}
+  const ts=eo(lin(t,CTA.send,CTA.send+10));g.globalAlpha=ts;txt("& I'LL SEND YOU THE LINK",0,145+(1-ts)*30,64,'#fff',{fam:'I',stroke:10,strokeCol:'#12082e'});g.restore()}
+ const t2=lin(t,CTA.or,CTA.or+10);if(t2>0){const sc2=1+.8*(1-eo(t2));g.save();g.globalAlpha=cl(t2*2);g.translate(W/2,H*.66);g.scale(sc2,sc2);
   txt('— OR —',0,-70,50,'rgba(255,255,255,.7)',{fam:'I'});txt('LINK IN BIO',0,30,140,'#39ff88',{stroke:14,strokeCol:'#0a2a18',glow:'rgba(57,255,136,.6)'});
-  txt('ONLY €15 · INSTANT DOWNLOAD',0,150,52,'#ffd23f',{fam:'I',stroke:10,strokeCol:'#2a1a00'});g.restore()}
- const by=H*.13-Math.abs(Math.sin(t*.22))*50;g.save();g.globalAlpha=lin(t2*10,0,1)*cl(lin(t,14,22));g.translate(W/2,by);g.fillStyle='#39ff88';g.shadowColor='rgba(57,255,136,.8)';g.shadowBlur=40;g.beginPath();g.moveTo(0,-90);g.lineTo(82,8);g.lineTo(31,8);g.lineTo(31,90);g.lineTo(-31,90);g.lineTo(-31,8);g.lineTo(-82,8);g.closePath();g.fill();g.restore();
- const ht=lin(t,20,30);g.save();g.globalAlpha=ht;txt('@hit0ms',W/2,H*.86,96,'#fff',{glow:'rgba(140,90,255,.9)'});g.restore();flash(f,S.cta,6,.5)}
+  txt('ONLY €15 · INSTANT DOWNLOAD',0,150,52,'#ffd23f',{fam:'I',stroke:10,strokeCol:'#2a1a00'});g.restore();
+  const by=H*.13-Math.abs(Math.sin(t*.22))*50;g.save();g.globalAlpha=cl(t2*2);g.translate(W/2,by);g.fillStyle='#39ff88';g.shadowColor='rgba(57,255,136,.8)';g.shadowBlur=40;g.beginPath();g.moveTo(0,-90);g.lineTo(82,8);g.lineTo(31,8);g.lineTo(31,90);g.lineTo(-31,90);g.lineTo(-31,8);g.lineTo(-82,8);g.closePath();g.fill();g.restore();
+  const ht=lin(t,CTA.or+8,CTA.or+18);g.save();g.globalAlpha=ht;txt('@hit0ms',W/2,H*.86,96,'#fff',{glow:'rgba(140,90,255,.9)'});g.restore()}
+ flash(f,S.cta+CTA.comment,6,.45);flash(f,S.cta+CTA.or,5,.3)}
 // ---------- cover (capa do Reel, para a grelha: texto dentro da zona 3:4 do meio) ----------
 function renderCover(){g.setTransform(1,0,0,1,0,0);background(200);drift(37,.5);
  const fan=[['pizza',-330,1250,-.28],['food',330,1250,.28],['slime',-170,1200,-.12],['snack',170,1200,.12],['bricks',0,1180,0]];
