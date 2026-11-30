@@ -1,4 +1,5 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}a.pvb{display:inline-flex;align-items:center;text-decoration:none;font:700 12px var(--body);padding:4px 9px;border-radius:8px;border:1.5px solid #333a4d;background:#1d2232;color:var(--ink);cursor:pointer;margin-top:6px}
+</style></head><body>
 <title>Escritório dos Bonecos</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700;800&display=swap">
@@ -422,6 +423,9 @@ function barChart(el,{groups,series,fmtV=short}){// groups: [{label, values:[..p
 // =================== PAINÉIS ===================
 function netChip(n){const name=NET[n.k]||n.k;const mark=n.s==='done'?' ✓':n.s==='err'?' ✗':'';const c=`chip ${n.s==='done'?'done':n.s==='err'?'err':'pend'}`;
   return n.url?`<a class="${c}" href="${esc(n.url)}" target="_blank" rel="noopener">${esc(name)}${mark}</a>`:`<span class="${c}">${esc(name)}${mark}</span>`;}
+function mediaRow(p){const m=(p.raw.media||[]).map(safeUrl).filter(Boolean);if(!m.length)return'';
+  const vid=u=>/\.(mp4|mov|m4v|webm)(\?|$)/i.test(u);let nv=0,ni=0;
+  return `<div class="row">${m.map(u=>vid(u)?`<a class="sm pvb" href="${esc(u)}" target="_blank" rel="noopener">▶️ Ver vídeo${++nv>1?' '+nv:''}</a>`:`<a class="sm pvb" href="${esc(u)}" target="_blank" rel="noopener">🖼️ Ver ${m.length>1&&!m.some(vid)?'imagem '+(++ni):'capa/imagem'}</a>`).join('')}</div>`;}
 function renderAgenda(){const el=$('agenda');const errs=Object.entries(ST.mcErr).filter(([,e])=>e);if(!D.hasMC&&!errs.length)return;const L=lis();
   let h='';let last='';
   for(const p of D.posts){if(p.date<L.date)continue;
@@ -431,7 +435,7 @@ function renderAgenda(){const el=$('agenda');const errs=Object.entries(ST.mcErr)
     let acts='';
     if(editable){if(UI.editing==='o:'+p.id)acts=optsBlock(p);else if(UI.editing===p.id)acts=`<div class="row"><input type="datetime-local" id="dt-${esc(p.id)}" value="${esc(p.date)}T${esc(p.time)}" min="${esc(L.date)}T00:00"><button type="button" class="sm primary" data-act="save" data-id="${esc(p.id)}">Guardar</button><button type="button" class="sm" data-act="cancel">Cancelar</button></div>`;
       else acts=`<div class="row"><button type="button" class="sm" data-act="edit" data-id="${esc(p.id)}">Mudar hora</button><button type="button" class="sm" data-act="opts" data-id="${esc(p.id)}">Onde sai</button>${p.state==='pause'?`<button type="button" class="sm" data-act="resume" data-id="${esc(p.id)}">Retomar</button>`:`<button type="button" class="sm" data-act="pause" data-id="${esc(p.id)}">Pausar</button>`}</div>`;}
-    h+=`<div class="post"><div class="time">${esc(p.time)}</div><div><div class="acct">${esc(LABEL[p.acct])}</div><div class="t">${esc(p.title)}</div><div class="chips">${p.nets.map(netChip).join('')}${p.trial?'<span class="chip trial">trial reel</span>':''}${p.raw.instagramData?.type==='STORY'&&p.nets.some(n=>n.k==='IG')?'<span class="chip trial">story IG</span>':''}${p.raw.facebookData?.type==='STORY'&&p.nets.some(n=>n.k==='FB')?'<span class="chip trial">story FB</span>':''}${p.raw.autoPublish===false?'<span class="chip next">📲 acabas tu</span>':''}${badge}</div>${acts}</div></div>`;}
+    h+=`<div class="post"><div class="time">${esc(p.time)}</div><div><div class="acct">${esc(LABEL[p.acct])}</div><div class="t">${esc(p.title)}</div><div class="chips">${p.nets.map(netChip).join('')}${p.trial?'<span class="chip trial">trial reel</span>':''}${p.raw.instagramData?.type==='STORY'&&p.nets.some(n=>n.k==='IG')?'<span class="chip trial">story IG</span>':''}${p.raw.facebookData?.type==='STORY'&&p.nets.some(n=>n.k==='FB')?'<span class="chip trial">story FB</span>':''}${p.raw.autoPublish===false?'<span class="chip next">📲 acabas tu</span>':''}${badge}</div>${mediaRow(p)}${acts}</div></div>`;}
   if(!h)h='<div class="empty">Nada agendado nos próximos 7 dias.</div>';
   for(const [a,e] of errs)h+=`<p class="warnbox">${esc(LABEL[a])}: ${esc(errMsg(e,MC))}</p>`;
   h+='<p class="note">Só dá para mexer em posts que ainda não saíram. "Onde sai" muda as redes, reel/trial reel/story e cria stories extra.</p>';
@@ -661,8 +665,12 @@ $('prod').addEventListener('click',async e=>{const b=e.target.closest('button[da
   b.disabled=true;let k=0;for(const p of old){try{await pedDelete(p);k++;}catch{}}toast(`Limpei ${k} pedido${k!==1?'s':''}.`);});
 $('prod').addEventListener('change',async e=>{const inp=e.target;if(inp.dataset.act!=='mp3'||!inp.files?.[0])return;const f=inp.files[0];const p=ST.ped.find(x=>x._id===inp.dataset.id);const st=$('up-'+inp.dataset.id);
   if(f.size>6*1024*1024){toast('O MP3 é grande demais (máx. 6 MB).');return;}
-  st.textContent='A ler…';const b64=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]||'');r.onerror=rej;r.readAsDataURL(f);}).catch(()=>null);
-  if(!b64){st.textContent='';toast('Não consegui ler o ficheiro.');return;}
+  st.textContent='A ler…';let rerr='';
+  const toB64=buf=>{const u8=new Uint8Array(buf);let bin='';for(let i=0;i<u8.length;i+=0x8000)bin+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000));return btoa(bin);};
+  let buf=null;try{buf=await f.arrayBuffer();}catch(e){rerr=String(e&&e.name||e);}
+  if(!buf)buf=await new Promise(res=>{try{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>{rerr+=' / '+String(r.error&&r.error.name);res(null);};r.readAsArrayBuffer(f);}catch(e){rerr+=' / '+String(e&&e.name||e);res(null);}});
+  let b64=null;try{if(buf&&buf.byteLength)b64=toB64(buf);else if(buf)rerr+=' (ficheiro vazio)';}catch(e){rerr+=' / '+String(e&&e.name||e);}
+  if(!b64){st.textContent='';toast('Não consegui ler o ficheiro'+(rerr?' ('+rerr.slice(0,60)+')':'')+'. Tenta escolher o MP3 outra vez a partir da pasta Transferências, ou manda-mo na conversa.');return;}
   const CH_=180000,n=Math.ceil(b64.length/CH_);
   try{for(let i=0;i<n;i++){st.textContent=`A enviar ${Math.round(i/n*100)}%…`;await db.collection(`vozes/${p._id}/partes`).doc('p'+String(i).padStart(3,'0')).set({i,n,b64:b64.slice(i*CH_,(i+1)*CH_)});}
     await db.collection('pedidos').doc(p._id).update({estado:'voz_recebida',voz:{nome:f.name.slice(0,120),bytes:f.size,partes:n,mime:f.type||'audio/mpeg'},nota:'Voz recebida. A oficina monta o vídeo na próxima ronda.'});
