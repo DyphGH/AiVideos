@@ -1,0 +1,38 @@
+2 FATOS (BR) — O buraco no seu olho (ponto cego) (30/11/2026)  (~20 s)
+Texto no topo desde o frame 0: "TEM UM BURACO NA SUA VISÃO 👁️" — no ecrã: um ✖ à esquerda e uma bolinha vermelha à direita (o teste funciona no próprio celular)
+
+VOZ DO GABRIEL
+[mischievously] Tem um buraco na sua visão… e eu vou provar agora.
+[curious] Fecha o olho esquerdo e olha só pro X com o olho direito.
+[whispers] Agora aproxima o celular devagar… bem devagar…
+[amazed] A bolinha sumiu!
+[excited] É ali que o nervo do olho sai, e nesse pedacinho não tem nenhuma célula que enxerga luz.
+[curious] O seu cérebro tapa o buraco com o que tem em volta… e você nem percebe.
+[playful] A bolinha sumiu pra você? Comenta SIM ou NÃO!
+
+FONTES
+- Ponto cego = zona da retina onde o nervo óptico sai do olho (disco óptico); ali não há bastonetes nem cones, por isso não se vê nada nesse ponto. — Encyclopaedia Britannica, "blind spot": https://www.britannica.com/science/blind-spot
+- O teste clássico: tapar um olho, fixar uma cruz e aproximar/afastar até o ponto desaparecer; o cérebro "preenche" o buraco com o que está à volta (filling-in). — JoVE, "Finding Your Blind Spot and Perceptual Filling-in": https://www.jove.com/t/10195 ; University of Colorado Physics Demos, "Blind Spot": https://physicslabs.colorado.edu/demos/optics/the-eye/the-eye/blind-spot/
+- Normalmente não se nota porque o outro olho cobre essa zona e o cérebro completa a imagem. — All About Vision (PT-BR), "Qual é o ponto cego no meu olho?": https://www.allaboutvision.com/pt-br/cuidados-com-os-olhos/anatomia-do-olho/ponto-cego
+
+NOTAS DE MONTAGEM
+- Frame 0: fundo branco limpo, ✖ preto grande à ESQUERDA (x≈300) e bolinha vermelha à DIREITA (x≈780), à mesma altura (y≈900); manter os dois fixos e bem visíveis até "A bolinha sumiu!" (o teste é real: olho direito no X, o ponto do lado direito desaparece a ~25–35 cm).
+- "Fecha o olho esquerdo": ícone de olho esquerdo a fechar (piscadela) no canto.
+- "aproxima o celular": setas a apontar para o espectador / zoom lento da cena inteira.
+- "A bolinha sumiu!": a bolinha desaparece no vídeo com um "plop" (para quem não conseguiu) e volta logo.
+- "nervo do olho sai": corte do olho com a retina e o nervo óptico a sair; o disco óptico a piscar e etiqueta "0 células de luz".
+- "cérebro tapa o buraco": um remendo a tapar o buraco com o padrão à volta.
+- Fim: botões SIM / NÃO. Legendas sincronizadas com align3.py, zona segura (y≈1450) — não pôr legendas por cima do X nem da bolinha.
+
+LEGENDA
+Tem um BURACO na sua visão 👁️ e dá pra testar agora!
+Fecha o olho esquerdo, olha pro ✖ e aproxima o celular devagar… a bolinha SUMIU? 🔴🤯
+É onde o nervo do olho sai: ali não tem nenhuma célula que enxerga 🧠
+A bolinha sumiu pra você? Comenta SIM ou NÃO 👇
+#curiosidades #fatos #corpohumano #olho #2fatos
+
+TÍTULO YOUTUBE
+Tem um buraco na sua visão (teste agora) 👁️🤯 #shorts
+
+COMENTÁRIO PARA FIXAR
+A bolinha sumiu? ✅ SIM ou ❌ NÃO 👇 (se não sumiu, aproxima ou afasta mais devagar 😉)

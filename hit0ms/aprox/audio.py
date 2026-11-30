@@ -40,6 +40,27 @@ for a in TL['attempts']:
             f0=rng.uniform(2500,7500);dd=rng.uniform(.04,.12);w=tt(dd);add(np.sin(2*np.pi*f0*w)*np.exp(-w*(40+rng.uniform(0,60))),p+abs(rng.normal(0.25,0.3)),rng.uniform(.05,.18))
         rw=vf(cf+a['hold']);w=tt(.35);f=np.linspace(2400,300,len(w));add(np.sin(2*np.pi*np.cumsum(f)/SR)*np.sin(np.pi*w/.35)*0.18,rw)
         continue
+    if KIND=='globo':
+        # martelo a balançar: sopro que cresce + caixinha de música (notas agudas) durante a aproximação
+        w=tt(dur);add(lp(noise(dur),500)*np.minimum(1,w/0.2)*(0.15+0.85*(w/dur)**2),vf(s),0.28)
+        for j,f0 in enumerate([1568,1319,1175,1047,1175,1319,1568,2093][:max(3,int(dur*3))]):
+            w=tt(.5);add(sum(np.sin(2*np.pi*f0*m*w)*g0 for m,g0 in ((1,.6),(2,.25),(3,.1)))*np.exp(-w*7),vf(s)+j*0.33,0.06)
+        p=vf(cf+1)
+        w=tt(.4);add(sum(np.sin(2*np.pi*f0*w)*g0*np.exp(-w*d0) for f0,g0,d0 in ((3200,.6,12),(4870,.4,16),(7150,.25,22))),p,0.4)   # "tink" do vidro
+        add(hp(noise(.04),2500)*np.exp(-tt(.04)*120),p,1.0)                                        # estalo
+        for j in range(18):                                                                          # racha a correr
+            dd=rng.uniform(.004,.012);add(hp(noise(dd),3000)*np.exp(-tt(dd)*400),p+0.005+j*0.0035,rng.uniform(.25,.6))
+        q=vf(cf+3)
+        w=tt(.3);add(np.sin(2*np.pi*np.cumsum(80*np.exp(-w*9)+45)/SR)*np.exp(-w*13),q,0.8)             # pancada grave
+        add(bp(noise(1.0),2500,11000)*np.exp(-tt(1.0)*4.5),q,0.6)                                     # vidro a estilhaçar
+        w=tt(.6);sp=bp(noise(.6),300,2600)*(0.6+0.4*np.sin(2*np.pi*w*(14+25*w)));add(sp*np.exp(-w*5)*np.minimum(1,w/0.02),q+0.01,0.6)   # água a rebentar
+        for _ in range(70):                                                                           # cacos a tilintar
+            f0=rng.uniform(3000,9000);dd=rng.uniform(.04,.12);w=tt(dd);add(np.sin(2*np.pi*f0*w)*np.exp(-w*(40+rng.uniform(0,60))),q+abs(rng.normal(0.3,0.25)),rng.uniform(.04,.15))
+        for _ in range(20):                                                                           # gotas
+            dd=rng.uniform(.02,.05);add(bp(noise(dd),600,2500)*np.exp(-tt(dd)*120),q+abs(rng.normal(0.35,0.15)),rng.uniform(.06,.15))
+        rw=vf(cf+a['hold']);w=tt(.35);f=np.linspace(2400,300,len(w));add(np.sin(2*np.pi*np.cumsum(f)/SR)*np.sin(np.pi*w/.35)*0.18,rw)
+        add(bp(noise(.35),500,4000)*np.sin(np.pi*tt(.35)/.35),rw,0.15)
+        continue
     if KIND=='melancia':
         # faca a descer: aço a vibrar (parciais agudos) + sopro grave que cresce
         w=tt(dur);add(lp(noise(dur),500)*np.minimum(1,w/0.2)*(0.15+0.85*(w/dur)**2),vf(s),0.25)

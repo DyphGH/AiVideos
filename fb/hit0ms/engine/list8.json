@@ -1,0 +1,93 @@
+[
+ {
+  "n": "33-spot-the-2",
+  "mode": "grid",
+  "icon": "letter",
+  "font": "60px Anton",
+  "char": "Z",
+  "odd": "2",
+  "ink": "#0d2233",
+  "t1": "SPOT THE 2 AMONG THE Z'S",
+  "t2": "ONLY 1 IN 10 FIND IT IN 10 SECONDS",
+  "acc": "#7fe3ff",
+  "bg1": "#06202e",
+  "bg2": "#0f5a7a",
+  "panel": "#f2fbff",
+  "lab": "#4a7a90",
+  "cols": 10,
+  "rows": 12,
+  "or": 7,
+  "oc": 3,
+  "sc": 1
+ },
+ {
+  "n": "34-legs-farm-mix",
+  "mode": "legs3",
+  "t1": "HOW MANY LEGS?",
+  "t2": "COUNT CAREFULLY... MOST PEOPLE MISS SOME",
+  "acc": "#ffd43b",
+  "bg1": "#1d1404",
+  "bg2": "#6b4a0e",
+  "panel": "#fffaf0",
+  "ink": "#2a1d06",
+  "ans": 23,
+  "items": [
+   [
+    "chicken",
+    190,
+    470,
+    0.86
+   ],
+   [
+    "spider",
+    540,
+    350,
+    0.8
+   ],
+   [
+    "chicken",
+    890,
+    470,
+    0.86
+   ],
+   [
+    "dog",
+    200,
+    800,
+    0.82
+   ],
+   [
+    "reindeer",
+    540,
+    690,
+    0.84
+   ],
+   [
+    "stool",
+    870,
+    800,
+    0.9
+   ]
+  ],
+  "bd": [
+   "CHICKENS 4 + SPIDER 8 + DOG 4",
+   "+ REINDEER 4 + STOOL 3 = 23"
+  ]
+ },
+ {
+  "n": "35-squares-5x5",
+  "mode": "sq",
+  "t1": "HOW MANY SQUARES?",
+  "t2": "HINT: IT'S NOT 25",
+  "acc": "#b197fc",
+  "bg1": "#160a2e",
+  "bg2": "#4a2a8a",
+  "panel": "#f8f5ff",
+  "ink": "#1c0f3a",
+  "x0": 250,
+  "y0": 240,
+  "size": 580,
+  "n4": 5,
+  "ans": 55
+ }
+]
