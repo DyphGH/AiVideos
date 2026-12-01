@@ -1,0 +1,40 @@
+2 FATOS (BR) — O dedo anelar que fica PRESO na mesa (01/12/2026)  (~20 s)
+Texto no topo desde o frame 0: "SEU DEDO VAI FICAR PRESO NA MESA 🖐️"
+
+VOZ DO GABRIEL (ordem direta → "viu?" → explicação curta; acaba com pergunta)
+[mischievously] Aposto que você não consegue levantar UM dedo.
+[curious] Põe a mão na mesa e dobra o dedo do meio pra baixo, assim.
+[excited] Agora levanta o polegar… o indicador… o mindinho… fácil!
+[whispers] Agora o anelar…
+[amazed] Ele ficou PRESO!
+[excited] O anelar divide o mesmo músculo com o dedo do meio, e os tendões dos dois são amarrados por pontinhas.
+[curious] O indicador e o mindinho têm um músculo extra só deles. O anelar não tem.
+[playful] Conseguiu levantar? Comenta SIM ou NÃO!
+
+FONTES
+- Os tendões do extensor comum dos dedos (extensor digitorum) estão ligados entre si por faixas (juncturae tendinum / conexões intertendíneas), sobretudo entre o médio, o anelar e o mindinho; isto limita a extensão independente do anelar quando o médio está dobrado. — Wikipedia, "Juncturae tendinum": https://en.wikipedia.org/wiki/Juncturae_tendinum ; Folia Morphologica 72(3), 2013 (estudo anatómico das juncturae tendinum): https://journals.viamedica.pl/folia_morphologica/article/view/FM.2013.0040
+- O indicador tem um extensor próprio (extensor indicis), que permite estendê-lo sozinho. — Wikipedia, "Extensor indicis muscle": https://en.wikipedia.org/wiki/Extensor_indicis_muscle
+- O mindinho tem um extensor próprio (extensor digiti minimi). — Kenhub, "Extensor digiti minimi muscle": https://www.kenhub.com/en/library/anatomy/extensor-digiti-minimi-muscle
+- (O polegar tem os seus próprios extensores longo e curto — Wikipedia, "Extrinsic extensor muscles of the hand": https://en.wikipedia.com/wiki/Extrinsic_extensor_muscles_of_the_hand)
+- Cortado por falta de fonte fiável: nada sobre "só X% das pessoas conseguem".
+
+NOTAS DE MONTAGEM
+- Frame 0: mão aberta vista de cima, pousada numa mesa de madeira, com o dedo do meio dobrado por baixo (nós do dedo encostados à mesa). Texto no topo fixo.
+- "levanta o polegar… indicador… mindinho": cada dedo sobe e desce com um "pop" e um ✅ verde.
+- "Agora o anelar…": zoom lento no anelar, tremor, cadeado 🔒 a aparecer, som de esforço; ❌ vermelho.
+- "mesmo músculo… amarrados": vista em raio-X do dorso da mão: tendões em laranja; as pontinhas entre o tendão do médio e do anelar acendem a piscar.
+- "músculo extra só deles": tendões extra do indicador e do mindinho em verde com etiqueta "EXTRA"; o anelar fica sem.
+- Fim: botões SIM / NÃO. Legendas sincronizadas com align3.py, zona segura (y≈1450), sem tapar a mão.
+
+LEGENDA
+Aposto que você NÃO consegue levantar um dedo 🖐️😏
+Dobra o dedo do meio, põe a mão na mesa e tenta levantar o ANELAR… ficou preso? 🔒🤯
+Ele divide o músculo com o dedo do meio e os tendões são amarrados 🧠
+Conseguiu? Comenta SIM ou NÃO 👇 e manda pra quem acha que consegue!
+#curiosidades #fatos #corpohumano #desafio #2fatos
+
+TÍTULO YOUTUBE
+Você não consegue levantar esse dedo 🖐️🔒 #shorts
+
+COMENTÁRIO PARA FIXAR
+Conseguiu levantar o anelar? ✅ SIM ou ❌ NÃO 👇 (vale só com o dedo do meio bem dobrado e os nós encostados na mesa 😉)

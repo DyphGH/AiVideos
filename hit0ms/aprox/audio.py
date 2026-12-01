@@ -13,7 +13,10 @@ def add(sig,t,g=1.0):i=int(t*SR)%N;idx=(i+np.arange(len(sig)))%N;np.add.at(out,i
 vf=lambda f:((f-off)%T)/fps   # frame da timeline → segundos do vídeo
 # batida de fundo (pulso grave + hi-hat) a 120 bpm
 for k in range(int(T/fps*2)):
-    t0=k*0.5;w=tt(.18);add(np.sin(2*np.pi*55*w*(1-w))*np.exp(-w*18),t0,0.35)
+    t0=k*0.5
+    if KIND=='brulee':   # tique-taque de relógio (sem música)
+        w=tt(.04);f0=2600 if k%2==0 else 1900;add((bp(noise(.04),f0*0.7,f0*1.4)*0.6+np.sin(2*np.pi*f0*w)*0.4)*np.exp(-w*260),t0,0.3);continue
+    w=tt(.18);add(np.sin(2*np.pi*55*w*(1-w))*np.exp(-w*18),t0,0.35)
     add(hp(noise(.03),7000)*np.exp(-tt(.03)*120),t0+0.25,0.06)
 for a in TL['attempts']:
     s,cf=a['start'],a['contact'];dur=(cf-s)/fps
@@ -76,6 +79,21 @@ for a in TL['attempts']:
         w=tt(.3);add(lp(noise(.3),700)*np.exp(-tt(.3)*14),p+0.28,0.5)                               # metades a tombar
         rw=vf(cf+a['hold']);w=tt(.35);f=np.linspace(2400,300,len(w));add(np.sin(2*np.pi*np.cumsum(f)/SR)*np.sin(np.pi*w/.35)*0.18,rw)
         add(bp(noise(.35),500,4000)*np.sin(np.pi*tt(.35)/.35),rw,0.15)
+        continue
+    if KIND=='brulee':
+        # colher a descer: sopro suave que cresce
+        w=tt(dur);add(lp(noise(dur),450)*np.minimum(1,w/0.2)*(0.15+0.85*(w/dur)**2),vf(s),0.2)
+        p=vf(cf+1)
+        w=tt(.35);add(sum(np.sin(2*np.pi*f0*w)*g0*np.exp(-w*d0) for f0,g0,d0 in ((2900,.6,16),(4300,.35,24),(6800,.2,34))),p,0.4)   # "tink" da colher no caramelo duro
+        add(hp(noise(.03),2500)*np.exp(-tt(.03)*140),p,1.0)                                         # CRACK seco
+        w=tt(.12);add(np.sin(2*np.pi*np.cumsum(180*np.exp(-w*20)+90)/SR)*np.exp(-w*30),p,0.5)        # corpo do estalo
+        for j in range(34):                                                                          # crosta a estalar (crepitar crocante, satisfatório)
+            dd=rng.uniform(.003,.012);add(hp(noise(dd),1800+rng.uniform(0,3000))*np.exp(-tt(dd)*380),p+0.008+j*0.0075+rng.uniform(0,.006),rng.uniform(.25,.7)*(1-j/50))
+        for _ in range(22):                                                                          # cacos de caramelo a tilintar
+            f0=rng.uniform(3000,8000);dd=rng.uniform(.03,.09);w=tt(dd);add(np.sin(2*np.pi*f0*w)*np.exp(-w*(50+rng.uniform(0,60))),p+abs(rng.normal(0.32,0.16)),rng.uniform(.05,.14))
+        w=tt(.45);sq=bp(noise(.45),200,1500)*(0.6+0.4*np.sin(2*np.pi*w*(8+20*w)));add(sq*np.exp(-w*7)*np.minimum(1,w/0.04),vf(cf+3),0.45)   # colher a entrar no creme
+        rw=vf(cf+a['hold']);w=tt(.35);f=np.linspace(2400,300,len(w));add(np.sin(2*np.pi*np.cumsum(f)/SR)*np.sin(np.pi*w/.35)*0.12,rw)   # rewind baixinho
+        add(bp(noise(.35),500,4000)*np.sin(np.pi*tt(.35)/.35),rw,0.08)
         continue
     if KIND=='ovo':
         # colher a descer: sopro grave suave que cresce

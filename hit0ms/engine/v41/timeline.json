@@ -1,0 +1,55 @@
+{
+ "fps": 30,
+ "attempts": [
+  {
+   "level": 1,
+   "speed": 0.4,
+   "start": 0,
+   "release": 17,
+   "impact": 44,
+   "hold": 33,
+   "rw": 8,
+   "obj": "ketchup",
+   "word": "SCOOP",
+   "end": 85
+  },
+  {
+   "level": 2,
+   "speed": 0.6,
+   "start": 85,
+   "release": 104,
+   "impact": 122,
+   "hold": 32,
+   "rw": 8,
+   "obj": "pickle",
+   "word": "BRINE",
+   "end": 162
+  },
+  {
+   "level": 3,
+   "speed": 0.8,
+   "start": 162,
+   "release": 178,
+   "impact": 191,
+   "hold": 32,
+   "rw": 8,
+   "obj": "fries",
+   "word": "SALTY",
+   "end": 231
+  },
+  {
+   "level": 4,
+   "speed": 1.0,
+   "start": 231,
+   "release": 249,
+   "impact": 260,
+   "hold": 32,
+   "rw": 8,
+   "obj": "spag",
+   "word": "FROZEN",
+   "end": 300
+  }
+ ],
+ "total": 300,
+ "offset": 264
+}
