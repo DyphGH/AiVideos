@@ -1,0 +1,37 @@
+2 FATOS (BR) — Por que você NÃO consegue fazer cócegas em você mesmo (02/12/2026)  (~20 s)
+Texto no topo desde o frame 0: "TENTA FAZER CÓCEGAS EM VOCÊ MESMO 🤭"
+
+VOZ DO GABRIEL (desafio → "viu?" → explicação curta; acaba com pergunta)
+[mischievously] Tenta fazer cócegas em você mesmo. Agora!
+[curious] Na barriga… no pé… nada, né?
+[excited] É o seu cérebro! Ele adivinha o que a sua mão vai fazer e desliga as cócegas antes de você sentir.
+[amazed] Cientistas usaram um robô com um atraso pequenininho… e aí as pessoas sentiram MAIS cócegas nelas mesmas!
+[playful] E os ratos dão risada quando a gente faz cócegas, só que tão fininha que a gente não escuta.
+[curious] Você sente mais cócegas no pé ou na barriga? Comenta!
+
+FONTES
+- Não dá para fazer cócegas em si mesmo porque o cérebro (cerebelo) prevê as sensações do próprio movimento e atenua-as. — Blakemore, Wolpert & Frith (1998), Nature Neuroscience, "Central cancellation of self-produced tickle sensation": https://web.math.princeton.edu/~sswang/autism/blakemore_frith98_NN.pdf ; Blakemore, Wolpert & Frith (2000), NeuroReport, "Why can't you tickle yourself?": https://pubmed.ncbi.nlm.nih.gov/10943682/ ; UCL News: https://www.ucl.ac.uk/news/headlines/2016/sep/why-cant-i-tickle-myself
+- Com um robô que punha um atraso (até 200 ms) entre o movimento da pessoa e o toque, o toque auto-produzido foi classificado como mais "cócegas". — Blakemore, Frith & Wolpert (1999), J. Cognitive Neuroscience: https://wolpertlab.neuroscience.columbia.edu/sites/default/files/content/papers/BlaWolFri99.pdf ; Scientific American: https://www.scientificamerican.com/article/why-cant-a-person-tickle/
+- Ratos fazem "risadas" ultrassónicas (~50 kHz, acima do que o ouvido humano capta) quando recebem cócegas. — Ishiyama & Brecht (2016), Science; Nature News: https://www.nature.com/articles/nature.2016.20973 ; NPR: https://www.npr.org/sections/health-shots/2016/11/10/501447965/brain-scientists-trace-rat-ticklishness-to-play-behavior
+- Cortado por falta de fonte fiável: "zonas mais sensíveis" com ranking, "só X% das pessoas…".
+
+NOTAS DE MONTAGEM
+- Frame 0: criança animada a tentar fazer cócegas na própria barriga, cara séria/aborrecida; texto no topo fixo.
+- "Na barriga… no pé… nada": dois cortes rápidos (barriga, sola do pé) com ❌ e som de "bonk".
+- "É o seu cérebro… adivinha": cérebro com o cerebelo a acender (laranja), seta da mão → cérebro, ícone de "mute" 🔇 sobre as cócegas.
+- "robô com um atraso": braço robótico com pena a tocar na mão; relógio a marcar "0,2 s"; a criança começa a rir 😂.
+- "ratos dão risada": ratinho a rir com ondas sonoras saindo; símbolo de ouvido humano com ❌ ("não dá para ouvir").
+- Fim: botões PÉ 🦶 / BARRIGA 🫃. Legendas sincronizadas com align3.py, zona segura (y≈1450).
+
+LEGENDA
+Tenta fazer cócegas em você mesmo 🤭 Não dá, né?
+O seu cérebro ADIVINHA o movimento da sua mão e desliga as cócegas 🧠🔇
+E os ratos dão risada quando sentem cócegas 🐀😂
+Mais cócegas no PÉ ou na BARRIGA? Comenta 👇 e manda pra quem morre de cócegas!
+#curiosidades #fatos #corpohumano #cerebro #2fatos
+
+TÍTULO YOUTUBE
+Por que você não consegue fazer cócegas em você mesmo? 🤭🧠 #shorts
+
+COMENTÁRIO PARA FIXAR
+Testou? Conseguiu fazer cócegas em você mesmo? 😂 E sente mais no PÉ 🦶 ou na BARRIGA? 👇

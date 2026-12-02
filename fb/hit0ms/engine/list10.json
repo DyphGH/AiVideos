@@ -1,0 +1,7 @@
+[
+ {"n":"39-legs-spiders-elves","mode":"legs3","t1":"HOW MANY LEGS?","t2":"COUNT CAREFULLY... MOST PEOPLE MISS SOME","acc":"#74c0fc","bg1":"#06142a","bg2":"#174a8a","panel":"#f3f8ff","ink":"#0b1d3a","ans":30,
+  "items":[["spider",200,380,0.8],["chicken",540,430,0.86],["spider",880,380,0.8],["stool",175,800,0.9],["elf",420,815,1.15],["dog",660,800,0.78],["stool",905,800,0.9]],
+  "bd":["SPIDERS 2×8 + CHICKEN 2 + DOG 4","+ ELF 2 + STOOLS 2×3  →  16+2+4+2+6 = 30"]},
+ {"n":"40-squares-6x6","mode":"sq","t1":"HOW MANY SQUARES?","t2":"HINT: IT'S NOT 36","acc":"#ffa94d","bg1":"#2a1204","bg2":"#8a4a0e","panel":"#fffaf3","ink":"#2a1604","x0":230,"y0":230,"size":620,"n4":6,"ans":91},
+ {"n":"41-triangles-42","mode":"tri","t1":"HOW MANY TRIANGLES?","t2":"MOST PEOPLE STOP WAY TOO EARLY","acc":"#63e6be","bg1":"#04201a","bg2":"#0e6b55","panel":"#f2fffb","ink":"#06261e","apex":[540,250],"base":[[160,830],[920,830]],"inner":[287,413,540,667,793],"hy":600,"ans":42,"bd":["TOP PART (BLUE): 21 TRIANGLES","WHOLE SHAPE: 21 MORE  →  21 + 21 = 42"]}
+]

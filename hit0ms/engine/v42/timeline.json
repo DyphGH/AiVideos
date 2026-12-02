@@ -1,0 +1,55 @@
+{
+ "fps": 30,
+ "attempts": [
+  {
+   "level": 1,
+   "speed": 0.4,
+   "start": 0,
+   "release": 18,
+   "impact": 45,
+   "hold": 32,
+   "rw": 8,
+   "obj": "gummy",
+   "word": "CHEWY",
+   "end": 85
+  },
+  {
+   "level": 2,
+   "speed": 0.6,
+   "start": 85,
+   "release": 103,
+   "impact": 121,
+   "hold": 32,
+   "rw": 8,
+   "obj": "donut",
+   "word": "GLAZED",
+   "end": 161
+  },
+  {
+   "level": 3,
+   "speed": 0.8,
+   "start": 161,
+   "release": 179,
+   "impact": 192,
+   "hold": 32,
+   "rw": 8,
+   "obj": "cereal",
+   "word": "CRUNCH",
+   "end": 232
+  },
+  {
+   "level": 4,
+   "speed": 1.0,
+   "start": 232,
+   "release": 250,
+   "impact": 261,
+   "hold": 31,
+   "rw": 8,
+   "obj": "choco",
+   "word": "CANDLE",
+   "end": 300
+  }
+ ],
+ "total": 300,
+ "offset": 265
+}
