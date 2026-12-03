@@ -1,0 +1,38 @@
+2 FATOS (BR) — Por que a cabeça "congela" quando você toma sorvete rápido (03/12/2026)  (~20 s)
+Texto no topo desde o frame 0: "SEU CÉREBRO CONGELA? 🍦🥶"
+
+VOZ DO GABRIEL (gancho → explicação curta → experiência com crianças → dica; acaba com pergunta)
+[excited] Toma sorvete rápido… e AI! A cabeça congela!
+[curious] Mas calma: o seu cérebro não congela de verdade.
+[amazed] O frio no céu da boca aperta os vasinhos… e depois eles se abrem de uma vez. É isso que dói!
+[playful] No Canadá, cientistas deram sorvete pra 145 crianças: quem comeu em menos de 5 segundos teve o DOBRO de dor de cabeça!
+[mischievously] Dica: encosta a língua no céu da boca pra esquentar.
+[curious] Você come sorvete devagar ou rápido? Comenta!
+
+FONTES
+- O frio no céu da boca/garganta faz os vasos sanguíneos da cabeça apertarem por um momento e depois alargarem; isso estimula o nervo trigémeo e a dor parece vir da cabeça. — Live Science (neurologista Dr. Stephanie Goldberg; refere o estudo FASEB Journal 2012): https://livescience.com/health/what-is-a-brain-freeze
+- Estudo de 2012 (Experimental Biology / FASEB): a artéria cerebral anterior alarga logo antes da dor e estreita quando a dor passa. — Scientific American: https://www.scientificamerican.com/podcast/episode/blood-flow-fingered-in-ice-cream-he-12-04-25
+- 145 alunos (média 12,7 anos) de uma escola de Hamilton, Canadá: comer 100 ml de sorvete em menos de 5 s → 27% com dor de cabeça; devagar (mais de 30 s) → 13% (risco ~2,2×). — Kaczorowski & Kaczorowski (2002), BMJ: https://pmc.ncbi.nlm.nih.gov/articles/PMC139031
+- Dica: tirar o gelado da boca e encostar a língua ou o polegar limpo no céu da boca para aquecer; água morna também ajuda. — Live Science citando Johns Hopkins Medicine (link acima).
+- Cortado por falta de fonte fiável: "dura exatamente X segundos" para toda a gente (o BMJ só diz que 59% durou menos de 10 s).
+
+NOTAS DE MONTAGEM
+- Frame 0: criança a dar uma dentada enorme num sorvete, olhos arregalados, cabeça a ficar azul com cristais de gelo; texto no topo fixo.
+- "não congela de verdade": cérebro com ❌ sobre o gelo.
+- "aperta os vasinhos… abrem de uma vez": vasos a apertar (azul) e depois a inchar (vermelho) com "BOING", raios de dor 💥.
+- "Canadá… 145 crianças": sala de aula, cronómetro "5 s" vs "30 s", barras 27% vs 13% (DOBRO!).
+- "língua no céu da boca": boca em corte com a língua a subir e ondas de calor 🔥.
+- Fim: botões DEVAGAR 🐢 / RÁPIDO ⚡. Legendas sincronizadas com align3.py, zona segura (y≈1450).
+
+LEGENDA
+Sua cabeça "congela" quando toma sorvete rápido? 🍦🥶
+O frio no céu da boca aperta os vasinhos e depois eles abrem de uma vez 🧠💥
+Quem come em menos de 5 segundos tem o DOBRO de chance!
+Você come DEVAGAR 🐢 ou RÁPIDO ⚡? Comenta 👇 e manda pra quem devora sorvete!
+#curiosidades #fatos #corpohumano #sorvete #2fatos
+
+TÍTULO YOUTUBE
+Por que a cabeça congela quando você toma sorvete? 🍦🥶 #shorts
+
+COMENTÁRIO PARA FIXAR
+Já sentiu a cabeça congelar? 🥶 Testa a dica da língua no céu da boca e conta aqui se funcionou 👇

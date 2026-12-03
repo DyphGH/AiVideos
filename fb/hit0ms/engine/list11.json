@@ -1,0 +1,7 @@
+[
+ {"n":"42-legs-reindeer-spiders","mode":"legs3","t1":"HOW MANY LEGS?","t2":"COUNT CAREFULLY... MOST PEOPLE MISS SOME","acc":"#ff8787","bg1":"#2a0606","bg2":"#8a1c1c","panel":"#fff5f5","ink":"#3a0b0b","ans":32,
+  "items":[["spider",200,380,0.8],["reindeer",540,430,0.84],["spider",880,380,0.8],["stool",175,800,0.9],["dog",420,800,0.78],["elf",660,815,1.15],["stool",905,800,0.9]],
+  "bd":["SPIDERS 2×8 + REINDEER 4 + DOG 4","+ ELF 2 + STOOLS 2×3  →  16+4+4+2+6 = 32"]},
+ {"n":"43-spot-the-8","mode":"grid","icon":"letter","font":"60px Anton","char":"B","odd":"8","ink":"#08203a","t1":"SPOT THE 8 AMONG THE B'S","t2":"ONLY 1 IN 10 FIND IT IN 10 SECONDS","acc":"#4dabf7","bg1":"#04142a","bg2":"#0e4a8a","panel":"#f2f8ff","lab":"#4a6a9a","cols":10,"rows":12,"or":5,"oc":8,"sc":1},
+ {"n":"44-squares-7x7","mode":"sq","t1":"HOW MANY SQUARES?","t2":"HINT: IT'S NOT 49","acc":"#b197fc","bg1":"#160a2e","bg2":"#4b2a8a","panel":"#f8f5ff","ink":"#1a0e33","x0":225,"y0":230,"size":630,"n4":7,"ans":140}
+]

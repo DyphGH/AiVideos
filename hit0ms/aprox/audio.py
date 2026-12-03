@@ -14,7 +14,7 @@ vf=lambda f:((f-off)%T)/fps   # frame da timeline → segundos do vídeo
 # batida de fundo (pulso grave + hi-hat) a 120 bpm
 for k in range(int(T/fps*2)):
     t0=k*0.5
-    if KIND in ('brulee','gema'):   # tique-taque de relógio (sem música)
+    if KIND in ('brulee','gema','lava'):   # tique-taque de relógio (sem música)
         w=tt(.04);f0=2600 if k%2==0 else 1900;add((bp(noise(.04),f0*0.7,f0*1.4)*0.6+np.sin(2*np.pi*f0*w)*0.4)*np.exp(-w*260),t0,0.3);continue
     w=tt(.18);add(np.sin(2*np.pi*55*w*(1-w))*np.exp(-w*18),t0,0.35)
     add(hp(noise(.03),7000)*np.exp(-tt(.03)*120),t0+0.25,0.06)
@@ -92,6 +92,22 @@ for a in TL['attempts']:
         for _ in range(22):                                                                          # cacos de caramelo a tilintar
             f0=rng.uniform(3000,8000);dd=rng.uniform(.03,.09);w=tt(dd);add(np.sin(2*np.pi*f0*w)*np.exp(-w*(50+rng.uniform(0,60))),p+abs(rng.normal(0.32,0.16)),rng.uniform(.05,.14))
         w=tt(.45);sq=bp(noise(.45),200,1500)*(0.6+0.4*np.sin(2*np.pi*w*(8+20*w)));add(sq*np.exp(-w*7)*np.minimum(1,w/0.04),vf(cf+3),0.45)   # colher a entrar no creme
+        rw=vf(cf+a['hold']);w=tt(.35);f=np.linspace(2400,300,len(w));add(np.sin(2*np.pi*np.cumsum(f)/SR)*np.sin(np.pi*w/.35)*0.12,rw)   # rewind baixinho
+        add(bp(noise(.35),500,4000)*np.sin(np.pi*tt(.35)/.35),rw,0.08)
+        continue
+    if KIND=='lava':
+        # colher a descer: sopro suave que cresce
+        w=tt(dur);add(lp(noise(dur),450)*np.minimum(1,w/0.2)*(0.15+0.85*(w/dur)**2),vf(s),0.18)
+        p=vf(cf+1)
+        add(hp(noise(.035),1500)*np.exp(-tt(.035)*120),p,0.8)                                       # crosta fina do bolo a estalar
+        for j in range(12):                                                                          # migalhas a ceder (crepitar macio)
+            dd=rng.uniform(.004,.012);add(bp(noise(dd),1200,5000)*np.exp(-tt(dd)*350),p+0.01+j*0.012+rng.uniform(0,.006),rng.uniform(.15,.4))
+        w=tt(.2);add(np.sin(2*np.pi*np.cumsum(160*np.exp(-w*14)+70)/SR)*np.exp(-w*18),vf(cf+2),0.55)   # colher a afundar (thud macio)
+        q=vf(cf+3)
+        w=tt(.16);add(np.sin(2*np.pi*np.cumsum(380*np.exp(-w*22)+100)/SR)*np.exp(-w*22),q,0.75)        # GLOOP do chocolate a sair
+        w=tt(1.3);oz=lp(noise(1.3),600)*(0.55+0.45*np.sin(2*np.pi*w*(4+7*w)));add(oz*np.minimum(1,w/0.06)*np.exp(-w*2.0),q+0.02,0.8)   # chocolate a escorrer (ooze grosso)
+        for j in range(10):                                                                         # bolhas viscosas
+            w=tt(.1);f0=rng.uniform(110,260);add(np.sin(2*np.pi*np.cumsum(f0*np.exp(-w*16)+50)/SR)*np.exp(-w*36),q+0.1+j*0.08+rng.uniform(0,.04),rng.uniform(.12,.26))
         rw=vf(cf+a['hold']);w=tt(.35);f=np.linspace(2400,300,len(w));add(np.sin(2*np.pi*np.cumsum(f)/SR)*np.sin(np.pi*w/.35)*0.12,rw)   # rewind baixinho
         add(bp(noise(.35),500,4000)*np.sin(np.pi*tt(.35)/.35),rw,0.08)
         continue
