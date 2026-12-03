@@ -1,0 +1,65 @@
+@milozero_ — EPISÓDIO 1 — NARRAÇÃO (inglês, voz jovem masculina, ElevenLabs)
+Formato igual ao @caiozerinho, sem votações. ~45 s. Acaba quando a voz acaba.
+Gera tudo num só áudio, com pausas, e guarda como public/milo1.mp3
+
+The automatic door didn't open. Not for me.
+In Brightwell, every door reads your follower count.
+And mine says zero.
+No bus. No lunch line. And no homecoming. You need a hundred K… or you stay outside.
+Thirty days.
+Then Skye Monroe walked in. Two point seven million.
+She looked at the number above my head… and laughed.
+"Zeros don't exist."
+She posted it. One point two million views.
+Everyone saw me. Nobody followed.
+Then my counter moved. Zero… to one.
+Someone called jaybird_07… followed me.
+My followers are real. Follow this account, and you're one of them.
+Comment, and I'll read it tomorrow.
+
+TEMPOS ALVO + PLANOS
+HUD fixo no topo desde o frame 0:  DAY 1/30 · HOMECOMING IN 30 DAYS · 👤 0  (+ barra de progresso)
+Legendas: palavra a palavra, grandes, contorno preto; palavra-chave a AMARELO (indicada em MAIÚSCULAS).
+
+0,0 s  "The AUTOMATIC door didn't open. Not for me."
+       Frame 0 já em ação: Milo bate de cara na porta de vidro (bonk + tremor). Porta com sensor vermelho "0".
+2,8 s  "In Brightwell, every door READS your follower count."
+       Outros alunos passam: balões 👤 48K, 👤 312, 👤 9.4K — porta abre com "ding" verde.
+6,3 s  "And mine says ZERO."
+       Close-up na cara do Milo; balão 👤 0 aparece com pop por cima da cabeça.
+8,3 s  "No BUS. No LUNCH line. And no HOMECOMING. You need a HUNDRED K… or you stay outside."
+       Cortes rápidos (~1 s cada): porta do autocarro fecha-lhe na cara; scanner da cantina vermelho; cartaz "HOMECOMING — 100K ONLY".
+13,8 s "Thirty DAYS."
+       Contador do HUD "HOMECOMING IN 30 DAYS" faz zoom/pulsa.
+15,0 s "Then SKYE MONROE walked in. Two point seven MILLION."
+       Skye entra em câmara lenta, as portas abrem-se sozinhas; balão 👑 2.7M dourado.
+19,0 s "She looked at the number above my head… and LAUGHED."
+       Skye semicerra os olhos para o 0, depois ri; amigas atrás a rir. Fundo desfocado.
+23,0 s "\"Zeros don't EXIST.\""
+       Plano da Skye a dizer a frase, legenda a vermelho.
+25,0 s "She POSTED it. One point two million VIEWS."
+       Ecrã de telemóvel: Reel do Milo a bater na porta, contador ▶ 1.2M a subir; comentários a passar:
+       "lmaooo who is that" · "imagine having 0 followers 💀" · "the door said NO"
+29,5 s "Everyone SAW me. Nobody FOLLOWED."
+       Perfil do Milo: 0 publicações · 0 seguidores (círculo vermelho) · botão "Follow" azul.
+32,5 s "Then my counter MOVED. Zero… to ONE."
+       HUD: 👤 0 → 👤 1 com pop e brilho; Milo de olhos arregalados.
+36,0 s "Someone called JAYBIRD_07… followed me."
+       Notificação grande no telemóvel: "jaybird_07 started following you" com avatar — nome bem legível.
+       (A partir do ep. 2: usar nomes REAIS de seguidores novos da @milozero_.)
+39,0 s "My followers are REAL. FOLLOW this account, and you're ONE of them."
+       FECHO FIXO (todos os episódios): ecrã do perfil @milozero_ com seta animada para o botão "Follow";
+       texto: "MILO'S FOLLOWERS = THIS ACCOUNT'S FOLLOWERS" + HUD a subir.
+43,0 s "COMMENT, and I'll READ it tomorrow."
+       Caixa de comentário a piscar + exemplo de comentário a ser "lido" pelo Milo. Corte seco no fim da voz.
+
+REGRA DA SÉRIE
+- Contador do HUD = seguidores reais da @milozero_ no dia em que o episódio é feito.
+- Cada episódio mostra o nome de 1–3 seguidores reais novos ("X followed me").
+- Cada episódio lê 1–2 comentários reais do episódio anterior (ecrã estilo "LIVE", como o Caio).
+- Fecho sempre igual: os seguidores do Milo são os desta conta + "Comment, and I'll read it".
+
+LEGENDA DO POST
+In my town, 0 followers = you don't exist. Day 1/30. Follow and become one of Milo's followers 0️⃣ #animation #series #storytime
+COMENTÁRIO FIXADO
+Say something to Milo 👇 he reads the comments in the next episode

@@ -24,6 +24,7 @@ import {Story3, STORY3_FRAMES} from './Story3';
 import {Story4, STORY4_FRAMES} from './Story4';
 import {Story6, STORY6_FRAMES} from './Story6';
 import {FPS} from './timeline';
+import {MiloEp1, MILO1_FRAMES, MILO_FPS} from './MiloEp1';
 
 export const Root: React.FC = () => (
   <>
@@ -52,5 +53,6 @@ export const Root: React.FC = () => (
     <Composition id="FactoMindinho" component={FactoMindinho} durationInFrames={MB_FRAMES} fps={FPS_MB} width={1080} height={1920} />
     <Composition id="FactoGta" component={FactoGta} durationInFrames={GTA_FRAMES} fps={FPS_GTA} width={1080} height={1920} />
     <Composition id="FactoLer" component={FactoLer} durationInFrames={LER_FRAMES} fps={FPS_LER} width={1080} height={1920} />
+      <Composition id="MiloEp1" component={MiloEp1} durationInFrames={MILO1_FRAMES} fps={MILO_FPS} width={1080} height={1920} />
   </>
 );
