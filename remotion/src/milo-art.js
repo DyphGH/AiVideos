@@ -363,7 +363,7 @@ function buildMilo(name, t, dur, st) {
     body = `<g transform="translate(${540 + dx} ${960 + dy}) rotate(${r}) scale(${z}) translate(-540 -960)">${body}</g>`;
     if (t < 0.1) body += `<rect width="1080" height="1920" fill="#fff" opacity="${0.35 * (1 - t / 0.1)}"/>`;
   }
-  const showHud = !['end', 'story1', 'storyLive', 'storyTomorrow'].includes(name) || st.hud;
+  const showHud = !['end', 'story1', 'storyLive', 'storyTomorrow', 'reply'].includes(name) || st.hud;
   return `${defs()}<g stroke-linejoin="round" stroke-linecap="round">${body}</g>${showHud ? hud(st.day, st.left, st.foll, st.gt, st.follPop, st.noFoll) : ''}`;
 }
 
@@ -538,6 +538,22 @@ MZ.storyTomorrow = (t, dur, st) => {
   o += person({ ...JADE, x: 790, y: 1500, s: 0.62, expr: 'smile', flip: true, still: true }, t);
   o += fbubble(790, 920, '1.9M', 1);
   o += `<text x="540" y="820" font-family="A" font-size="52" fill="#f6c744" text-anchor="middle" stroke="${INK}" stroke-width="8" paint-order="stroke fill">and skye is watching…</text>`;
+  return o;
+};
+
+// Resposta do Milo a respostas de stories
+MZ.reply = (t, dur, st) => {
+  let o = rays(t);
+  const k = mpopS(t, 0.05, 0.3);
+  const txt = st.replyText || '', lines = [];
+  let cur = ''; txt.split(' ').forEach((w) => { if ((cur + ' ' + w).trim().length > 26) { lines.push(cur.trim()); cur = w; } else cur += ' ' + w; }); if (cur.trim()) lines.push(cur.trim());
+  const h = 130 + lines.length * 70;
+  o += `<g transform="translate(540 ${330 + h / 2}) scale(${k}) rotate(-2)" font-family="A" stroke="none"><rect x="-440" y="${-h / 2}" width="880" height="${h}" rx="40" fill="#fff" stroke="${INK}" stroke-width="10"/>
+  ${userIcon(-370, -h / 2 + 62, 1.3)}<text x="-320" y="${-h / 2 + 80}" font-size="50" fill="#666">@${st.replyUser}</text>
+  ${lines.map((l, i) => `<text x="0" y="${-h / 2 + 170 + i * 70}" font-size="64" fill="${INK}" text-anchor="middle" font-family="A, 'Noto Color Emoji'">${l}</text>`).join('')}</g>`;
+  o += `<g transform="translate(160 ${330 + h + 80})"><text x="0" y="0" font-family="A" font-size="44" fill="#f6c744" stroke="${INK}" stroke-width="8" paint-order="stroke fill">replied to your story</text></g>`;
+  o += person({ ...MILO, x: 540, y: 1760, s: 1.15, expr: 'neutral' }, t);
+  o += `<g transform="translate(0 0)">${banner(1700, 'EP. 2 · TONIGHT', t)}</g>`;
   return o;
 };
 
