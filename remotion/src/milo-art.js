@@ -1,6 +1,7 @@
 // ===== @milozero_ — "Zero: 30 Days to Exist" (série em inglês, formato @caiozerinho) =====
 // Arte toda em SVG gerado em código. buildMilo(shotName, t, dur, state) devolve o SVG 1080x1920.
 const MZ = {};
+let MZ_TALKER = null, MZ_GT = 0;
 const mclamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const mease = (v) => (v < 0.5 ? 2 * v * v : 1 - Math.pow(-2 * v + 2, 2) / 2);
 const mpop = (t, t0, d = 0.3) => { const k = mclamp((t - t0) / d, 0, 1); return k <= 0 ? 0 : k < 1 ? 1 + 0.25 * Math.sin(k * Math.PI) * (1 - k) + (k - 1) * 0 : 1; };
@@ -51,9 +52,12 @@ function person(o, t = 0) {
   g += hairFront(o.hair, hairC);
   g += face(o.expr || 'neutral', t, o.lashes, o.blink);
   if (o.blush) g += `<ellipse cx="430" cy="600" rx="32" ry="16" fill="#ff7a8a" opacity=".5" stroke="none"/><ellipse cx="650" cy="600" rx="32" ry="16" fill="#ff7a8a" opacity=".5" stroke="none"/>`;
+  if (o.name && o.name === MZ_TALKER && Math.sin(MZ_GT * 26) > -0.2) g += `<ellipse cx="545" cy="645" rx="${26 + 8 * Math.abs(Math.sin(MZ_GT * 13))}" ry="${18 + 14 * Math.abs(Math.sin(MZ_GT * 17))}" fill="#4a1a1a" stroke="${INK}" stroke-width="9"/>`;
   const fl = o.flip ? -1 : 1;
-  const rot = o.lean || 0;
-  return `<g transform="translate(${o.x} ${o.y}) rotate(${rot}) scale(${s * fl} ${s}) translate(-540 ${o.legs ? -1520 : -1000})">${g}</g>`;
+  const ph = (o.x || 0) * 0.013;
+  const bob = o.still ? 0 : Math.sin(MZ_GT * 2.6 + ph) * 7 * s * (o.legs ? 0.4 : 1);
+  const rot = (o.lean || 0) + (o.still ? 0 : Math.sin(MZ_GT * 1.8 + ph) * 1.6);
+  return `<g transform="translate(${o.x} ${o.y + bob}) rotate(${rot}) scale(${s * fl} ${s}) translate(-540 ${o.legs ? -1520 : -1000})">${g}</g>`;
 }
 function shade(c) { const n = parseInt(c.slice(1), 16); const r = Math.max(0, (n >> 16) - 22), gg = Math.max(0, ((n >> 8) & 255) - 22), b = Math.max(0, (n & 255) - 22); return '#' + ((r << 16) | (gg << 8) | b).toString(16).padStart(6, '0'); }
 function hairFront(kind, c) {
@@ -87,8 +91,8 @@ function face(expr, t, lashes, blink) {
   const nose = `<path d="M540 545 Q528 590 545 600" fill="none" stroke="#00000055" stroke-width="9" stroke-linecap="round"/>`;
   return brows + eyes + nose + mouth;
 }
-const MILO = { skin: '#b5764a', hair: 'twists', hairC: '#1c1410', top: '#e3a72f', top2: '#c98d1c', pants: '#2f3b63', headphones: true };
-const SKYE = { skin: '#f1c7a5', hair: 'long', hairC: '#f2d27a', top: '#b48cf0', top2: '#9a70dd', pants: '#f4f4f4', hoodie: false, inner: '#fff', lashes: true, earrings: true, neck: '#e2b28f' };
+const MILO = { name: 'milo', skin: '#b5764a', hair: 'twists', hairC: '#1c1410', top: '#e3a72f', top2: '#c98d1c', pants: '#2f3b63', headphones: true };
+const SKYE = { name: 'skye', skin: '#f1c7a5', hair: 'long', hairC: '#f2d27a', top: '#b48cf0', top2: '#9a70dd', pants: '#f4f4f4', hoodie: false, inner: '#fff', lashes: true, earrings: true, neck: '#e2b28f' };
 const KIDS = [
   { skin: '#8d5a3b', hair: 'curly', hairC: '#2a1a12', top: '#e0483a', top2: '#b8382c', pants: '#24304f' },
   { skin: '#f0c9a6', hair: 'short', hairC: '#7a4a24', top: '#3aa676', top2: '#2d8a61', pants: '#3a3a4a' },
@@ -97,17 +101,17 @@ const KIDS = [
 ];
 
 // ---------- UI ----------
-function fmtK(n) { if (n >= 1e6) return (n / 1e6).toFixed(1).replace('.0', '') + 'M'; if (n >= 1e3) return (n / 1e3).toFixed(n >= 1e4 ? 0 : 1).replace('.0', '') + 'K'; return String(n); }
+function fmtK(n) { if (n >= 1000 && n < 10000) return n.toLocaleString('en-US'); if (n >= 1e6) return (n / 1e6).toFixed(1).replace('.0', '') + 'M'; if (n >= 1e3) return (n / 1e3).toFixed(n >= 1e4 ? 0 : 1).replace('.0', '') + 'K'; return String(n); }
 function userIcon(x, y, s, c = INK) { return `<g transform="translate(${x} ${y}) scale(${s})"><circle cx="0" cy="-10" r="13" fill="none" stroke="${c}" stroke-width="7"/><path d="M-24 26 Q0 -2 24 26" fill="none" stroke="${c}" stroke-width="7" stroke-linecap="round"/></g>`; }
 function crownIcon(x, y, s) { return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-28 18 L-30 -16 L-14 0 L0 -22 L14 0 L30 -16 L28 18 Z" fill="#f6c744" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/></g>`; }
 // bolha de seguidores ("👤 48K")
 function fbubble(x, y, text, k = 1, gold = false) {
   if (k <= 0) return '';
   const w = 140 + text.length * 36;
-  return `<g transform="translate(${x} ${y}) scale(${k})"><rect x="${-w / 2}" y="-44" width="${w}" height="88" rx="44" fill="${gold ? '#2a2140' : '#fff'}" stroke="${gold ? '#f6c744' : INK}" stroke-width="7"/>${gold ? crownIcon(-w / 2 + 52, 2, 1.1) : userIcon(-w / 2 + 52, 2, 1.25)}<text x="${-w / 2 + 96}" y="22" font-family="A" font-size="62" fill="${gold ? '#f6c744' : INK}" stroke="none">${text}</text></g>`;
+  return `<g transform="translate(${x} ${y + Math.sin(MZ_GT * 3 + x * 0.01) * 6}) scale(${k})"><rect x="${-w / 2}" y="-44" width="${w}" height="88" rx="44" fill="${gold ? '#2a2140' : '#fff'}" stroke="${gold ? '#f6c744' : INK}" stroke-width="7"/>${gold ? crownIcon(-w / 2 + 52, 2, 1.1) : userIcon(-w / 2 + 52, 2, 1.25)}<text x="${-w / 2 + 96}" y="22" font-family="A" font-size="62" fill="${gold ? '#f6c744' : INK}" stroke="none">${text}</text></g>`;
 }
 // HUD do topo (DAY / HOMECOMING IN / FOLLOWERS) estilo Caio
-function hud(day, left, foll, t, follPop = -1) {
+function hud(day, left, foll, t, follPop = -1, noFoll = false) {
   const k = follPop >= 0 ? (t >= follPop ? 1 + 0.25 * Math.max(0, 1 - (t - follPop) / 0.4) : 1) : 1;
   const prog = day / 30;
   return `<g font-family="A" stroke="none">
@@ -116,12 +120,12 @@ function hud(day, left, foll, t, follPop = -1) {
   <text x="140" y="180" font-size="66" fill="#fff" text-anchor="middle">${day}/30</text>
   <text x="470" y="112" font-size="26" fill="#9aa3c7" text-anchor="middle" letter-spacing="2">HOMECOMING IN</text>
   <text x="470" y="180" font-size="66" fill="#fff" text-anchor="middle">${left} DAYS</text>
-  <text x="850" y="112" font-size="26" fill="#9aa3c7" text-anchor="middle" letter-spacing="2">FOLLOWERS</text>
-  <g transform="translate(850 158) scale(${k})"><rect x="-130" y="-38" width="260" height="76" rx="38" fill="#fff" stroke="${INK}" stroke-width="5"/>${userIcon(-80, 2, 1.05)}<text x="20" y="22" font-size="56" fill="${foll === 0 ? '#e0483a' : '#1aa860'}" text-anchor="middle">${fmtK(foll)}</text></g>
+  ${noFoll ? '' : `<text x="850" y="112" font-size="26" fill="#9aa3c7" text-anchor="middle" letter-spacing="2">FOLLOWERS</text>`}
+  <g transform="translate(850 158) scale(${k})" opacity="${noFoll ? 0 : 1}"><rect x="-130" y="-38" width="260" height="76" rx="38" fill="#fff" stroke="${INK}" stroke-width="5"/>${userIcon(-80, 2, 1.05)}<text x="20" y="22" font-size="56" fill="${foll === 0 ? '#e0483a' : '#1aa860'}" text-anchor="middle">${fmtK(foll)}</text></g>
   <rect x="60" y="236" width="960" height="10" rx="5" fill="#ffffff44"/><rect x="60" y="236" width="${Math.max(14, 960 * prog)}" height="10" rx="5" fill="#4cc3f0"/>
   <text x="1020" y="276" font-size="22" fill="#f6c744" text-anchor="end" letter-spacing="2">@MILOZERO_</text></g>`;
 }
-function blur(inner, b = 9) { return `<g filter="url(#mzb${b})">${inner}</g>`; }
+function blur(inner, b = 9) { const dx = Math.sin(MZ_GT * 0.7) * 25; return `<g filter="url(#mzb${b})"><g transform="translate(${dx} 0) scale(1.05) translate(-27 -48)">${inner}</g></g>`; }
 function defs() { return `<defs><filter id="mzb9" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="9"/></filter><filter id="mzb5"><feGaussianBlur stdDeviation="5"/></filter><filter id="mzb18" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="18"/></filter>
 <radialGradient id="mzspot" cx="50%" cy="40%" r="70%"><stop offset="0" stop-color="#3b2f86"/><stop offset="1" stop-color="#120d2e"/></radialGradient>
 <linearGradient id="mzglass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bfe9ff" stop-opacity=".75"/><stop offset="1" stop-color="#7fb8d8" stop-opacity=".55"/></linearGradient></defs>`; }
@@ -325,17 +329,17 @@ MZ.notif = (t, dur) => { // notificação jaybird_07
   if (k > 0) o += `<g transform="translate(540 ${y}) scale(${k})" font-family="A" stroke="none"><rect x="-470" y="-120" width="940" height="240" rx="40" fill="#fff" stroke="${INK}" stroke-width="8"/>${avatarCircle(-360, 0, 72, 'kid')}<text x="-260" y="-18" font-size="64" fill="${INK}">jaybird_07</text><text x="-260" y="52" font-size="44" fill="#666">started following you</text><rect x="250" y="-40" width="180" height="80" rx="20" fill="#4cc3f0"/><text x="340" y="16" font-size="40" fill="${INK}" text-anchor="middle">Follow back</text></g>`;
   return cam(o, t, dur, 1.0, 1.05, 540, 900);
 };
-MZ.end = (t, dur) => { // fecho fixo: seguidores do Milo = seguidores desta conta + comenta
+MZ.end = (t, dur, st) => { // fecho fixo: seguidores do Milo = seguidores desta conta + comenta
   let o = `<rect width="1080" height="1920" fill="url(#mzspot)"/>`;
   let inner = `<rect x="-330" y="-610" width="660" height="1220" fill="#fff"/><g font-family="A" stroke="none">`;
   inner += `<text x="-300" y="-520" font-size="40" fill="${INK}">milozero_</text>${avatarCircle(-200, -390, 90, 'milo')}`;
-  const f = 1;
-  [['1', 'posts', -10], [String(f), 'followers', 120], ['0', 'following', 250]].forEach(([n, l, x]) => (inner += `<text x="${x}" y="-395" font-size="52" fill="${INK}" text-anchor="middle">${n}</text><text x="${x}" y="-355" font-size="24" fill="#777" text-anchor="middle">${l}</text>`));
+  const f = st && st.foll ? st.foll.toLocaleString('en-US') : 1;
+  [[String(st && st.posts || 1), 'posts', -10], [String(f), 'followers', 120], ['0', 'following', 250]].forEach(([n, l, x]) => (inner += `<text x="${x}" y="-395" font-size="52" fill="${INK}" text-anchor="middle">${n}</text><text x="${x}" y="-355" font-size="24" fill="#777" text-anchor="middle">${l}</text>`));
   inner += `<text x="-300" y="-250" font-size="30" fill="${INK}">Milo "Zero" | 30 Days</text><text x="-300" y="-210" font-size="24" fill="#555">In my town, 0 followers = you don't exist 0️⃣</text>`;
   const pulse = 1 + 0.06 * Math.sin(t * 9);
   inner += `<g transform="translate(-120 -130) scale(${pulse})"><rect x="-180" y="-38" width="360" height="76" rx="16" fill="#3d7bff"/><text x="0" y="16" font-size="40" fill="#fff" text-anchor="middle">Follow</text></g><rect x="80" y="-168" width="220" height="76" rx="16" fill="#eee"/><text x="190" y="-116" font-size="36" fill="${INK}" text-anchor="middle">Message</text>`;
   for (let i = 0; i < 6; i++) inner += `<rect x="${-330 + (i % 3) * 222}" y="${-60 + Math.floor(i / 3) * 300}" width="216" height="294" fill="${i === 0 ? '#2b2160' : '#e6e6ee'}"/>`;
-  inner += `<text x="-222" y="100" font-size="34" fill="#fff" text-anchor="middle">EP. 1</text></g>`;
+  inner += `<text x="-222" y="100" font-size="34" fill="#fff" text-anchor="middle">EP. ${st && st.posts || 1}</text></g>`;
   o += phone(inner, 540, 1080, 0.86, 0);
   // seta para o Follow
   const ax = 540 + (-120) * 0.86, ay = 1080 + (-130) * 0.86, bob = Math.sin(t * 8) * 18;
@@ -350,9 +354,191 @@ MZ.end = (t, dur) => { // fecho fixo: seguidores do Milo = seguidores desta cont
 };
 const MZ_ORDER = ['door', 'others', 'face0', 'bus', 'lunch', 'poster', 'days', 'skye', 'skyeLook', 'zeros', 'viral', 'profile', 'counter', 'notif', 'end'];
 function buildMilo(name, t, dur, st) {
-  const body = MZ[name](t, dur);
-  const showHud = name !== 'end';
-  return `${defs()}<g stroke-linejoin="round" stroke-linecap="round">${body}</g>${showHud ? hud(st.day, st.left, st.foll, st.gt, st.follPop) : ''}`;
+  MZ_TALKER = st.talker || null; MZ_GT = st.gt || t;
+  let body = MZ[name](t, dur, st);
+  if (name !== 'end' && !st.noCam) {
+    const pk = t < 0.28 ? 1.14 - 0.14 * mease(t / 0.28) : 1;
+    const z = pk * (1 + 0.035 * mclamp(t / Math.max(dur, 0.1), 0, 1));
+    const r = Math.sin(st.gt * 1.1) * 0.7, dx = Math.sin(st.gt * 0.9) * 10, dy = Math.cos(st.gt * 1.3) * 8;
+    body = `<g transform="translate(${540 + dx} ${960 + dy}) rotate(${r}) scale(${z}) translate(-540 -960)">${body}</g>`;
+    if (t < 0.1) body += `<rect width="1080" height="1920" fill="#fff" opacity="${0.35 * (1 - t / 0.1)}"/>`;
+  }
+  const showHud = !['end', 'story1', 'storyLive', 'storyTomorrow'].includes(name) || st.hud;
+  return `${defs()}<g stroke-linejoin="round" stroke-linecap="round">${body}</g>${showHud ? hud(st.day, st.left, st.foll, st.gt, st.follPop, st.noFoll) : ''}`;
 }
+
+
+// ===================== STORIES (formato caiozerinho) =====================
+function rays(t = 0, c1 = '#2a1f6e', c2 = '#3a2c8f') {
+  let g = `<rect width="1080" height="1920" fill="${c1}"/>`;
+  const n = 18, rot = t * 14;
+  for (let i = 0; i < n; i++) { const a0 = ((i / n) * 360 + rot) * Math.PI / 180, a1 = (((i + 0.5) / n) * 360 + rot) * Math.PI / 180; g += `<polygon points="540,960 ${540 + Math.cos(a0) * 2400},${960 + Math.sin(a0) * 2400} ${540 + Math.cos(a1) * 2400},${960 + Math.sin(a1) * 2400}" fill="${c2}" opacity=".55" stroke="none"/>`; }
+  g += `<radialGradient id="mzvig" cx="50%" cy="50%" r="70%"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#0b0820" stop-opacity=".75"/></radialGradient><rect width="1080" height="1920" fill="url(#mzvig)"/>`;
+  const sp = (x, y, r, c = '#f6c744') => `<path d="M${x} ${y - r} Q${x} ${y} ${x + r} ${y} Q${x} ${y} ${x} ${y + r} Q${x} ${y} ${x - r} ${y} Q${x} ${y} ${x} ${y - r} Z" fill="${c}" stroke="none"/>`;
+  g += sp(120, 640, 26, '#fff') + sp(950, 560, 22) + sp(110, 820, 16) + sp(990, 1180, 20, '#fff') + sp(140, 1500, 18);
+  g += `<g opacity=".35" font-family="A" stroke="none"><circle cx="80" cy="1100" r="36" fill="none" stroke="#9aa3c7" stroke-width="5" stroke-dasharray="8 8"/><text x="80" y="1118" font-size="44" fill="#9aa3c7" text-anchor="middle">0</text><circle cx="1000" cy="1520" r="36" fill="none" stroke="#9aa3c7" stroke-width="5" stroke-dasharray="8 8"/><text x="1000" y="1538" font-size="44" fill="#9aa3c7" text-anchor="middle">0</text></g>`;
+  return g;
+}
+function bigPill(x, y, text, k = 1, gold = false) {
+  const w = 230 + text.length * 66;
+  return `<g transform="translate(${x} ${y}) scale(${k})" font-family="A" stroke="none"><rect x="${-w / 2}" y="-85" width="${w}" height="170" rx="85" fill="${gold ? '#2a2140' : '#1b1f33'}" stroke="${gold ? '#f6c744' : '#fff'}" stroke-width="12"/>${gold ? crownIcon(-w / 2 + 105, 4, 2.4) : userIcon(-w / 2 + 100, -4, 2.0, '#fff')}<text x="${-w / 2 + 190}" y="45" font-size="130" fill="${gold ? '#f6c744' : '#fff'}">${text}</text></g>`;
+}
+function tag(x, y, text, k = 1, fill = '#fff', fg = INK, stroke = '#4cc3f0') {
+  const w = 120 + text.length * 34;
+  return `<g transform="translate(${x} ${y}) scale(${k})" font-family="A" stroke="none"><rect x="${-w / 2}" y="-52" width="${w}" height="104" rx="52" fill="${fill}" stroke="${stroke}" stroke-width="10"/><text x="0" y="22" font-size="62" fill="${fg}" text-anchor="middle" letter-spacing="2">${text}</text></g>`;
+}
+function bigText(lines, y, size = 150) { // lines: [[texto, cor]]
+  return lines.map(([s, c], i) => `<text x="540" y="${y + i * size * 1.12}" font-family="A" font-size="${size}" fill="${c}" text-anchor="middle" stroke="${INK}" stroke-width="22" paint-order="stroke fill" stroke-linejoin="round">${s}</text>`).join('');
+}
+function banner(y, text, t = 0) {
+  return `<g transform="translate(0 ${y}) rotate(-3 540 0)"><rect x="-40" y="-75" width="1160" height="150" fill="#4cf0f0" stroke="${INK}" stroke-width="10"/><text x="540" y="45" font-family="A" font-size="110" fill="${INK}" text-anchor="middle" stroke="none">${text}</text></g>`;
+}
+// Story 1 — anúncio da manhã
+MZ.story1 = (t, dur, st) => {
+  let o = rays(t);
+  o += tag(540, 360, 'SOMEONE SAID…', 1, '#fff', INK, '#f6c744');
+  o += person({ ...MILO, x: 540, y: 1330, s: 0.95, expr: 'shock', phone: true, phoneGlow: '#1fd07a' }, t);
+  o += bigText([["STAND NEXT TO ME", '#fff'], ['= +10 FOLLOWERS', '#4cf0f0']], 1230, 112);
+  o += `<text x="540" y="1475" font-family="A" font-size="54" fill="#fff" text-anchor="middle" stroke="${INK}" stroke-width="10" paint-order="stroke fill">is it real? i'm testing it tonight.</text>`;
+  o += banner(1610, 'EP. 2 · TONIGHT', t);
+  return o;
+};
+// Gigante (ep. 2 e teaser)
+MZ.giant = (t, dur, st) => {
+  const land = 0.9, dd = mease(mclamp(t / land, 0, 1));
+  const shake = t > land && t < land + 0.45 ? 9 : t < land ? 3 : 0;
+  let g = blur(hallway(), 5);
+  const gy = 1720 - (1 - dd) * 1500;
+  g += person({ ...KIDS[0], top: '#e0483a', x: 540, y: gy, s: 1.75, expr: t > land + 0.2 ? 'smile' : 'neutral', blink: t > land + 1.2 && t < land + 1.35 }, t);
+  g += person({ ...MILO, x: 830, y: 1880, s: 0.4, legs: true, expr: 'shock', flip: true }, t);
+  g += `<rect width="1080" height="1920" fill="#000" opacity="${t < land ? 0.25 * (1 - dd) : 0}"/>`;
+  if (t > land && !st.noName) g += fbubble(540, 380, st.giantName || 'dmv_prodzz', mpopS(t, land + 0.1, 0.35) * 1.25, true);
+  if (t > land && t < land + 0.7) g += `<g opacity="${1 - (t - land) / 0.7}">${[...Array(8)].map((_, i) => `<circle cx="${100 + i * 125}" cy="${1700 + (i % 2) * 40}" r="${40 + (t - land) * 160}" fill="#d9cdb4" stroke="none"/>`).join('')}</g>`;
+  return cam(g, t, dur, 1.0, 1.05, 540, 1200, shake);
+};
+// Teaser das 18h (vídeo curto)
+MZ.teaser2 = (t, dur, st) => {
+  let o = MZ.giant(t, dur, { ...st, noName: true });
+  if (t > 2.6) { const k = mpopS(t, 2.6, 0.3); o += `<g transform="translate(540 1300) scale(${k}) translate(-540 -1300)">${banner(1300, 'EP. 2 · TONIGHT', t)}</g>`; }
+  return o;
+};
+
+// ===================== EP. 2 =====================
+const JADE = { name: 'jade', skin: '#c68642', hair: 'curly', hairC: '#1a1010', top: '#2fb37a', top2: '#23915f', pants: '#2b2b38', hoodie: false, inner: '#fff', lashes: true, earrings: true };
+function confetti(t, t0, cx = 540, cy = 700, n = 22) {
+  if (t < t0) return '';
+  const k = t - t0; let g = '';
+  for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2 + i, v = 420 + (i % 5) * 90; const x = cx + Math.cos(a) * v * k, y = cy + Math.sin(a) * v * k * 0.8 + 600 * k * k; g += `<rect x="${x}" y="${y}" width="22" height="12" rx="3" fill="${['#f6c744', '#4cc3f0', '#ff6fa8', '#1fd07a'][i % 4]}" transform="rotate(${i * 40 + k * 400} ${x} ${y})" opacity="${Math.max(0, 1 - k / 1.6)}" stroke="none"/>`; }
+  return g;
+}
+MZ.thousand = (t, dur, st) => {
+  let o = rays(t);
+  const target = st.foll0, k = mclamp((t - 0.9) / 1.0, 0, 1), n = Math.round(990 + (target - 990) * (1 - Math.pow(1 - k, 3)));
+  o += person({ ...MILO, x: 540, y: 1700, s: 1.25, expr: t > 1.85 ? 'smile' : 'shock', phone: true, phoneGlow: '#1fd07a' }, t);
+  o += bigPill(540, 600, t < 0.9 ? '990' : n.toLocaleString('en-US'), (t > 1.8 ? 1 + 0.12 * Math.max(0, 1 - (t - 1.8) / 0.3) : 1) * 0.9);
+  o += confetti(t, 1.8, 540, 600);
+  return o;
+};
+MZ.test10 = (t, dur, st) => {
+  const walk = mclamp(t / 2.8, 0, 1);
+  let o = blur(hallway(), 5);
+  o += person({ ...KIDS[2], x: 700, y: 1760, s: 0.6, legs: true, expr: t > 4.2 ? 'smile' : 'neutral', flip: true }, t);
+  o += fbubble(700, 900, 'jaykell2025', mpopS(t, 0.4) * 0.85);
+  o += person({ ...MILO, x: 120 + walk * 300, y: 1760, s: 0.6, legs: true, walk: walk < 1, expr: t > 4.2 ? 'shock' : 'neutral' }, t);
+  if (t > 4.2) { const k = mpopS(t, 4.2, 0.3); o += `<g transform="translate(420 1050) scale(${k})" font-family="A" stroke="none"><rect x="-150" y="-80" width="300" height="160" rx="40" fill="#1fd07a" stroke="${INK}" stroke-width="10"/><text x="0" y="45" font-size="120" fill="#fff" text-anchor="middle">+10</text></g>`; o += confetti(t, 4.2, 420, 1050, 14); }
+  return cam(o, t, dur, 1.0, 1.08, 450, 1300);
+};
+function angel(x, y, s, t) {
+  const fl = Math.sin(t * 14) * 10;
+  return `<g transform="translate(${x} ${y + Math.sin(t * 3) * 8}) scale(${s})">
+  <path d="M-30 0 Q-120 ${-60 - fl} -150 ${20 - fl} Q-90 20 -30 30 Z" fill="#fff" stroke="${INK}" stroke-width="8"/><path d="M30 0 Q120 ${-60 - fl} 150 ${20 - fl} Q90 20 30 30 Z" fill="#fff" stroke="${INK}" stroke-width="8"/>
+  <path d="M-45 20 Q0 -10 45 20 L60 130 L-60 130 Z" fill="#fff" stroke="${INK}" stroke-width="8"/>
+  <circle cx="0" cy="-40" r="48" fill="#f0c9a6" stroke="${INK}" stroke-width="8"/>
+  <path d="M-48 -52 Q0 -110 48 -52 Q20 -75 -48 -52 Z" fill="#f2d27a" stroke="${INK}" stroke-width="7"/>
+  <ellipse cx="0" cy="-118" rx="46" ry="13" fill="none" stroke="#f6c744" stroke-width="10"/>
+  <circle cx="-16" cy="-38" r="7" fill="${INK}"/><circle cx="16" cy="-38" r="7" fill="${INK}"/><path d="M-14 -14 Q0 -4 14 -14" fill="none" stroke="${INK}" stroke-width="6" stroke-linecap="round"/></g>`;
+}
+function turtle(x, y, s, t, flip = 1) {
+  const w = Math.sin(t * 10) * 25;
+  return `<g transform="translate(${x} ${y}) scale(${s * flip} ${s})"><ellipse cx="0" cy="40" rx="150" ry="30" fill="#000" opacity=".2"/>
+  <ellipse cx="-110" cy="25" rx="30" ry="18" fill="#7fc85a" stroke="${INK}" stroke-width="8"/><ellipse cx="90" cy="30" rx="30" ry="18" fill="#7fc85a" stroke="${INK}" stroke-width="8"/>
+  <g transform="rotate(${-40 + w} 110 -30)"><ellipse cx="150" cy="-60" rx="22" ry="45" fill="#7fc85a" stroke="${INK}" stroke-width="8"/></g>
+  <path d="M-130 20 Q-130 -110 0 -110 Q130 -110 130 20 Z" fill="#3d8b37" stroke="${INK}" stroke-width="10"/>
+  <path d="M-60 -95 L-40 -40 L40 -40 L60 -95 M-40 -40 L-80 15 M40 -40 L80 15 M-40 -40 L0 10 L40 -40" fill="none" stroke="#2a6726" stroke-width="8"/>
+  <circle cx="-165" cy="-30" r="48" fill="#7fc85a" stroke="${INK}" stroke-width="8"/><circle cx="-180" cy="-42" r="10" fill="${INK}"/><path d="M-195 -15 Q-180 -5 -165 -15" fill="none" stroke="${INK}" stroke-width="6"/></g>`;
+}
+MZ.shout = (t, dur, st) => {
+  let o = rays(t);
+  o += person({ ...MILO, x: 540, y: 1950, s: 1.05, expr: 'smile', point: false, armUp: true }, t);
+  const names = st.names || [];
+  names.forEach(([n, at], i) => {
+    const k = mpopS(t, at, 0.22); if (k <= 0 || t > st.turtleAt) return;
+    const x = [300, 780, 330, 760, 300, 780, 540][i % 7], y = 470 + i * 118 + Math.sin(t * 5 + i) * 6, rot = (i % 2 ? 4 : -4) + Math.sin(t * 6 + i * 2) * 2;
+    o += `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${k})" font-family="A" stroke="none"><rect x="-260" y="-52" width="520" height="104" rx="52" fill="#fff" stroke="${INK}" stroke-width="8"/>${userIcon(-200, 2, 1.25)}<text x="-150" y="22" font-size="${n.length > 12 ? 46 : 56}" fill="${INK}">@${n}</text></g>`;
+  });
+  if (t > st.turtleAt) {
+    const k = mpopS(t, st.turtleAt, 0.3);
+    o += `<rect width="1080" height="1920" fill="#000" opacity=".35"/>`;
+    o += `<g transform="translate(540 1150) scale(${k}) translate(-540 -1150)">${turtle(330, 1150, 1.55, t)}${turtle(780, 1190, 1.35, t + 0.4, -1)}</g>`;
+    o += fbubble(540, 720, 'lordday_905', k * 1.3);
+  }
+  return o;
+};
+MZ.skye2 = (t, dur, st) => {
+  let o = blur(hallway(), 18);
+  o += `<rect width="1080" height="1920" fill="#3a0a14" opacity="${t > 1.6 ? 0.3 : 0.1}"/>`;
+  o += person({ ...SKYE, x: 520, y: 1700, s: 1.3, expr: t > 1.6 ? 'smug' : 'squint', point: t > 3.3 }, t);
+  o += fbubble(540, 560, '2.7M', mpopS(t, 0.2) * 1.2, true);
+  if (t > 1.7 && t < 3.3) o += `<g transform="translate(860 760) rotate(8) scale(${mpopS(t, 1.7)})">${fbubble(0, 0, fmtK(st.foll0 || 1000), 0.9)}<text x="0" y="-70" font-family="A" font-size="46" fill="#fff" text-anchor="middle" stroke="${INK}" stroke-width="8" paint-order="stroke fill">lol</text></g>`;
+  return cam(o, t, dur, 1.0, 1.08, 540, 900);
+};
+MZ.laugh = (t, dur, st) => {
+  let o = blur(hallway(), 9);
+  KIDS.forEach((k, i) => { o += blur(person({ ...k, x: [140, 940, 260, 820][i], y: [1500, 1500, 1900, 1900][i], s: 0.7, expr: 'laugh', flip: i % 2 === 1 }, t + i), 5); });
+  o += person({ ...SKYE, x: 900, y: 1350, s: 0.55, expr: 'laugh', flip: true }, t);
+  o += person({ ...MILO, x: 540, y: 1800, s: 1.05, expr: 'sad' }, t);
+  for (let i = 0; i < 6; i++) o += `<text x="${120 + (i * 173) % 860}" y="${560 + (i % 3) * 140 - ((t * 140 + i * 30) % 80)}" font-family="A" font-size="${70 + (i % 2) * 20}" fill="#fff" stroke="${INK}" stroke-width="8" paint-order="stroke fill" transform="rotate(${i % 2 ? 8 : -8} ${120 + (i * 173) % 860} 600)">HA</text>`;
+  return cam(o, t, dur, 1.0, 1.06, 540, 1100, 3);
+};
+MZ.angel = (t, dur, st) => {
+  let o = blur(hallway(), 18);
+  o += `<rect width="1080" height="1920" fill="#0b0820" opacity=".3"/>`;
+  o += person({ ...MILO, x: 540, y: 1700, s: 1.3, expr: t > 2.6 ? 'shock' : 'neutral' }, t);
+  const k = mpopS(t, 0.35, 0.35);
+  if (k > 0) { o += `<g transform="translate(900 820) scale(${k})">${angel(0, 0, 0.9, t)}</g>`; o += fbubble(740, 560, 'coop_ersport8', k * 0.85); }
+  if (t > 1.6) for (let i = 0; i < 3; i++) o += `<path d="M${760 - i * 30} ${880 + i * 12} q-20 -10 -40 0" fill="none" stroke="#fff" stroke-width="7" opacity="${0.5 + 0.5 * Math.sin(t * 8 + i)}"/>`;
+  return cam(o, t, dur, 1.0, 1.06, 600, 900);
+};
+MZ.jade = (t, dur, st) => {
+  let o = blur(hallway(), 18);
+  o += blur(person({ ...SKYE, x: 140, y: 1450, s: 0.75, expr: 'squint' }, t), 5);
+  o += `<rect width="1080" height="1920" fill="#0b2a1c" opacity=".2"/>`;
+  o += person({ ...JADE, x: 600, y: 1700, s: 1.3, expr: 'smile' }, t);
+  o += fbubble(600, 560, '1.9M', mpopS(t, 0.3) * 1.2);
+  o += `<g transform="translate(600 430) scale(${mpopS(t, 0.5)})" font-family="A" stroke="none"><text x="0" y="0" font-size="56" fill="#1fd07a" text-anchor="middle" stroke="${INK}" stroke-width="10" paint-order="stroke fill">JADE RIVERA</text></g>`;
+  return cam(o, t, dur, 1.06, 1.0, 600, 900);
+};
+
+// Story "EP. 2 IS LIVE" (23h)
+MZ.storyLive = (t, dur, st) => {
+  let o = rays(t);
+  o += tag(540, 370, `EPISODE ${st.day} IS LIVE`, 1, '#fff', INK, '#4cf0f0');
+  o += bigText([[st.l1 || 'IT ACTUALLY', '#fff'], [st.l2 || 'WORKED.', '#4cf0f0']], 600, 140);
+  o += person({ ...MILO, x: 540, y: 1560, s: 0.95, expr: 'shock', phone: true, phoneGlow: '#1fd07a', still: true }, t);
+  o += `<g transform="translate(840 980) rotate(8)" font-family="A" stroke="none"><rect x="-130" y="-70" width="260" height="140" rx="36" fill="#1fd07a" stroke="${INK}" stroke-width="10"/><text x="0" y="40" font-size="104" fill="#fff" text-anchor="middle">+10</text></g>`;
+  o += bigText([[`WATCH EP. ${st.day} ⬇`, '#fff']], 1560, 110);
+  return o;
+};
+// Story "TOMORROW" (23:30)
+MZ.storyTomorrow = (t, dur, st) => {
+  let o = rays(t, '#1d2a4f', '#243766');
+  o += tag(540, 370, 'TOMORROW', 1, '#fff', INK, '#f6c744');
+  o += bigText([['SHOULD MILO', '#fff'], ['TALK TO JADE?', '#1fd07a']], 600, 130);
+  o += `<g transform="translate(0 0)">${person({ ...MILO, x: 290, y: 1500, s: 0.62, expr: 'shock', still: true }, t)}</g>`;
+  o += person({ ...JADE, x: 790, y: 1500, s: 0.62, expr: 'smile', flip: true, still: true }, t);
+  o += fbubble(790, 920, '1.9M', 1);
+  o += `<text x="540" y="820" font-family="A" font-size="52" fill="#f6c744" text-anchor="middle" stroke="${INK}" stroke-width="8" paint-order="stroke fill">and skye is watching…</text>`;
+  return o;
+};
 
 export {buildMilo};
