@@ -1,0 +1,39 @@
+2 FATOS (BR) — Por que a barriga ronca (04/12/2026)  (~20 s)
+Texto no topo desde o frame 0: "POR QUE SUA BARRIGA RONCA? 🫃🔊"
+
+VOZ DO GABRIEL (gancho → explicação curta → surpresa → nome engraçado; acaba com pergunta)
+[excited] Silêncio total na sala… e a sua barriga: GRRRRR!
+[curious] Mas não é a fome falando: são os MÚSCULOS da sua barriga!
+[amazed] Eles apertam e empurram comida, líquido e ar… e é o ar que faz esse barulhão!
+[playful] Ela ronca até de barriga cheia! Mas vazia ronca mais alto, porque tem muito ar e nada pra abafar o som.
+[mischievously] E esse ronco tem um nome chique: BORBORIGMO!
+[curious] A sua barriga já roncou num lugar silencioso? Comenta!
+
+FONTES
+- O ronco vem dos músculos do estômago e do intestino a contrair (peristaltismo), que empurram comida, líquido e gás. — Scientific American (Mark A. W. Andrews, professor de fisiologia): https://www.scientificamerican.com/article/why-does-your-stomach-gro/ ; Live Science (Tiffany Weir, Colorado State University): https://www.livescience.com/health/food-diet/why-do-our-stomachs-growl
+- Pode roncar com a barriga vazia OU cheia ("can occur at any time, on an empty or full stomach"). — Scientific American (link acima); Live Science: "Your stomach can growl when it's hungry or when it's full".
+- Vazia é mais alto: não há comida a abafar o som; "an empty digestive tract is much noisier… more air than solid material". — Scientific American + Live Science (links acima).
+- Nome: borborigmo (borborygmi), nome dado pelos gregos antigos. — Scientific American (link acima); Wikipedia "Stomach rumble": https://www.wikipedia.org/wiki/Borborygmi
+- Cortado (não entra na voz por tempo): depois de ~2 h com o estômago vazio começam ondas de "limpeza" que se repetem a cada 1–2 h até à próxima refeição (Scientific American).
+
+NOTAS DE MONTAGEM
+- Frame 0: sala de aula silenciosa, criança com olhos arregalados a segurar a barriga, onda sonora "GRRRR" a sair; texto no topo fixo.
+- "não é a fome": balão "FOME?" riscado com ❌, setinha para os músculos.
+- "apertam e empurram": barriga em corte, tubo a apertar em ondas (verde) a empurrar bolinhas de comida, gotas e bolhas de ar; bolha a rebentar com "GRRR".
+- "até de barriga cheia": dois painéis — CHEIA 🍔 (som baixinho) vs VAZIA 💨 (som ENORME, bolhas de ar).
+- "BORBORIGMO": palavra gigante a saltar letra a letra, estilo engraçado.
+- Fim: botões SIM 😳 / NÃO 😎. Legendas sincronizadas com align3.py, zona segura (y≈1450).
+
+LEGENDA
+Sua barriga ronca no silêncio? 😳🔊
+Não é só fome: são os MÚSCULOS da barriga empurrando comida, líquido e ar 💨
+Vazia ela ronca mais alto, porque não tem nada pra abafar o som!
+E o nome disso é BORBORIGMO 🤯
+A sua já roncou num lugar silencioso? Comenta SIM ou NÃO 👇 e manda pra quem tem a barriga mais barulhenta!
+#curiosidades #fatos #corpohumano #barriga #2fatos
+
+TÍTULO YOUTUBE
+Por que a barriga ronca? 😳🔊 #shorts
+
+COMENTÁRIO PARA FIXAR
+Qual foi o lugar mais silencioso em que a sua barriga roncou? 😂 Conta aqui 👇

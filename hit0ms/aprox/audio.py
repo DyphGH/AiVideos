@@ -14,7 +14,7 @@ vf=lambda f:((f-off)%T)/fps   # frame da timeline → segundos do vídeo
 # batida de fundo (pulso grave + hi-hat) a 120 bpm
 for k in range(int(T/fps*2)):
     t0=k*0.5
-    if KIND in ('brulee','gema','lava'):   # tique-taque de relógio (sem música)
+    if KIND in ('brulee','gema','lava','bomb'):   # tique-taque de relógio (sem música)
         w=tt(.04);f0=2600 if k%2==0 else 1900;add((bp(noise(.04),f0*0.7,f0*1.4)*0.6+np.sin(2*np.pi*f0*w)*0.4)*np.exp(-w*260),t0,0.3);continue
     w=tt(.18);add(np.sin(2*np.pi*55*w*(1-w))*np.exp(-w*18),t0,0.35)
     add(hp(noise(.03),7000)*np.exp(-tt(.03)*120),t0+0.25,0.06)
@@ -108,6 +108,27 @@ for a in TL['attempts']:
         w=tt(1.3);oz=lp(noise(1.3),600)*(0.55+0.45*np.sin(2*np.pi*w*(4+7*w)));add(oz*np.minimum(1,w/0.06)*np.exp(-w*2.0),q+0.02,0.8)   # chocolate a escorrer (ooze grosso)
         for j in range(10):                                                                         # bolhas viscosas
             w=tt(.1);f0=rng.uniform(110,260);add(np.sin(2*np.pi*np.cumsum(f0*np.exp(-w*16)+50)/SR)*np.exp(-w*36),q+0.1+j*0.08+rng.uniform(0,.04),rng.uniform(.12,.26))
+        rw=vf(cf+a['hold']);w=tt(.35);f=np.linspace(2400,300,len(w));add(np.sin(2*np.pi*np.cumsum(f)/SR)*np.sin(np.pi*w/.35)*0.12,rw)   # rewind baixinho
+        add(bp(noise(.35),500,4000)*np.sin(np.pi*tt(.35)/.35),rw,0.08)
+        continue
+    if KIND=='bomb':
+        # martelo a balançar: sopro que cresce
+        w=tt(dur);add(lp(noise(dur),500)*np.minimum(1,w/0.2)*(0.15+0.85*(w/dur)**2),vf(s),0.22)
+        p=vf(cf+1)
+        w=tt(.12);add(np.sin(2*np.pi*np.cumsum(260*np.exp(-w*25)+120)/SR)*np.exp(-w*35),p,0.6)       # "toc" do aço na casca
+        add(hp(noise(.03),2000)*np.exp(-tt(.03)*150),p,1.0)                                         # SNAP seco do chocolate temperado
+        w=tt(.08);add(bp(noise(.08),1400,3200)*np.exp(-w*60),p,0.6)                                 # corpo do snap
+        for j in range(16):                                                                          # rachas a correr (crepitar)
+            dd=rng.uniform(.003,.01);add(hp(noise(dd),2200+rng.uniform(0,2500))*np.exp(-tt(dd)*400),p+0.01+j*0.012+rng.uniform(0,.006),rng.uniform(.25,.6))
+        q=vf(cf+3)
+        add(hp(noise(.05),1200)*np.exp(-tt(.05)*80),q,0.9)                                          # CRACK grande (casca a abrir)
+        for j in range(30):                                                                          # lascas a partir (crunch crocante)
+            dd=rng.uniform(.004,.015);add(bp(noise(dd),1500,7000)*np.exp(-tt(dd)*320),q+0.005+j*0.009+rng.uniform(0,.007),rng.uniform(.25,.65)*(1-j/45))
+        w=tt(.5);add(lp(noise(.5),900)*np.exp(-w*6)*np.minimum(1,w/0.02),q+0.01,0.35)               # puff de cacau
+        for _ in range(26):                                                                          # lascas a cair na porcelana (tic-tic)
+            f0=rng.uniform(2200,5000);dd=rng.uniform(.02,.05);w=tt(dd);add((np.sin(2*np.pi*f0*w)*0.6+bp(noise(dd),1500,5000)*0.4)*np.exp(-w*(80+rng.uniform(0,60))),q+abs(rng.normal(0.32,0.15)),rng.uniform(.06,.16))
+        for _ in range(14):                                                                          # marshmallows a cair (thud fofo)
+            w=tt(.07);add(lp(noise(.07),500)*np.exp(-w*45),q+abs(rng.normal(0.4,0.15)),rng.uniform(.15,.3))
         rw=vf(cf+a['hold']);w=tt(.35);f=np.linspace(2400,300,len(w));add(np.sin(2*np.pi*np.cumsum(f)/SR)*np.sin(np.pi*w/.35)*0.12,rw)   # rewind baixinho
         add(bp(noise(.35),500,4000)*np.sin(np.pi*tt(.35)/.35),rw,0.08)
         continue

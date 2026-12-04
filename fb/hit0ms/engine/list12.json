@@ -1,0 +1,9 @@
+[
+ {"n":"45-legs-reindeer-chickens","mode":"legs3","t1":"HOW MANY LEGS?","t2":"COUNT CAREFULLY... MOST PEOPLE MISS SOME","acc":"#ffd43b","bg1":"#1f1600","bg2":"#7a5a00","panel":"#fffbea","ink":"#2a1f00","ans":27,
+  "items":[["reindeer",200,430,0.74],["spider",540,380,0.8],["reindeer",880,430,0.74],["chicken",175,815,0.86],["stool",420,800,0.9],["dog",660,800,0.78],["chicken",905,815,0.86]],
+  "bd":["REINDEER 2×4 + SPIDER 8 + CHICKENS 2×2","+ STOOL 3 + DOG 4  →  8+8+4+3+4 = 27"]},
+ {"n":"46-squares-8x8","mode":"sq","t1":"HOW MANY SQUARES?","t2":"HINT: IT'S NOT 64","acc":"#ff8fab","bg1":"#2a0614","bg2":"#8a1c4a","panel":"#fff5f8","ink":"#33081a","x0":230,"y0":230,"size":620,"n4":8,"ans":204},
+ {"n":"47-legs-three-spiders","mode":"legs3","t1":"HOW MANY LEGS?","t2":"COUNT CAREFULLY... MOST PEOPLE MISS SOME","acc":"#69db7c","bg1":"#03200c","bg2":"#0e6b2e","panel":"#f2fff5","ink":"#062610","ans":35,
+  "items":[["spider",200,380,0.8],["spider",540,380,0.8],["spider",880,380,0.8],["elf",175,815,1.15],["stool",420,800,0.9],["dog",660,800,0.78],["chicken",905,815,0.86]],
+  "bd":["SPIDERS 3×8 + ELF 2 + STOOL 3","+ DOG 4 + CHICKEN 2  →  24+2+3+4+2 = 35"]}
+]

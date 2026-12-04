@@ -1,0 +1,55 @@
+{
+ "fps": 30,
+ "attempts": [
+  {
+   "level": 1,
+   "speed": 0.4,
+   "start": 0,
+   "release": 22,
+   "impact": 49,
+   "hold": 31,
+   "rw": 8,
+   "obj": "hotdog",
+   "word": "HOTDOG",
+   "end": 88
+  },
+  {
+   "level": 2,
+   "speed": 0.6,
+   "start": 88,
+   "release": 103,
+   "impact": 121,
+   "hold": 31,
+   "rw": 8,
+   "obj": "mayo",
+   "word": "FRIES",
+   "end": 160
+  },
+  {
+   "level": 3,
+   "speed": 0.8,
+   "start": 160,
+   "release": 180,
+   "impact": 193,
+   "hold": 31,
+   "rw": 8,
+   "obj": "broc",
+   "word": "GREEN",
+   "end": 232
+  },
+  {
+   "level": 4,
+   "speed": 1.0,
+   "start": 232,
+   "release": 251,
+   "impact": 262,
+   "hold": 30,
+   "rw": 8,
+   "obj": "straw",
+   "word": "SWEET",
+   "end": 300
+  }
+ ],
+ "total": 300,
+ "offset": 266
+}
