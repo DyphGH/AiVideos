@@ -14,7 +14,7 @@ vf=lambda f:((f-off)%T)/fps   # frame da timeline → segundos do vídeo
 # batida de fundo (pulso grave + hi-hat) a 120 bpm
 for k in range(int(T/fps*2)):
     t0=k*0.5
-    if KIND in ('brulee','gema','lava','bomb'):   # tique-taque de relógio (sem música)
+    if KIND in ('brulee','gema','lava','bomb','quente'):   # tique-taque de relógio (sem música)
         w=tt(.04);f0=2600 if k%2==0 else 1900;add((bp(noise(.04),f0*0.7,f0*1.4)*0.6+np.sin(2*np.pi*f0*w)*0.4)*np.exp(-w*260),t0,0.3);continue
     w=tt(.18);add(np.sin(2*np.pi*55*w*(1-w))*np.exp(-w*18),t0,0.35)
     add(hp(noise(.03),7000)*np.exp(-tt(.03)*120),t0+0.25,0.06)
@@ -142,6 +142,27 @@ for a in TL['attempts']:
         w=tt(1.1);oz=lp(noise(1.1),700)*(0.55+0.45*np.sin(2*np.pi*w*(5+9*w)));add(oz*np.minimum(1,w/0.05)*np.exp(-w*2.6),p+0.03,0.7)   # gema a escorrer (gooey ooze)
         for j in range(9):                                                                          # bolhinhas viscosas
             w=tt(.09);f0=rng.uniform(140,320);add(np.sin(2*np.pi*np.cumsum(f0*np.exp(-w*18)+60)/SR)*np.exp(-w*40),p+0.08+j*0.09+rng.uniform(0,.04),rng.uniform(.12,.28))
+        rw=vf(cf+a['hold']);w=tt(.35);f=np.linspace(2400,300,len(w));add(np.sin(2*np.pi*np.cumsum(f)/SR)*np.sin(np.pi*w/.35)*0.12,rw)   # rewind baixinho
+        add(bp(noise(.35),500,4000)*np.sin(np.pi*tt(.35)/.35),rw,0.08)
+        continue
+    if KIND=='quente':
+        # colher de chá a descer: sopro suave que cresce
+        w=tt(dur);add(lp(noise(dur),450)*np.minimum(1,w/0.2)*(0.15+0.85*(w/dur)**2),vf(s),0.2)
+        p=vf(cf+1)
+        w=tt(.3);add(sum(np.sin(2*np.pi*f0*w)*g0*np.exp(-w*d0) for f0,g0,d0 in ((2500,.6,18),(4100,.35,26),(6300,.2,40))),p,0.38)   # "tink" da colher na casca
+        add(hp(noise(.025),3000)*np.exp(-tt(.025)*160),p,1.0)                                       # estalo seco
+        for j in range(26):                                                                         # racha a correr à volta do topo (crepitar)
+            dd=rng.uniform(.003,.011);add(hp(noise(dd),2200+rng.uniform(0,2500))*np.exp(-tt(dd)*400),p+0.01+j*0.0055+rng.uniform(0,.004),rng.uniform(.25,.6)*(1-j/40))
+        q=vf(cf+3)
+        w=tt(.1);add(np.sin(2*np.pi*np.cumsum(300*np.exp(-w*25)+140)/SR)*np.exp(-w*40),q,0.55)        # tampinha a saltar (toc)
+        add(bp(noise(.06),1500,6000)*np.exp(-tt(.06)*70),q,0.4)
+        w=tt(.22);add(np.sin(2*np.pi*np.cumsum(420*np.exp(-w*20)+110)/SR)*np.exp(-w*16),vf(cf+5),0.6)  # GLOOP da gema a subir
+        w=tt(1.2);oz=lp(noise(1.2),650)*(0.55+0.45*np.sin(2*np.pi*w*(5+8*w)));add(oz*np.minimum(1,w/0.06)*np.exp(-w*2.2),vf(cf+6),0.75)   # gema a escorrer (ooze)
+        for j in range(10):                                                                         # bolhas da gema (blop)
+            w=tt(.09);f0=rng.uniform(150,340);add(np.sin(2*np.pi*np.cumsum(f0*np.exp(-w*18)+60)/SR)*np.exp(-w*40),vf(cf+6)+j*0.075+rng.uniform(0,.04),rng.uniform(.14,.3))
+        w=tt(.25);add(sum(np.sin(2*np.pi*f0*w)*g0*np.exp(-w*d0) for f0,g0,d0 in ((3100,.5,30),(5200,.3,40))),vf(cf+19),0.2)   # tampinha cai no pires (tic)
+        for _ in range(10):                                                                          # lascas a tilintar na porcelana
+            dd=rng.uniform(.01,.03);w=tt(dd);add(bp(noise(dd),2500,7000)*np.exp(-w*180),p+abs(rng.normal(0.35,0.12)),rng.uniform(.06,.16))
         rw=vf(cf+a['hold']);w=tt(.35);f=np.linspace(2400,300,len(w));add(np.sin(2*np.pi*np.cumsum(f)/SR)*np.sin(np.pi*w/.35)*0.12,rw)   # rewind baixinho
         add(bp(noise(.35),500,4000)*np.sin(np.pi*tt(.35)/.35),rw,0.08)
         continue

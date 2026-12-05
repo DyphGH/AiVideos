@@ -1,0 +1,7 @@
+[
+ {"n":"48-legs-spiders-reindeer-elf","mode":"legs3","t1":"HOW MANY LEGS?","t2":"COUNT CAREFULLY... MOST PEOPLE MISS SOME","acc":"#74c0fc","bg1":"#03142a","bg2":"#0b4a8a","panel":"#f2f8ff","ink":"#06182e","ans":31,
+  "items":[["reindeer",200,430,0.74],["spider",540,380,0.8],["spider",880,380,0.8],["dog",175,800,0.78],["stool",420,800,0.9],["elf",660,815,1.15],["chicken",905,815,0.86]],
+  "bd":["SPIDERS 2×8 + REINDEER 4 + DOG 4","+ STOOL 3 + ELF 2 + CHICKEN 2  →  16+4+4+3+2+2 = 31"]},
+ {"n":"49-triangles-56","mode":"tri","t1":"HOW MANY TRIANGLES?","t2":"MOST PEOPLE STOP WAY TOO EARLY","acc":"#ffa94d","bg1":"#2a1200","bg2":"#8a4a0e","panel":"#fff8f0","ink":"#2e1600","apex":[540,250],"base":[[160,830],[920,830]],"inner":[269,377,486,594,703,811],"hy":600,"ans":56,"bd":["TOP PART (BLUE): 28 TRIANGLES","WHOLE SHAPE: 28 MORE  →  28 + 28 = 56"]},
+ {"n":"50-squares-9x9","mode":"sq","t1":"HOW MANY SQUARES?","t2":"HINT: IT'S NOT 81","acc":"#ffd43b","bg1":"#1f1600","bg2":"#7a5a00","panel":"#fffbea","ink":"#2a1f00","x0":225,"y0":230,"size":630,"n4":9,"ans":285}
+]

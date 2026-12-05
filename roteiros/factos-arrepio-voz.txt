@@ -1,0 +1,40 @@
+2 FATOS (BR) — Por que a gente fica arrepiado (05/12/2026)  (~20 s)
+Texto no topo desde o frame 0: "POR QUE VOCÊ FICA ARREPIADO? 🥶😱"
+
+VOZ DO GABRIEL (gancho → explicação curta → surpresa → nome engraçado; acaba com pergunta)
+[excited] Olha o seu braço AGORA… se ele arrepiar, a culpa é de um músculo minúsculo!
+[curious] Cada pelinho do seu corpo tem um musculinho próprio, que puxa o pelo pra cima… e a pele faz bolinha!
+[amazed] Isso é herança dos nossos ancestrais peludos: com medo, o pelo arrepiava pra eles parecerem MAIORES!
+[playful] Em você não ajuda em nada… mas acontece até ouvindo uma música bem emocionante!
+[mischievously] E em inglês o nome é “pele de GANSO”, porque ganso depenado fica todo cheio de bolinhas!
+[curious] Qual música te deixa arrepiado? Comenta!
+
+FONTES
+- Cada pelo tem um músculo minúsculo (arrector/erector pili); os nervos fazem-no contrair, levanta o pelo e forma a bolinha. — Live Science: https://www.livescience.com/32349-what-causes-goose-bumps.html ; Popular Science: https://www.popsci.com/why-do-we-get-goosebumps/
+- Herança dos ancestrais, que tinham muito mais pelo; animais peludos ameaçados ficam com ar maior ("this extra fur makes them look larger to potential aggressors"). — Live Science + Popular Science (links acima).
+- Nos humanos não serve para quase nada ("For us humans, it really doesn't do anything to protect us"). — Live Science (link acima).
+- Música/emoção também dá arrepios ("frisson"); adrenalina também desencadeia. — Popular Science (link acima); Live Science ("strong emotions").
+- Nome inglês "goosebumps": gansos acabados de depenar ficam com a pele cheia de bolinhas onde estavam as penas. — Popular Science (link acima).
+- Cortado (sem fonte verificada hoje): comparar o tamanho do músculo a "um grão".
+
+NOTAS DE MONTAGEM
+- Frame 0: braço em close com pelinhos a levantar em onda, emoji 😱; texto no topo fixo.
+- "músculo minúsculo": zoom na pele em corte — pelo, raiz e um musculinho vermelho a puxar; a pele sobe numa bolinha.
+- "ancestrais peludos": macaco/homem das cavernas peludo assustado a "inchar" o pelo, seta "MAIOR!".
+- "música emocionante": fones de ouvido 🎧 com notas a voar e braço a arrepiar.
+- "pele de GANSO": ganso cartoon surpreso, letreiro "GOOSEBUMPS = PELE DE GANSO" 🪿.
+- Fim: botões 🎵 MÚSICA / 🥶 FRIO / 😱 MEDO. Legendas sincronizadas com align3.py, zona segura (y≈1450).
+
+LEGENDA
+Você fica arrepiado com frio, medo… ou MÚSICA? 🥶😱🎵
+Cada pelinho tem um músculo minúsculo que puxa ele pra cima e a pele faz bolinha 🤯
+É herança dos nossos ancestrais peludos: arrepiar deixava eles com cara de MAIORES!
+E em inglês o nome é “pele de ganso” 🪿
+Qual música te deixa arrepiado? Comenta 👇 e manda pra quem se arrepia com tudo!
+#curiosidades #fatos #corpohumano #arrepio #2fatos
+
+TÍTULO YOUTUBE
+Por que a gente fica arrepiado? 😱🥶 #shorts
+
+COMENTÁRIO PARA FIXAR
+Qual música te deixa arrepiado? 🎵 Conta aqui 👇

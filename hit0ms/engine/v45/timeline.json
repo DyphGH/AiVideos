@@ -1,0 +1,55 @@
+{
+ "fps": 30,
+ "attempts": [
+  {
+   "level": 1,
+   "speed": 0.4,
+   "start": 0,
+   "release": 20,
+   "impact": 47,
+   "hold": 30,
+   "rw": 8,
+   "obj": "rainbow",
+   "word": "WOBBLE",
+   "end": 85
+  },
+  {
+   "level": 2,
+   "speed": 0.6,
+   "start": 85,
+   "release": 107,
+   "impact": 125,
+   "hold": 30,
+   "rw": 8,
+   "obj": "mochi",
+   "word": "SQUISH",
+   "end": 163
+  },
+  {
+   "level": 3,
+   "speed": 0.8,
+   "start": 163,
+   "release": 181,
+   "impact": 194,
+   "hold": 30,
+   "rw": 8,
+   "obj": "flan",
+   "word": "CARAMEL",
+   "end": 232
+  },
+  {
+   "level": 4,
+   "speed": 1.0,
+   "start": 232,
+   "release": 252,
+   "impact": 263,
+   "hold": 29,
+   "rw": 8,
+   "obj": "galaxy",
+   "word": "LEGEND",
+   "end": 300
+  }
+ ],
+ "total": 300,
+ "offset": 267
+}
