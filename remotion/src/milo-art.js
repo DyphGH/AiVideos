@@ -94,6 +94,7 @@ function face(expr, t, lashes, blink) {
   return brows + eyes + nose + mouth;
 }
 const MILO = { name: 'milo', skin: '#b5764a', hair: 'twists', hairC: '#1c1410', top: '#e3a72f', top2: '#c98d1c', pants: '#2f3b63', headphones: true };
+const SAARIM = { name: 'saarim', skin: '#d9a27a', hair: 'long', hairC: '#2a1a12', top: '#ff6fa8', top2: '#e0558c', pants: '#2b2b38', hoodie: false, inner: '#fff', lashes: true, earrings: true };
 const SKYE = { name: 'skye', skin: '#f1c7a5', hair: 'long', hairC: '#f2d27a', top: '#b48cf0', top2: '#9a70dd', pants: '#f4f4f4', hoodie: false, inner: '#fff', lashes: true, earrings: true, neck: '#e2b28f' };
 const KIDS = [
   { skin: '#8d5a3b', hair: 'curly', hairC: '#2a1a12', top: '#e0483a', top2: '#b8382c', pants: '#24304f' },
@@ -732,9 +733,13 @@ MZ.fake = (t, dur, st) => {
 MZ.stare = (t, dur, st) => {
   let o = blur(hallway(), 9);
   if (t < 2.4) {
-    KIDS.forEach((k, i) => { o += person({ ...k, x: [150, 930, 330, 760][i], y: [1450, 1450, 1880, 1880][i], s: 0.62, expr: 'squint', flip: i % 2 === 1 }, t + i); });
+    KIDS.slice(0, 3).forEach((k, i) => { o += person({ ...k, x: [150, 930, 290][i], y: [1450, 1450, 1880][i], s: 0.62, expr: 'squint', flip: i % 2 === 1 }, t + i); });
     o += person({ ...MILO, x: 540, y: 1650, s: 0.85, expr: 'sad' }, t);
-    for (let i = 0; i < 4; i++) o += `<g opacity="${0.6 + 0.4 * Math.sin(t * 6 + i)}"><text x="${[150, 930, 330, 760][i]}" y="${[1000, 1000, 1430, 1430][i]}" font-family="A" font-size="70" fill="#fff" text-anchor="middle" stroke="${INK}" stroke-width="8" paint-order="stroke fill">👀</text></g>`;
+    // Saarim (cameo): a única que não desconfia — sorri e dá força
+    o += person({ ...SAARIM, x: 800, y: 1890, s: 0.66, expr: 'smile', flip: true, armUp: t > 0.6 }, t);
+    o += fbubble(830, 1395, 'saarim', mpopS(t, 0.3) * 1.05);
+    if (t > 0.7) o += `<g transform="translate(830 1290) rotate(4) scale(${mpopS(t, 0.7)})"><text x="0" y="0" font-family="A" font-size="58" fill="#ff6fa8" text-anchor="middle" stroke="${INK}" stroke-width="10" paint-order="stroke fill">I believe you!</text></g>`;
+    for (let i = 0; i < 3; i++) o += `<g opacity="${0.6 + 0.4 * Math.sin(t * 6 + i)}"><text x="${[150, 930, 330, 760][i]}" y="${[1000, 1000, 1430, 1430][i]}" font-family="A" font-size="70" fill="#fff" text-anchor="middle" stroke="${INK}" stroke-width="8" paint-order="stroke fill">👀</text></g>`;
   } else {
     o += `<rect width="1080" height="1920" fill="#0b2a1c" opacity=".25"/>`;
     o += person({ ...JADE, x: 560, y: 1760, s: 1.3, expr: 'sad' }, t);
@@ -763,8 +768,8 @@ MZ.comments = (t, dur, st) => {
   o += person({ ...MILO, x: 540, y: 1960, s: 1.0, expr: 'smile', armUp: true }, t);
   const L = st.comments || [];
   L.forEach(([n, txt], i) => {
-    const at = 0.1 + i * 0.28, k = mpopS(t, at, 0.2);
-    const x = [400, 660, 420, 640, 440, 640, 460][i % 7], y = [380, 530, 690, 870, 1060, 1240, 1390][i % 7] + Math.sin(t * 4 + i) * 6;
+    const n9 = L.length > 7, at = 0.1 + i * (n9 ? 0.2 : 0.28), k = mpopS(t, at, 0.2);
+    const x = [400, 660, 420, 640, 440, 640, 460, 650, 430][i % 9], y = (n9 ? [330, 478, 626, 774, 922, 1070, 1218, 1366, 1514] : [380, 530, 690, 870, 1060, 1240, 1390])[i] + Math.sin(t * 4 + i) * 6;
     o += cbubble(x, y, n, txt, k * 0.95, i % 2 ? 3 : -3);
   });
   return o;

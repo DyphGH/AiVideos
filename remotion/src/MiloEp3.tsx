@@ -66,7 +66,7 @@ const SFX0: [string, number, number][] = [
   ['sfx-ding.wav', 9.45, 0.15], ['sfx-steps.wav', 10.75, 0.3], ['sfx-boom2.wav', 11.5, 0.2],
   ['sfx-whoosh.wav', 13.0, 0.15], ['sfx-boom2.wav', 15.6, 0.2],
   ['sfx-whoosh.wav', 21.45, 0.12], ['sfx-boom.wav', 23.45, 0.25],
-  ...COMMENTS.map((_, i) => ['sfx-pop.wav', 24.05 + i * 0.28, 0.25] as [string, number, number]),
+  ...COMMENTS.map((_, i) => ['sfx-pop.wav', 24.05 + i * (COMMENTS.length > 7 ? 0.2 : 0.28), 0.25] as [string, number, number]),
   ['sfx-steps.wav', 26.05, 0.25],
   ...[31.6, 31.9, 32.2, 32.5, 32.8, 33.1, 33.4].map((x) => ['sfx-tick.wav', x, 0.15] as [string, number, number]),
   ['sfx-ding.wav', 34.0, 0.15], ['sfx-whoosh.wav', 37.75, 0.12], ['sfx-pop.wav', 40.3, 0.25],
