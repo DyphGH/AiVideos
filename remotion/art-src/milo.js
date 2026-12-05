@@ -752,8 +752,10 @@ MZ.phoneUp = (t, dur, st) => {
 };
 function cbubble(x, y, name, text, k, rot = 0) {
   if (k <= 0) return '';
-  const w = Math.max(360, Math.min(900, 60 + Math.max(name.length * 26, text.length * 25)));
-  return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${k})" font-family="A, 'Noto Color Emoji'" stroke="none"><rect x="${-w / 2}" y="-70" width="${w}" height="140" rx="36" fill="#fff" stroke="${INK}" stroke-width="8"/><path d="M${-w / 2 + 60} 66 L${-w / 2 + 40} 110 L${-w / 2 + 100} 66 Z" fill="#fff" stroke="${INK}" stroke-width="8"/>${userIcon(-w / 2 + 50, -28, 0.95)}<text x="${-w / 2 + 92}" y="-12" font-size="38" fill="#3d7bff">@${name}</text><text x="${-w / 2 + 30}" y="44" font-size="44" fill="${INK}">${text}</text></g>`;
+  const lines = []; let cur = '';
+  text.split(' ').forEach((w) => { if ((cur + ' ' + w).trim().length > 30) { lines.push(cur.trim()); cur = w; } else cur += ' ' + w; }); if (cur.trim()) lines.push(cur.trim());
+  const w = Math.max(380, Math.min(860, 70 + Math.max(name.length * 24, ...lines.map((l) => l.length * 23)))), h = 90 + lines.length * 48;
+  return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${k})" font-family="A, 'Noto Color Emoji'" stroke="none"><rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="34" fill="#fff" stroke="${INK}" stroke-width="8"/><path d="M${-w / 2 + 60} ${h / 2 - 4} L${-w / 2 + 40} ${h / 2 + 40} L${-w / 2 + 100} ${h / 2 - 4} Z" fill="#fff" stroke="${INK}" stroke-width="8"/>${userIcon(-w / 2 + 48, -h / 2 + 40, 0.9)}<text x="${-w / 2 + 88}" y="${-h / 2 + 54}" font-size="36" fill="#3d7bff">@${name}</text>${lines.map((l, i) => `<text x="${-w / 2 + 30}" y="${-h / 2 + 104 + i * 48}" font-size="42" fill="${INK}">${l}</text>`).join('')}</g>`;
 }
 // 8 · chovem comentários reais com nome
 MZ.comments = (t, dur, st) => {
@@ -762,7 +764,7 @@ MZ.comments = (t, dur, st) => {
   const L = st.comments || [];
   L.forEach(([n, txt], i) => {
     const at = 0.1 + i * 0.28, k = mpopS(t, at, 0.2);
-    const x = [380, 700, 400, 680, 420, 660, 540][i % 7], y = 380 + i * 150 + Math.sin(t * 4 + i) * 6;
+    const x = [400, 660, 420, 640, 440, 640, 460][i % 7], y = [380, 530, 690, 870, 1060, 1240, 1390][i % 7] + Math.sin(t * 4 + i) * 6;
     o += cbubble(x, y, n, txt, k * 0.95, i % 2 ? 3 : -3);
   });
   return o;
