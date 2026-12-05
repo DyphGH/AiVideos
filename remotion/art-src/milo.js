@@ -367,7 +367,7 @@ function buildMilo(name, t, dur, st) {
     body = `<g transform="translate(${540 + dx} ${960 + dy}) rotate(${r}) scale(${z}) translate(-540 -960)">${body}</g>`;
     if (t < 0.1) body += `<rect width="1080" height="1920" fill="#fff" opacity="${0.35 * (1 - t / 0.1)}"/>`;
   }
-  const showHud = !['end', 'story1', 'story3', 'milestone', 'storyLive', 'storyTomorrow', 'reply'].includes(name) || st.hud;
+  const showHud = !['end', 'story1', 'story3', 'milestone', 'storyLive', 'storyTomorrow', 'storyTomorrow4', 'reply'].includes(name) || st.hud;
   return `${defs()}<g stroke-linejoin="round" stroke-linecap="round">${body}</g>${showHud ? hud(st.day, st.left, st.foll, st.gt, st.follPop, st.noFoll) : ''}`;
 }
 
@@ -545,6 +545,27 @@ MZ.storyTomorrow = (t, dur, st) => {
   return o;
 };
 
+// Story "TOMORROW" do ep. 4 (23:30) — consegue chegar aos 2,000 e sentar-se com a Jade? Espaço livre para o sticker de sondagem.
+MZ.storyTomorrow4 = (t, dur, st) => {
+  let o = rays(t, '#1d2a4f', '#243766');
+  o += tag(540, 330, 'TOMORROW', mpopS(t, 0.05, 0.3), '#fff', INK, '#f6c744');
+  o += bigText([['CAN MILO HIT', '#fff'], ['2,000?', '#1fd07a']], 560, 128);
+  // barra de progresso até 2,000
+  const goal = 2000, f = st.foll || 1700, k = mclamp((t - 0.4) / 1.2, 0, 1), fill = (f / goal) * (1 - Math.pow(1 - k, 3));
+  const shown = Math.round(f * (1 - Math.pow(1 - k, 3)));
+  o += `<g font-family="A" stroke="none"><rect x="140" y="790" width="800" height="70" rx="35" fill="#141019" stroke="#fff" stroke-width="8"/><rect x="150" y="800" width="${780 * fill}" height="50" rx="25" fill="#1fd07a"/>
+  <text x="540" y="842" font-size="44" fill="#fff" text-anchor="middle" stroke="${INK}" stroke-width="8" paint-order="stroke fill">${shown.toLocaleString('en-US')} / 2,000</text></g>`;
+  // espaço para a sondagem
+  o += `<rect x="170" y="960" width="740" height="250" rx="36" fill="none" stroke="#ffffff55" stroke-width="5" stroke-dasharray="18 14"/>`;
+  // Milo e Jade à mesa
+  o += person({ ...MILO, x: 300, y: 1790, s: 0.62, expr: 'shock', still: true }, t);
+  o += person({ ...JADE, x: 790, y: 1790, s: 0.62, expr: 'smile', flip: true, still: true }, t);
+  o += `<rect x="60" y="1730" width="960" height="70" rx="18" fill="#8a5a3a" stroke="${INK}" stroke-width="9"/><rect x="120" y="1795" width="40" height="200" fill="#6e4429" stroke="${INK}" stroke-width="8"/><rect x="920" y="1795" width="40" height="200" fill="#6e4429" stroke="${INK}" stroke-width="8"/>`;
+  o += fbubble(870, 1330, '1.9M', mpopS(t, 0.5));
+  if (t > 1.0) o += `<g transform="translate(470 1300) rotate(-4) scale(${mpopS(t, 1.0)})" font-family="A" stroke="none"><rect x="-230" y="-48" width="460" height="96" rx="30" fill="#fff" stroke="#1fd07a" stroke-width="8"/><text x="0" y="18" font-size="46" fill="${INK}" text-anchor="middle">"…and you sit with me."</text></g>`;
+  o += `<text x="540" y="915" font-family="A" font-size="50" fill="#ff4a5a" text-anchor="middle" stroke="${INK}" stroke-width="9" paint-order="stroke fill" opacity="${t > 1.6 ? 1 : 0}">but skye has a plan…</text>`;
+  return o;
+};
 // Story 1 do ep. 3 (13h) — vai falar com a Jade
 MZ.story3 = (t, dur, st) => {
   // layout compacto: espaço livre entre y≈1150 e y≈1720 para os stickers (contagem + perguntas)
