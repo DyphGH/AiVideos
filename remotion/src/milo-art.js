@@ -363,7 +363,7 @@ function buildMilo(name, t, dur, st) {
     body = `<g transform="translate(${540 + dx} ${960 + dy}) rotate(${r}) scale(${z}) translate(-540 -960)">${body}</g>`;
     if (t < 0.1) body += `<rect width="1080" height="1920" fill="#fff" opacity="${0.35 * (1 - t / 0.1)}"/>`;
   }
-  const showHud = !['end', 'story1', 'storyLive', 'storyTomorrow', 'reply'].includes(name) || st.hud;
+  const showHud = !['end', 'story1', 'story3', 'storyLive', 'storyTomorrow', 'reply'].includes(name) || st.hud;
   return `${defs()}<g stroke-linejoin="round" stroke-linecap="round">${body}</g>${showHud ? hud(st.day, st.left, st.foll, st.gt, st.follPop, st.noFoll) : ''}`;
 }
 
@@ -538,6 +538,21 @@ MZ.storyTomorrow = (t, dur, st) => {
   o += person({ ...JADE, x: 790, y: 1500, s: 0.62, expr: 'smile', flip: true, still: true }, t);
   o += fbubble(790, 920, '1.9M', 1);
   o += `<text x="540" y="820" font-family="A" font-size="52" fill="#f6c744" text-anchor="middle" stroke="${INK}" stroke-width="8" paint-order="stroke fill">and skye is watching…</text>`;
+  return o;
+};
+
+// Story 1 do ep. 3 (13h) — vai falar com a Jade
+MZ.story3 = (t, dur, st) => {
+  let o = rays(t, '#1d3a2c', '#24513a');
+  o += tag(540, 360, 'TODAY I DO IT', 1, '#fff', INK, '#1fd07a');
+  o += bigText([["I'M TALKING", '#fff'], ['TO JADE.', '#1fd07a']], 610, 150);
+  o += person({ ...MILO, x: 300, y: 1500, s: 0.66, expr: 'shock', still: true }, t);
+  o += person({ ...JADE, x: 800, y: 1500, s: 0.66, expr: 'smile', flip: true, still: true }, t);
+  o += fbubble(300, 900, (st.foll || 0).toLocaleString('en-US'), 0.9);
+  o += fbubble(800, 900, '1.9M', 0.9);
+  o += `<text x="540" y="1040" font-family="A" font-size="90" fill="#f6c744" text-anchor="middle" stroke="${INK}" stroke-width="14" paint-order="stroke fill">VS</text>`;
+  o += `<text x="540" y="1590" font-family="A" font-size="54" fill="#fff" text-anchor="middle" stroke="${INK}" stroke-width="10" paint-order="stroke fill">the angel said so. wish me luck.</text>`;
+  o += banner(1720, `EP. ${st.day} · TONIGHT`, t);
   return o;
 };
 
