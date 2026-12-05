@@ -363,7 +363,7 @@ function buildMilo(name, t, dur, st) {
     body = `<g transform="translate(${540 + dx} ${960 + dy}) rotate(${r}) scale(${z}) translate(-540 -960)">${body}</g>`;
     if (t < 0.1) body += `<rect width="1080" height="1920" fill="#fff" opacity="${0.35 * (1 - t / 0.1)}"/>`;
   }
-  const showHud = !['end', 'story1', 'story3', 'storyLive', 'storyTomorrow', 'reply'].includes(name) || st.hud;
+  const showHud = !['end', 'story1', 'story3', 'milestone', 'storyLive', 'storyTomorrow', 'reply'].includes(name) || st.hud;
   return `${defs()}<g stroke-linejoin="round" stroke-linecap="round">${body}</g>${showHud ? hud(st.day, st.left, st.foll, st.gt, st.follPop, st.noFoll) : ''}`;
 }
 
@@ -554,6 +554,22 @@ MZ.story3 = (t, dur, st) => {
   o += `<text x="540" y="890" font-family="A" font-size="72" fill="#f6c744" text-anchor="middle" stroke="${INK}" stroke-width="12" paint-order="stroke fill">VS</text>`;
   o += `<text x="540" y="1110" font-family="A" font-size="44" fill="#fff" text-anchor="middle" stroke="${INK}" stroke-width="9" paint-order="stroke fill">the angel said so. wish me luck.</text>`;
   o += banner(1800, `EP. ${st.day} · TONIGHT`, t);
+  return o;
+};
+
+// Story de marco de seguidores (1K, 2K, 3K…) — agradecimento
+MZ.milestone = (t, dur, st) => {
+  const M = st.milestone || 1000, prev = M - (st.step || 1000);
+  let o = rays(t, '#5a3a0c', '#7a5212');
+  o += tag(540, 330, 'WE DID IT', 0.9, '#fff', INK, '#f6c744');
+  const k = mclamp((t - 0.3) / 1.4, 0, 1), n = Math.round(prev + (M - prev) * (1 - Math.pow(1 - k, 3)));
+  const pop = t > 1.7 ? 1 + 0.15 * Math.max(0, 1 - (t - 1.7) / 0.3) : 1;
+  o += `<g transform="translate(540 620) scale(${pop})"><text x="0" y="0" font-family="A" font-size="260" fill="#f6c744" text-anchor="middle" stroke="${INK}" stroke-width="26" paint-order="stroke fill" stroke-linejoin="round">${n.toLocaleString('en-US')}</text></g>`;
+  o += bigText([['FOLLOWERS', '#fff']], 760, 110);
+  o += person({ ...MILO, x: 540, y: 1340, s: 0.5, expr: t > 1.7 ? 'laugh' : 'shock', phone: true, phoneGlow: '#1fd07a', still: true }, t);
+  o += confetti(t, 1.7, 540, 560, 26);
+  o += `<text x="540" y="1420" font-family="A" font-size="64" fill="#fff" text-anchor="middle" stroke="${INK}" stroke-width="12" paint-order="stroke fill">THANK YOU. I EXIST BECAUSE OF YOU.</text>`;
+  o += banner(1800, `NEXT STOP: ${(M + (st.step || 1000)).toLocaleString('en-US')}`, t);
   return o;
 };
 

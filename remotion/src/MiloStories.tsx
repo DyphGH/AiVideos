@@ -12,11 +12,11 @@ function useFonts() {
     a.load().then((f) => { (document as any).fonts.add(f); continueRender(h); });
   }, [h]);
 }
-export type StoryProps = {shot: string; day: number; left: number; foll: number; hud?: boolean; giantName?: string; dur?: number; sfx?: boolean};
+export type StoryProps = {shot: string; day: number; left: number; foll: number; hud?: boolean; giantName?: string; dur?: number; sfx?: boolean; milestone?: number; step?: number};
 export const MiloStory: React.FC<StoryProps> = (p) => {
   useFonts();
   const t = useCurrentFrame() / 30;
-  const svg = buildMilo(p.shot, t, p.dur ?? 6, {day: p.day, left: p.left, foll: p.foll, follPop: -1, gt: t, hud: p.hud, giantName: p.giantName, noFoll: true, noCam: true});
+  const svg = buildMilo(p.shot, t, p.dur ?? 6, {day: p.day, left: p.left, foll: p.foll, follPop: -1, gt: t, hud: p.hud, giantName: p.giantName, noFoll: true, noCam: true, milestone: p.milestone, step: p.step});
   return (
     <AbsoluteFill style={{backgroundColor: '#000'}}>
       <style>{fontCss}</style>
