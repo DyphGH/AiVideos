@@ -1,0 +1,284 @@
+{
+ "y": 1500,
+ "lines": [
+  {
+   "start": 0.14,
+   "end": 3.829,
+   "chunks": [
+    "In Brightwell,",
+    "at *midnight,*",
+    "zeros get",
+    "*DELETED.*"
+   ],
+   "times": [
+    0.14,
+    1.21,
+    1.88,
+    3.06
+   ],
+   "who": "milo"
+  },
+  {
+   "start": 4.21,
+   "end": 6.789,
+   "chunks": [
+    "Three days ago,",
+    "that was",
+    "*almost* me."
+   ],
+   "times": [
+    4.21,
+    5.11,
+    5.71
+   ],
+   "who": "milo"
+  },
+  {
+   "start": 7.17,
+   "end": 8.919,
+   "chunks": [
+    "Today",
+    "I walked up",
+    "to *Jade.*"
+   ],
+   "times": [
+    7.17,
+    7.56,
+    8.31
+   ],
+   "who": "milo"
+  },
+  {
+   "start": 9.18,
+   "end": 11.339,
+   "chunks": [
+    "The door said",
+    "*two thousand*",
+    "to enter."
+   ],
+   "times": [
+    9.18,
+    9.97,
+    10.47
+   ],
+   "who": "milo"
+  },
+  {
+   "start": 11.57,
+   "end": 12.829,
+   "chunks": [
+    "I wasn't",
+    "even *close.*"
+   ],
+   "times": [
+    11.57,
+    11.92
+   ],
+   "who": "milo"
+  },
+  {
+   "start": 13.1,
+   "end": 14.509,
+   "chunks": [
+    "Then *Skye*",
+    "showed up."
+   ],
+   "times": [
+    13.1,
+    13.91
+   ],
+   "who": "milo"
+  },
+  {
+   "start": 14.6,
+   "end": 17.634,
+   "chunks": [
+    "His followers",
+    "are *FAKE!*",
+    "He *BOUGHT*",
+    "them!"
+   ],
+   "times": [
+    14.6,
+    15.5,
+    16.5,
+    17.2
+   ],
+   "who": "skye"
+  },
+  {
+   "start": 17.954,
+   "end": 20.303,
+   "chunks": [
+    "Everyone",
+    "*stared.*",
+    "Even *Jade.*"
+   ],
+   "times": [
+    17.954,
+    18.684,
+    19.084
+   ],
+   "who": "milo"
+  },
+  {
+   "start": 20.384,
+   "end": 21.276,
+   "chunks": [
+    "Is it *true?*"
+   ],
+   "times": [
+    20.384
+   ],
+   "who": "jade"
+  },
+  {
+   "start": 21.527,
+   "end": 23.866,
+   "chunks": [
+    "So I held up",
+    "my phone",
+    "and said:",
+    "*\"Watch.\"*"
+   ],
+   "times": [
+    21.527,
+    22.287,
+    23.037,
+    23.617
+   ],
+   "who": "milo"
+  },
+  {
+   "start": 23.997,
+   "end": 25.996,
+   "chunks": [
+    "*Real* names!",
+    "*REAL* comments!"
+   ],
+   "times": [
+    23.997,
+    25.067
+   ],
+   "who": "milo"
+  },
+  {
+   "start": 26.067,
+   "end": 27.9,
+   "chunks": [
+    "And then",
+    "a *REAL* singer",
+    "showed up!"
+   ],
+   "times": [
+    26.067,
+    26.317,
+    27.157
+   ],
+   "who": "milo"
+  },
+  {
+   "start": 27.927,
+   "end": 31.426,
+   "chunks": [
+    "Keep going\u2026",
+    "you're",
+    "*UNSTOPPABLE!*"
+   ],
+   "times": [
+    27.927,
+    29.227,
+    29.827
+   ],
+   "who": "gabby"
+  },
+  {
+   "start": 31.596,
+   "end": 33.905,
+   "chunks": [
+    "Skye started",
+    "*LOSING*",
+    "followers!"
+   ],
+   "times": [
+    31.596,
+    32.376,
+    32.886
+   ],
+   "who": "milo"
+  },
+  {
+   "start": 33.996,
+   "end": 37.735,
+   "chunks": [
+    "Jade *smiled.*"
+   ],
+   "times": [
+    33.996
+   ],
+   "who": "milo"
+  },
+  {
+   "start": 35.176,
+   "end": 37.617,
+   "chunks": [
+    "Hit *two*",
+    "*thousand\u2026*",
+    "and you sit",
+    "*with me.*"
+   ],
+   "times": [
+    35.176,
+    35.876,
+    36.676,
+    37.326
+   ],
+   "who": "jade"
+  },
+  {
+   "start": 37.806,
+   "end": 40.155,
+   "chunks": [
+    "*Follow*",
+    "this account",
+    "and you're",
+    "*one* of my",
+    "followers!"
+   ],
+   "times": [
+    37.806,
+    38.096,
+    38.436,
+    38.846,
+    39.526
+   ],
+   "who": "milo"
+  },
+  {
+   "start": 40.256,
+   "end": 43.015,
+   "chunks": [
+    "Comment",
+    "*\"I'm real\"*",
+    "and your *name*",
+    "shows up",
+    "*TOMORROW!*"
+   ],
+   "times": [
+    40.256,
+    40.736,
+    41.106,
+    41.876,
+    42.256
+   ],
+   "who": "milo"
+  }
+ ],
+ "total": 43.067,
+ "ins": {
+  "skye3": 14.6,
+  "jade3-a": 20.384,
+  "gabby3": 27.927,
+  "jade3-b": 35.176
+ }
+}

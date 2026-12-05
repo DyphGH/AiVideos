@@ -27,6 +27,10 @@ if dur-cur>0.08:blocks.append((int(cur*100),int(dur*100)))
 raw=open(txt,encoding='utf8').read().strip('\n')
 frases=[f for f in re.split(r'\n\s*\n',raw) if f.strip()]
 syl=lambda w:max(1,len(re.findall(r'[aeiouáéíóúâêôãõàyAEIOUÁÉÍÓÚÂÊÔÃÕÀY]+',w)))
+# opcional: BLOCKS="0.14-3.71,4.21-6.67,..." força os blocos (um por frase) quando a junção automática falha
+import os
+if os.environ.get('BLOCKS'):
+    blocks=[(int(float(a)*100),int(float(b)*100)) for a,b in (x.split('-') for x in os.environ['BLOCKS'].split(','))]
 # junta blocos até termos tantos como frases (os blocos mais próximos fundem-se)
 while len(blocks)>len(frases):
     gaps=[blocks[k+1][0]-blocks[k][1] for k in range(len(blocks)-1)];k=int(np.argmin(gaps));blocks[k]=(blocks[k][0],blocks[k+1][1]);del blocks[k+1]
