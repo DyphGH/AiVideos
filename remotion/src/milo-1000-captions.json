@@ -1,0 +1,107 @@
+{
+"y": 1540,
+"lines": [
+{
+"start": 0.0,
+"end": 1.1,
+"chunks": [
+"*One* thousand."
+],
+"times": [
+0.0
+]
+},
+{
+"start": 1.47,
+"end": 3.24,
+"chunks": [
+"*ONE THOUSAND*",
+"people."
+],
+"times": [
+1.47,
+2.72
+]
+},
+{
+"start": 3.9,
+"end": 4.92,
+"chunks": [
+"Three days",
+"*ago…*"
+],
+"times": [
+3.9,
+4.27
+]
+},
+{
+"start": 5.24,
+"end": 6.31,
+"chunks": [
+"I *didn't*",
+"exist."
+],
+"times": [
+5.24,
+5.45
+]
+},
+{
+"start": 6.71,
+"end": 7.45,
+"chunks": [
+"Now",
+"I *do.*"
+],
+"times": [
+6.71,
+6.9
+]
+},
+{
+"start": 7.82,
+"end": 8.6,
+"chunks": [
+"Because",
+"of *you.*"
+],
+"times": [
+7.82,
+8.13
+]
+},
+{
+"start": 9.1,
+"end": 9.64,
+"chunks": [
+"*Thank* you."
+],
+"times": [
+9.1
+]
+},
+{
+"start": 10.07,
+"end": 10.84,
+"chunks": [
+"Next",
+"*stop…*"
+],
+"times": [
+10.07,
+10.39
+]
+},
+{
+"start": 11.09,
+"end": 11.88,
+"chunks": [
+"*two* thousand."
+],
+"times": [
+11.09
+]
+}
+]
+}

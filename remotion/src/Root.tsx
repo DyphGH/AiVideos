@@ -28,6 +28,7 @@ import {MiloEp1, MILO1_FRAMES, MILO_FPS} from './MiloEp1';
 import {MiloStory} from './MiloStories';
 import {MiloEp2, MILO2_FRAMES} from './MiloEp2';
 import {MiloReply} from './MiloReply';
+import {MiloMilestone} from './MiloMilestone';
 
 export const Root: React.FC = () => (
   <>
@@ -59,6 +60,7 @@ export const Root: React.FC = () => (
       <Composition id="MiloEp1" component={MiloEp1} durationInFrames={MILO1_FRAMES} fps={MILO_FPS} width={1080} height={1920} />
       <Composition id="MiloStory" component={MiloStory as any} durationInFrames={180} fps={30} width={1080} height={1920} defaultProps={{shot: 'story1', day: 2, left: 29, foll: 488, hud: true, dur: 6}} />
       <Composition id="MiloEp2" component={MiloEp2} durationInFrames={MILO2_FRAMES} fps={30} width={1080} height={1920} />
+      <Composition id="MiloMilestone" component={MiloMilestone as any} durationInFrames={360} fps={30} width={1080} height={1920} defaultProps={{milestone: 1000, day: 3, left: 28, audio: 'milo-1000.mp3', dur: 11.97, countFrom: 0.05, countEnd: 0.9, popAt: 1.47}} calculateMetadata={({props}: any) => ({durationInFrames: Math.ceil(props.dur * 30)})} />
       <Composition id="MiloReply" component={MiloReply as any} durationInFrames={330} fps={30} width={1080} height={1920} defaultProps={{user: 'x', text: 'x', audio: 'reply-seb.mp3', dur: 10, talk: []}} calculateMetadata={({props}: any) => ({durationInFrames: Math.ceil(props.dur * 30)})} />
   </>
 );
