@@ -1,7 +1,7 @@
 // ===== @milozero_ — "Zero: 30 Days to Exist" (série em inglês, formato @caiozerinho) =====
 // Arte toda em SVG gerado em código. buildMilo(shotName, t, dur, state) devolve o SVG 1080x1920.
 const MZ = {};
-let MZ_TALKER = null, MZ_GT = 0;
+let MZ_TALKER = null, MZ_GT = 0, MZ_BG = {};
 const mclamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const mease = (v) => (v < 0.5 ? 2 * v * v : 1 - Math.pow(-2 * v + 2, 2) / 2);
 const mpop = (t, t0, d = 0.3) => { const k = mclamp((t - t0) / d, 0, 1); return k <= 0 ? 0 : k < 1 ? 1 + 0.25 * Math.sin(k * Math.PI) * (1 - k) + (k - 1) * 0 : 1; };
@@ -28,6 +28,7 @@ function person(o, t = 0) {
   // tronco
   const bodyBot = o.legs ? 1200 : 1200;
   g += `<path d="M290 ${bodyBot} Q290 820 400 775 L680 775 Q790 820 790 ${bodyBot} Z" fill="${top}" stroke="${INK}" stroke-width="${sw}"/>`;
+  if (!o.flat) g += `<path d="M560 ${bodyBot - 6} L783 ${bodyBot - 6} Q785 825 680 782 L640 782 Q660 1000 560 ${bodyBot - 6} Z" fill="#000" opacity=".14" stroke="none"/><path d="M330 1150 Q300 900 400 790" fill="none" stroke="#fff" stroke-width="14" opacity=".18" stroke-linecap="round"/>`;
   // braços
   const armL = o.armUp ? `<path d="M320 860 Q230 700 260 560" fill="none" stroke="${INK}" stroke-width="86" stroke-linecap="round"/><path d="M320 860 Q230 700 260 560" fill="none" stroke="${top}" stroke-width="66" stroke-linecap="round"/><circle cx="260" cy="545" r="42" fill="${skin}" stroke="${INK}" stroke-width="${sw}"/>`
     : `<path d="M320 840 Q270 980 300 1120" fill="none" stroke="${INK}" stroke-width="86" stroke-linecap="round"/><path d="M320 840 Q270 980 300 1120" fill="none" stroke="${top}" stroke-width="66" stroke-linecap="round"/><circle cx="302" cy="1140" r="40" fill="${skin}" stroke="${INK}" stroke-width="${sw}"/>`;
@@ -49,6 +50,7 @@ function person(o, t = 0) {
   g += `<ellipse cx="365" cy="520" rx="36" ry="52" fill="${skin}" stroke="${INK}" stroke-width="${sw}"/><ellipse cx="715" cy="520" rx="36" ry="52" fill="${skin}" stroke="${INK}" stroke-width="${sw}"/>`;
   if (o.earrings) g += `<circle cx="365" cy="590" r="18" fill="none" stroke="#f2c230" stroke-width="8"/><circle cx="715" cy="590" r="18" fill="none" stroke="#f2c230" stroke-width="8"/>`;
   g += `<path d="M368 480 Q368 290 540 290 Q712 290 712 480 Q712 720 540 720 Q368 720 368 480 Z" fill="${skin}" stroke="${INK}" stroke-width="${sw}"/>`;
+  if (!o.flat) g += `<path d="M600 300 Q706 330 706 480 Q706 712 540 714 Q650 660 662 490 Q668 360 600 300 Z" fill="#000" opacity=".13" stroke="none"/><ellipse cx="455" cy="395" rx="40" ry="22" fill="#fff" opacity=".16" stroke="none" transform="rotate(-25 455 395)"/>`;
   g += hairFront(o.hair, hairC);
   g += face(o.expr || 'neutral', t, o.lashes, o.blink);
   if (o.blush) g += `<ellipse cx="430" cy="600" rx="32" ry="16" fill="#ff7a8a" opacity=".5" stroke="none"/><ellipse cx="650" cy="600" rx="32" ry="16" fill="#ff7a8a" opacity=".5" stroke="none"/>`;
@@ -185,6 +187,7 @@ function poster(t) {
   return g;
 }
 function hallway() {
+  if (MZ_BG.hallway) return `<image href="${MZ_BG.hallway}" x="0" y="0" width="1080" height="1920"/>`;
   let g = `<rect width="1080" height="1920" fill="#cfe0ea"/><rect y="1480" width="1080" height="440" fill="#b8a98f"/>`;
   for (let i = 0; i < 6; i++) g += `<rect x="${i * 190 - 20}" y="760" width="170" height="720" rx="8" fill="${['#4cc3f0', '#3a7bd5', '#4cc3f0', '#3a7bd5', '#4cc3f0', '#3a7bd5'][i]}" stroke="${INK}" stroke-width="9"/><rect x="${i * 190 + 30}" y="820" width="70" height="14" rx="7" fill="${INK}" stroke="none"/>`;
   g += `<rect x="80" y="330" width="920" height="340" fill="#fff" stroke="${INK}" stroke-width="10"/><path d="M80 500 H1000 M540 330 V670" stroke="${INK}" stroke-width="8"/>`;
@@ -354,7 +357,7 @@ MZ.end = (t, dur, st) => { // fecho fixo: seguidores do Milo = seguidores desta 
 };
 const MZ_ORDER = ['door', 'others', 'face0', 'bus', 'lunch', 'poster', 'days', 'skye', 'skyeLook', 'zeros', 'viral', 'profile', 'counter', 'notif', 'end'];
 function buildMilo(name, t, dur, st) {
-  MZ_TALKER = st.talker || null; MZ_GT = st.gt || t;
+  MZ_TALKER = st.talker || null; MZ_GT = st.gt || t; MZ_BG = st.bgs || {};
   let body = MZ[name](t, dur, st);
   if (name !== 'end' && !st.noCam) {
     const pk = t < 0.28 ? 1.14 - 0.14 * mease(t / 0.28) : 1;
@@ -594,6 +597,7 @@ MZ.reply = (t, dur, st) => {
 // ===================== EP. 3 =====================
 const SINGER = { name: 'gabby', skin: '#c98b5e', hair: 'long', hairC: '#1a1010', top: '#d8232f', top2: '#b01b26', pants: '#d8232f', hoodie: false, inner: '#d8232f', lashes: true, earrings: true };
 function nightStreet(t = 0) {
+  if (MZ_BG.street) return `<image href="${MZ_BG.street}" x="0" y="0" width="1080" height="1920"/>`;
   let g = `<rect width="1080" height="1920" fill="#141a3a"/>`;
   for (let i = 0; i < 40; i++) g += `<circle cx="${(i * 137) % 1080}" cy="${(i * 89) % 700}" r="${2 + (i % 3)}" fill="#fff" opacity="${0.4 + 0.4 * Math.sin(t * 3 + i)}" stroke="none"/>`;
   g += `<circle cx="880" cy="220" r="80" fill="#f4f1d0" stroke="none"/>`;
@@ -656,6 +660,19 @@ MZ.walk = (t, dur, st) => {
   return cam(o, t, dur, 1.0, 1.07, 600, 1300);
 };
 function cafeDoor(state, open) {
+  if (!MZ_BG.cafe) return cafeDoorFlat(state, open);
+  const X0 = 248, Y0 = 768, X1 = 829, Y1 = 1443, Wd = X1 - X0, Hd = Y1 - Y0, hw = Wd / 2;
+  let g = `<image href="${MZ_BG.cafe}" x="0" y="0" width="1080" height="1920"/>`;
+  g += `<text x="541" y="555" font-family="A" font-size="92" fill="#fff" text-anchor="middle" stroke="none" transform="rotate(1.5 541 520)">CAFETERIA</text>`;
+  g += `<g transform="translate(540 ${Y0 - 60}) rotate(1.5)"><rect x="-230" y="-50" width="460" height="100" rx="16" fill="#0b0b12" stroke="${INK}" stroke-width="8"/><text x="0" y="28" font-family="A" font-size="66" fill="#f6c744" text-anchor="middle" stroke="none">MIN: 2,000 👤</text></g>`;
+  g += `<rect x="${X0}" y="${Y0}" width="${Wd}" height="${Hd}" fill="#f3e9d0" opacity="${open}"/>`;
+  const off = open * hw * 0.95;
+  g += `<rect x="${X0 - off}" y="${Y0}" width="${hw}" height="${Hd}" fill="url(#mzglass)" stroke="${INK}" stroke-width="8"/><rect x="${X0 + hw + off}" y="${Y0}" width="${hw}" height="${Hd}" fill="url(#mzglass)" stroke="${INK}" stroke-width="8"/>`;
+  const sc = state === 'no' ? '#e0483a' : state === 'yes' ? '#1fd07a' : '#7c8794';
+  g += `<circle cx="${X1 + 70}" cy="${Y0 + 160}" r="30" fill="${sc}" stroke="${INK}" stroke-width="7"/>`;
+  return g;
+}
+function cafeDoorFlat(state, open) {
   let g = `<rect width="1080" height="1920" fill="#d9cdb4"/>`;
   for (let r = 0; r < 26; r++) for (let c = 0; c < 9; c++) g += `<rect x="${(c * 130 + (r % 2) * 65) - 60}" y="${260 + r * 52}" width="122" height="44" rx="4" fill="#cdbf9f" stroke="none"/>`;
   g += `<rect x="0" y="1560" width="1080" height="360" fill="#b8a98f"/>`;
@@ -673,10 +690,10 @@ MZ.cafe = (t, dur, st) => {
   const jadeIn = mclamp((t - 0.5) / 1.2, 0, 1), open = t > 0.4 && t < 1.9 ? 1 : 0;
   const state = t < 0.4 ? 'idle' : t < 1.9 ? 'yes' : t > 2.4 ? 'no' : 'idle';
   let o = cafeDoor(state, open);
-  if (jadeIn < 1) o += person({ ...JADE, x: 600, y: 1600 - jadeIn * 120, s: 0.6 - jadeIn * 0.15, legs: true, walk: true, expr: 'smile', flip: true }, t);
+  if (jadeIn < 1) o += person({ ...JADE, x: 600, y: 1700 - jadeIn * 230, s: 0.5 - jadeIn * 0.15, legs: true, walk: true, expr: 'smile', flip: true }, t);
   const mw = mclamp((t - 1.7) / 0.7, 0, 1), bounce = t > 2.4 ? Math.max(0, 1 - (t - 2.4) / 0.5) : 0;
-  o += person({ ...MILO, x: 100 + mw * 400, y: 1640, s: 0.66, legs: true, walk: mw > 0 && mw < 1, expr: t > 2.45 ? 'pain' : 'neutral', lean: -bounce * 7 }, t);
-  if (t > 2.4) { o += fbubble(500, 780, fmtK(st.foll || 0), mpopS(t, 2.4)); const k = mpopS(t, 2.45); o += `<g transform="translate(540 1180) scale(${k}) rotate(-6)" font-family="A" stroke="none"><rect x="-260" y="-80" width="520" height="160" rx="20" fill="#e0483a" stroke="${INK}" stroke-width="10"/><text x="0" y="45" font-size="120" fill="#fff" text-anchor="middle">DENIED</text></g>`; }
+  o += person({ ...MILO, x: 100 + mw * 400, y: 1760, s: 0.52, legs: true, walk: mw > 0 && mw < 1, expr: t > 2.45 ? 'pain' : 'neutral', lean: -bounce * 7 }, t);
+  if (t > 2.4) { o += fbubble(500, 930, fmtK(st.foll || 0), mpopS(t, 2.4)); const k = mpopS(t, 2.45); o += `<g transform="translate(540 1180) scale(${k}) rotate(-6)" font-family="A" stroke="none"><rect x="-260" y="-80" width="520" height="160" rx="20" fill="#e0483a" stroke="${INK}" stroke-width="10"/><text x="0" y="45" font-size="120" fill="#fff" text-anchor="middle">DENIED</text></g>`; }
   return cam(o, t, dur, 1.0, 1.06, 540, 1200, t > 2.4 && t < 2.7 ? 6 : 0);
 };
 // 5 · a Skye acusa: FAKE

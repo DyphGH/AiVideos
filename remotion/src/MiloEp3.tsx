@@ -71,15 +71,23 @@ const SFX: [string, number, number][] = [
   ['sfx-tick.wav', 31.6, 0.3], ['sfx-tick.wav', 31.9, 0.3], ['sfx-tick.wav', 32.2, 0.3], ['sfx-tick.wav', 32.5, 0.3], ['sfx-tick.wav', 32.8, 0.3], ['sfx-tick.wav', 33.1, 0.3], ['sfx-tick.wav', 33.4, 0.3],
   ['sfx-ding.wav', 34.0, 0.3], ['sfx-whoosh.wav', 37.75, 0.3], ['sfx-pop.wav', 40.3, 0.5],
 ];
+const BGS = {street: staticFile('bg3d/street-night.png'), hallway: staticFile('bg3d/hallway.png'), cafe: staticFile('bg3d/cafe.png')};
+function useBgs() {
+  const [h] = useState(() => delayRender('fundos 3D'));
+  useEffect(() => {
+    Promise.all(Object.values(BGS).map((u) => new Promise((r) => { const i = new Image(); i.onload = r; i.onerror = r; i.src = u; }))).then(() => continueRender(h));
+  }, [h]);
+}
 export const MiloEp3: React.FC = () => {
   useFonts();
+  useBgs();
   const t = useCurrentFrame() / FPS;
   const shot = SHOTS.find((s) => t >= s.start && t < s.end) ?? SHOTS[SHOTS.length - 1];
   const talk = LINES.filter((l) => t >= l.start && t < l.end).pop();
   const svg = buildMilo(shot.name, t - shot.start, shot.end - shot.start, {
     day: 3, left: 28, foll: FOLL, foll0: FOLL, follPop: -1, gt: t, posts: 3,
     talker: talk ? (talk.who === 'milo' ? 'milo' : talk.who) : null,
-    comments: COMMENTS, singer: (CFG as any).singer,
+    bgs: BGS, comments: COMMENTS, singer: (CFG as any).singer,
     cstart: 40.25 - 37.75, cbox: 'Comment "I\'M REAL"…',
   });
   return (
