@@ -543,16 +543,17 @@ MZ.storyTomorrow = (t, dur, st) => {
 
 // Story 1 do ep. 3 (13h) — vai falar com a Jade
 MZ.story3 = (t, dur, st) => {
+  // layout compacto: espaço livre entre y≈1150 e y≈1720 para os stickers (contagem + perguntas)
   let o = rays(t, '#1d3a2c', '#24513a');
-  o += tag(540, 360, 'TODAY I DO IT', 1, '#fff', INK, '#1fd07a');
-  o += bigText([["I'M TALKING", '#fff'], ['TO JADE.', '#1fd07a']], 610, 150);
-  o += person({ ...MILO, x: 300, y: 1500, s: 0.66, expr: 'shock', still: true }, t);
-  o += person({ ...JADE, x: 800, y: 1500, s: 0.66, expr: 'smile', flip: true, still: true }, t);
-  o += fbubble(300, 900, (st.foll || 0).toLocaleString('en-US'), 0.9);
-  o += fbubble(800, 900, '1.9M', 0.9);
-  o += `<text x="540" y="1040" font-family="A" font-size="90" fill="#f6c744" text-anchor="middle" stroke="${INK}" stroke-width="14" paint-order="stroke fill">VS</text>`;
-  o += `<text x="540" y="1590" font-family="A" font-size="54" fill="#fff" text-anchor="middle" stroke="${INK}" stroke-width="10" paint-order="stroke fill">the angel said so. wish me luck.</text>`;
-  o += banner(1720, `EP. ${st.day} · TONIGHT`, t);
+  o += tag(540, 320, 'TODAY I DO IT', 0.8, '#fff', INK, '#1fd07a');
+  o += bigText([["I'M TALKING TO", '#fff'], ['JADE.', '#1fd07a']], 480, 92);
+  o += person({ ...MILO, x: 330, y: 1050, s: 0.38, expr: 'shock', still: true }, t);
+  o += person({ ...JADE, x: 750, y: 1050, s: 0.38, expr: 'smile', flip: true, still: true }, t);
+  o += fbubble(330, 670, (st.foll || 0).toLocaleString('en-US'), 0.7);
+  o += fbubble(750, 670, '1.9M', 0.7);
+  o += `<text x="540" y="890" font-family="A" font-size="72" fill="#f6c744" text-anchor="middle" stroke="${INK}" stroke-width="12" paint-order="stroke fill">VS</text>`;
+  o += `<text x="540" y="1110" font-family="A" font-size="44" fill="#fff" text-anchor="middle" stroke="${INK}" stroke-width="9" paint-order="stroke fill">the angel said so. wish me luck.</text>`;
+  o += banner(1800, `EP. ${st.day} · TONIGHT`, t);
   return o;
 };
 
