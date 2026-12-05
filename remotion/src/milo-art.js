@@ -611,8 +611,23 @@ function nightStreet(t = 0) {
 function clockBoard(x, y, txt, red, s = 1) {
   return `<g transform="translate(${x} ${y}) scale(${s})" font-family="A" stroke="none"><rect x="-260" y="-110" width="520" height="220" rx="24" fill="#0b0b12" stroke="${INK}" stroke-width="12"/><text x="0" y="62" font-size="170" fill="${red ? '#ff3b4a' : '#f6c744'}" text-anchor="middle">${txt}</text><rect x="-8" y="110" width="16" height="200" fill="#444"/></g>`;
 }
-function eraser(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-14" y="-900" width="28" height="800" fill="#6b6f80" stroke="${INK}" stroke-width="8"/><g transform="rotate(-8)"><rect x="-190" y="-120" width="380" height="150" rx="22" fill="#ff8fb1" stroke="${INK}" stroke-width="12"/><rect x="-190" y="-120" width="380" height="70" rx="22" fill="#3a7bd5" stroke="${INK}" stroke-width="12"/><text x="0" y="-68" font-family="A" font-size="64" fill="#fff" text-anchor="middle" stroke="none">DELETE</text></g></g>`;
+function eraser(x, y, s = 1, rot = -12) { // borracha "de verdade": bloco rosa com cinta de papel, faces com volume
+  return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})">
+  <path d="M-210 -40 L-170 -95 L250 -95 L210 -40 Z" fill="#ffc2d3" stroke="${INK}" stroke-width="10"/>
+  <path d="M210 -40 L250 -95 L250 40 L210 95 Z" fill="#d9738f" stroke="${INK}" stroke-width="10"/>
+  <rect x="-210" y="-40" width="420" height="135" rx="10" fill="#ff8fb1" stroke="${INK}" stroke-width="10"/>
+  <path d="M-80 -40 L-40 -95 L130 -95 L90 -40 Z" fill="#cfe3ff" stroke="${INK}" stroke-width="8"/>
+  <path d="M90 -40 L130 -95 L130 40 L90 95 Z" fill="#8fb2e8" stroke="${INK}" stroke-width="8"/>
+  <rect x="-80" y="-40" width="170" height="135" fill="#3a7bd5" stroke="${INK}" stroke-width="8"/>
+  <text x="5" y="45" font-family="A" font-size="46" fill="#fff" text-anchor="middle" stroke="none">DELETE</text>
+  <path d="M-200 70 Q-150 88 -100 70" fill="none" stroke="#c45a78" stroke-width="8" opacity=".6"/>
+  <ellipse cx="-150" cy="-10" rx="40" ry="10" fill="#fff" opacity=".35" stroke="none"/></g>`;
+}
+function shavings(t, t0, t1, x, y0, y1) { // aparas de borracha que caem enquanto apaga
+  if (t < t0) return ''; let g = '';
+  for (let i = 0; i < 30; i++) { const born = t0 + (i / 30) * (t1 - t0); if (t < born) continue; const k = t - born, px = x + ((i * 53) % 260) - 130, py = y0 + (y1 - y0) * (i / 30) + 40 + 700 * k * k;
+    g += `<path d="M${px} ${py} q12 -10 24 0 q-6 10 -18 6" fill="none" stroke="${i % 3 ? '#e0839f' : '#9aa0ad'}" stroke-width="9" stroke-linecap="round" opacity="${Math.max(0, 1 - k / 1.3)}" transform="rotate(${i * 47} ${px} ${py})"/>`; }
+  return g;
 }
 function headNum(x, y, txt, k = 1, col = INK) {
   if (k <= 0) return '';
@@ -624,18 +639,23 @@ function crumbs(t, t0, x, y) {
   for (let i = 0; i < 26; i++) { const a = -Math.PI / 2 + (i - 13) * 0.18, v = 300 + (i % 5) * 120; g += `<rect x="${x + Math.cos(a) * v * k}" y="${y + Math.sin(a) * v * k + 900 * k * k}" width="${16 + i % 3 * 6}" height="${12 + i % 2 * 6}" fill="${i % 2 ? '#9aa0ad' : '#c7cbd4'}" opacity="${Math.max(0, 1 - k / 1.2)}" stroke="none"/>`; }
   return g;
 }
-// 1 · meia-noite: zeros apagados
+// 1 · meia-noite: a borracha desce e apaga o miúdo com 0 (de cima para baixo, a esfregar)
 MZ.midnight = (t, dur) => {
   let o = nightStreet(t);
-  const done = t > 2.85;
-  o += clockBoard(300, 520, done ? '00:00' : '23:59', done, 0.9);
-  const down = mease(mclamp((t - 2.2) / 0.75, 0, 1)), ey = 300 + down * 950;
-  const gone = t > 3.05;
-  if (!gone) { o += `<g filter="url(#mzgray)">${person({ ...KIDS[1], x: 700, y: 1600, s: 0.55, legs: true, expr: t > 2.3 ? 'shock' : 'sad' }, t)}</g>`; o += headNum(700, 640, '0', 1, '#e0483a'); }
-  o += crumbs(t, 3.05, 700, 1250);
-  o += eraser(700, ey, 0.9);
-  if (done) o += `<rect width="1080" height="1920" fill="#ff1a2e" opacity="${0.25 * Math.max(0, Math.sin((t - 2.85) * 12))}"/>`;
-  return cam(o, t, dur, 1.0, 1.1, 640, 1100, t > 3.0 && t < 3.35 ? 8 : 0);
+  const done = t > 2.6;
+  o += clockBoard(300, 560, done ? '00:00' : '23:59', done, 0.85);
+  const KX = 700, top = 760, bot = 1620;
+  const rub = mclamp((t - 2.75) / 0.85, 0, 1);               // progresso do apagar (cabeça → pés)
+  const ey = t < 2.75 ? 250 + mease(mclamp((t - 2.15) / 0.6, 0, 1)) * (top - 250) : top + rub * (bot - top);
+  const ex = KX + (t > 2.75 && rub < 1 ? Math.sin(t * 62) * 110 : 0);
+  if (rub < 1) {
+    const cy = top - 60 + rub * (bot - top + 60);
+    o += `<clipPath id="mzerase"><rect x="0" y="${cy}" width="1080" height="1920"/></clipPath><g clip-path="url(#mzerase)"><g filter="url(#mzgray)">${person({ ...KIDS[1], x: KX, y: 1600, s: 0.55, legs: true, expr: t > 2.2 ? 'shock' : 'sad' }, t)}</g>${rub <= 0 ? headNum(KX, 640, '0', 1, '#e0483a') : ''}</g>`;
+  }
+  o += shavings(t, 2.75, 3.6, KX, top, bot);
+  o += eraser(ex, ey - 95, 0.75, -10 + Math.sin(t * 62) * 4 * (rub > 0 && rub < 1));
+  if (done) o += `<rect width="1080" height="1920" fill="#ff1a2e" opacity="${0.18 * Math.max(0, Math.sin((t - 2.6) * 10))}"/>`;
+  return cam(o, t, dur, 1.0, 1.08, 660, 1150, rub > 0 && rub < 1 ? 4 : 0);
 };
 // 2 · "quase fui eu": Milo cinzento com 0 → ganha cor e o número sobe
 MZ.almost = (t, dur, st) => {

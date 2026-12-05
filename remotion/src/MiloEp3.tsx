@@ -60,17 +60,20 @@ function Caption({t, y}: {t: number; y: number}) {
   );
 }
 const COMMENTS = (CFG as any).comments as [string, string][];
-const SFX: [string, number, number][] = [
-  ['sfx-clock.wav', 0.0, 0.35], ['sfx-alarm.wav', 2.85, 0.35], ['sfx-erase.wav', 3.0, 0.6], ['sfx-boom.wav', 3.05, 0.5],
-  ['sfx-ding.wav', 5.6, 0.4], ['sfx-steps.wav', 6.95, 0.6],
-  ['sfx-ding.wav', 9.45, 0.3], ['sfx-steps.wav', 10.75, 0.5], ['sfx-alarm.wav', 11.45, 0.2], ['sfx-boom2.wav', 11.5, 0.4],
-  ['sfx-whoosh.wav', 13.0, 0.3], ['sfx-boom.wav', 15.6, 0.5], ['sfx-boom2.wav', 16.6, 0.35],
-  ['sfx-whoosh.wav', 21.45, 0.25], ['sfx-riser.wav', 21.9, 0.25], ['sfx-boom.wav', 23.4, 0.45],
-  ...COMMENTS.map((_, i) => ['sfx-pop.wav', 24.05 + i * 0.28, 0.5] as [string, number, number]),
-  ['sfx-steps.wav', 26.05, 0.4], ['sfx-riser.wav', 26.4, 0.2],
-  ['sfx-tick.wav', 31.6, 0.3], ['sfx-tick.wav', 31.9, 0.3], ['sfx-tick.wav', 32.2, 0.3], ['sfx-tick.wav', 32.5, 0.3], ['sfx-tick.wav', 32.8, 0.3], ['sfx-tick.wav', 33.1, 0.3], ['sfx-tick.wav', 33.4, 0.3],
-  ['sfx-ding.wav', 34.0, 0.3], ['sfx-whoosh.wav', 37.75, 0.3], ['sfx-pop.wav', 40.3, 0.5],
+const SFX0: [string, number, number][] = [
+  ['sfx-clock.wav', 0.0, 0.18], ['sfx-alarm.wav', 2.6, 0.12], ['sfx-erase.wav', 2.75, 0.3],
+  ['sfx-ding.wav', 5.6, 0.2], ['sfx-steps.wav', 6.95, 0.35],
+  ['sfx-ding.wav', 9.45, 0.15], ['sfx-steps.wav', 10.75, 0.3], ['sfx-boom2.wav', 11.5, 0.2],
+  ['sfx-whoosh.wav', 13.0, 0.15], ['sfx-boom2.wav', 15.6, 0.2],
+  ['sfx-whoosh.wav', 21.45, 0.12], ['sfx-boom.wav', 23.45, 0.25],
+  ...COMMENTS.map((_, i) => ['sfx-pop.wav', 24.05 + i * 0.28, 0.25] as [string, number, number]),
+  ['sfx-steps.wav', 26.05, 0.25],
+  ...[31.6, 31.9, 32.2, 32.5, 32.8, 33.1, 33.4].map((x) => ['sfx-tick.wav', x, 0.15] as [string, number, number]),
+  ['sfx-ding.wav', 34.0, 0.15], ['sfx-whoosh.wav', 37.75, 0.12], ['sfx-pop.wav', 40.3, 0.25],
 ];
+// se o som começar durante uma fala, baixa para 45%
+const speaking = (x: number) => LINES.some((l) => x >= l.start && x < l.end);
+const SFX = SFX0.map(([f, s, v]) => [f, s, speaking(s + 0.05) ? v * 0.45 : v] as [string, number, number]);
 const BGS = {street: staticFile('bg3d/street-night.png'), hallway: staticFile('bg3d/hallway.png'), cafe: staticFile('bg3d/cafe.png')};
 function useBgs() {
   const [h] = useState(() => delayRender('fundos 3D'));
@@ -96,8 +99,7 @@ export const MiloEp3: React.FC = () => {
       <svg width={1080} height={1920} viewBox="0 0 1080 1920" dangerouslySetInnerHTML={{__html: svg}} />
       <Caption t={t} y={shot.capY} />
       <Audio src={staticFile('milo3-mix.mp3')} />
-      <Sequence from={Math.round(INS.gabby3 * FPS)}><Audio src={staticFile('sfx-riser.wav')} volume={0.12} /></Sequence>
-      {SFX.map(([f, s, v], k) => (<Sequence key={k} from={Math.round(s * FPS)}><Audio src={staticFile(f)} volume={v} /></Sequence>))}
+            {SFX.map(([f, s, v], k) => (<Sequence key={k} from={Math.round(s * FPS)}><Audio src={staticFile(f)} volume={v} /></Sequence>))}
     </AbsoluteFill>
   );
 };
