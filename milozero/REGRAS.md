@@ -46,6 +46,15 @@ Pedido do Daniel (06/12): história mais elaborada, com ganchos em cadeia.
 - Alvo de fala: **~180 palavras/minuto** (ep. 1 ≈135, ep. 3 ≈153 — ainda lento).
 - Cortar ao guião: sem "so", "and then", "well", "you know". Frases curtas.
 
+## Movimento (pedido do Daniel, 06/12: "muito mas muito mais movimentado")
+- **Câmara sempre a mexer:** cada plano tem zoom/pan/inclinação próprios (1–3 s), câmara à mão subtil, **punch-in** em cada palavra de ênfase, **tremor** nos impactos, **whip-pan com desfoque** em cada corte, **glitch RGB** nos momentos de choque.
+- **Personagens nunca paradas:** entram a andar/correr com ressalto, **saltam nas exclamações**, inclinam-se nos gritos, levantam o braço nas vitórias; a multidão salta quando acende.
+- **Letras gigantes a bater** atrás das personagens nos momentos-chave ("2,000", "BOTS?", "+50 REAL", "?!", "ZERO", "FOLLOW").
+- **Efeitos:** confetti, faíscas quando as luzes acendem, carimbos "REAL ✓", aparas da borracha, linhas de velocidade.
+- **Legendas palavra a palavra**, ao ritmo da voz, com pop, palavra ativa maior, ênfase a amarelo e tremor nas palavras gritadas.
+- Pedidos de @ dos comentários: mostrar as pessoas reais (corredor de pessoas que acendem uma a uma), não balões soltos.
+- Implementação de referência: `milozero/ep4/ep4.html` (camAt, hop, slam, stamp, sparks).
+
 ## Repost = seguidor (mecânica de partilhas)
 - O ep. 3 teve **1 partilha**. Cada episódio liga partilhas à história, como o "CADA REPOST = +1 SEGUIDOR PRA MÃE DELE" do @caiozerinho.
 - Ex.: `EVERY REPOST = +1 FOLLOWER FOR JADE'S LITTLE BROTHER` (ou outra personagem que precise de ajuda no episódio). Dito pelo Milo e escrito no cartão final.
