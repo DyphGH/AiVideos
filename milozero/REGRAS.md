@@ -26,6 +26,20 @@ Dados reais (Windsor, 06/12): skip nos primeiros 3 s subiu de 27,5% (ep. 1) para
 - Antes de gerar a voz, escrever **3 ganchos** e escolher o mais forte (o que dá vontade de ver o segundo seguinte).
 - Depois de publicar, ver no Windsor `media_reel_skip_rate` do episódio: objetivo **≤ 30%**. Se passar, mudar o tipo de gancho no seguinte.
 
+## Estrutura da história (cada episódio)
+Pedido do Daniel (06/12): história mais elaborada, com ganchos em cadeia.
+1. **Gancho** (0–3 s) — número real + ameaça/acontecimento.
+2. **Contexto** numa frase só (3–7 s).
+3. **Suspense 1** — a vilã/ameaça aparece, levanta uma pergunta.
+4. **Re-gancho** (~12–18 s) — prova/revelação com comentários reais (@).
+5. **Reviravolta** — algo inesperado vira a situação (~18–23 s).
+6. **Suspense 2** — outra personagem levanta uma nova dúvida.
+7. **Cliffhanger** (~30 s) — acontece algo grave, sem resolução.
+8. **CTA** ligado à história (follow mantém vivo, repost ajuda a personagem em perigo, comentário aparece amanhã) + cartão final com a pergunta do cliffhanger.
+- Regra de ouro: **nunca mais de 6–7 s sem uma pergunta nova ou uma revelação**.
+- O cliffhanger de um episódio é o gancho do seguinte.
+- Guião de cada episódio em `milozero/epN-guiao.md` (tabela tempo · batida · imagem · fala + textos das vozes).
+
 ## Ritmo
 - **Mudar de plano a cada 1–2 s** (corte, zoom, mudança de cenário, balão novo). O ritmo vem mais dos cortes do que da voz.
 - Legendas grandes, 1–3 palavras de cada vez, com **uma palavra-chave a cores** por frase (como o @caiozerinho).
