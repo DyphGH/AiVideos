@@ -12,3 +12,10 @@ Personagens 2D da série (`remotion/src/milo-art.js`, sem mudar a arte) com acab
 python3 render.py preview.mp4 30 6 0.5   # saída, fps, segundos, escala
 ```
 Próximo passo: passar estes filtros/camadas para o Remotion (`MiloEp4.tsx`).
+
+## Fundos premium em código (sem IA)
+`fundos.html` + `render-fundos.py` geram os cenários com luz de cinema em three.js: chão espelhado (Reflector), nevoeiro, bloom, néons, luar, sombras, cartazes do mundo ("VOTE SKYE", "ZEROS DON'T EXIST", "HOMECOMING 100K") e relógio 23:59.
+```
+python3 render-fundos.py ../../remotion/public/bg3d hallway   # → hallway-premium.png
+```
+Próximos cenários a fazer no mesmo estilo: rua à chuva de noite, cantina, fachada da escola ao pôr do sol.

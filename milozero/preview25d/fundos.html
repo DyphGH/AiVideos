@@ -1,0 +1,72 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./three/build/three.module.js","three/addons/":"./three/examples/jsm/"}}</script></head><body>
+<script type="module">
+// Fundos "premium" em código (three.js): luz de cinema, nevoeiro, bloom, chão espelhado. Sem IA.
+import * as THREE from 'three';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+import {Reflector} from 'three/addons/objects/Reflector.js';
+const W=1080,H=1920;
+const R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});R.setSize(W,H);R.setPixelRatio(1);
+R.outputColorSpace=THREE.SRGBColorSpace;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=.95;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+document.body.appendChild(R.domElement);
+const M=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:o.r??.7,metalness:o.m??0,emissive:o.e??0,emissiveIntensity:o.ei??1,map:o.map||null});
+const add=(s,g,m,x,y,z,sh=true)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=sh;o.receiveShadow=true;s.add(o);return o;};
+const B=(w,h,d)=>new THREE.BoxGeometry(w,h,d);
+const rnd=i=>{const x=Math.sin(i*127.1)*43758.5;return x-Math.floor(x);};
+function canvasTex(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t;}
+function poster(s,x,y,z,ry,title,sub,bg,fg){const t=canvasTex(512,720,(g,w,h)=>{g.fillStyle=bg;g.fillRect(0,0,w,h);g.fillStyle=fg;g.textAlign='center';g.font='bold 92px Arial Black, Arial';
+  title.split('\n').forEach((l,i)=>g.fillText(l,w/2,190+i*105));g.font='bold 44px Arial';g.fillText(sub,w/2,h-80);g.strokeStyle=fg;g.lineWidth=14;g.strokeRect(20,20,w-40,h-40);});
+  const p=add(s,new THREE.PlaneGeometry(.75,1.05),M(0xffffff,{map:t,r:.6}),x,y,z,false);p.rotation.y=ry;}
+
+function hallway(){
+  const s=new THREE.Scene();s.background=new THREE.Color(0x070818);s.fog=new THREE.FogExp2(0x101436,.055);
+  s.add(new THREE.HemisphereLight(0x4a5aa8,0x140a1e,.8));
+  // chão de mosaico brilhante + reflexo verdadeiro
+  const tile=canvasTex(512,512,(g,w,h)=>{for(let i=0;i<8;i++)for(let j=0;j<8;j++){g.fillStyle=(i+j)%2?'#2a2440':'#6a5c7a';g.fillRect(i*64,j*64,64,64);}g.strokeStyle='#00000055';g.lineWidth=3;for(let i=0;i<=8;i++){g.beginPath();g.moveTo(i*64,0);g.lineTo(i*64,h);g.stroke();g.beginPath();g.moveTo(0,i*64);g.lineTo(w,i*64);g.stroke();}});
+  tile.wrapS=tile.wrapT=THREE.RepeatWrapping;tile.repeat.set(3,24);
+  const mirror=new Reflector(new THREE.PlaneGeometry(6,48),{textureWidth:540,textureHeight:960,color:0x8890b0});mirror.rotation.x=-Math.PI/2;mirror.position.set(0,-.001,-18);s.add(mirror);
+  const fl=add(s,new THREE.PlaneGeometry(6,48),new THREE.MeshStandardMaterial({map:tile,roughness:.35,metalness:.1,transparent:true,opacity:.72}),0,0,-18,false);fl.rotation.x=-Math.PI/2;fl.receiveShadow=true;
+  // paredes, rodapé, teto
+  const wall=M(0x2c3a66,{r:.85});
+  for(const sx of[-1,1]){add(s,B(.2,4.4,48),wall,sx*3,2.2,-18);add(s,B(.06,.25,48),M(0x151a33),sx*2.88,.12,-18);}
+  add(s,B(6,.2,48),M(0x1a1d33,{r:.9}),0,4.4,-18);
+  // cacifos com variação, grelhas, puxadores, alguns abertos
+  const cols=[0x2f6fd0,0x2a5fb8,0x3378e0];
+  for(const sx of[-1,1])for(let i=0;i<34;i++){const z=1.2-i*.62,c=cols[Math.floor(rnd(i*3+sx)*3)];
+    const g=new THREE.Group();g.position.set(sx*2.62,1.05,z);s.add(g);
+    const body=add(g,B(.5,2.1,.58),M(c,{r:.38,m:.55}),0,0,0);
+    for(let k=0;k<4;k++)add(g,B(.52,.025,.36),M(0x0c1020,{r:.5}),0,.78-k*.06,0,false);
+    add(g,B(.04,.16,.04),M(0xd8dde8,{m:.9,r:.25}),-sx*.27,.05,.2,false);
+    add(g,B(.53,.03,.6),M(0x0b0e1a),0,1.06,0,false);
+    if(rnd(i*7+sx*2)>.93){const d=add(g,B(.04,2.0,.56),M(c,{r:.38,m:.55}),-sx*.27,0,.0);d.rotation.y=sx*.9;d.position.set(-sx*.5,0,.25);}}
+  // cartazes e relógio 23:59 (detalhes do mundo de Brightwell)
+  poster(s,-2.49,2.55,-2.2,Math.PI/2,'HOMECOMING','100K TO ENTER','#16133a','#f6c744');
+  poster(s,2.49,2.55,-4.0,-Math.PI/2,'VOTE\nSKYE','2.7M ♛','#b48cf0','#ffffff');
+  poster(s,-2.49,2.55,-8.6,Math.PI/2,'ZEROS\nDON\'T\nEXIST','— BRIGHTWELL HIGH','#e0483a','#ffffff');
+  const clock=canvasTex(512,256,(g,w,h)=>{g.fillStyle='#050505';g.fillRect(0,0,w,h);g.fillStyle='#ff2a3a';g.font='bold 170px monospace';g.textAlign='center';g.fillText('23:59',w/2,190);});
+  add(s,B(1.1,.55,.08),M(0x111111,{map:clock,e:0xff2030,ei:.25}),0,3.85,-14.9,false);
+  // luzes do teto: painéis emissivos + luz real (frias), uma a piscar mais fraca
+  for(let i=0;i<8;i++){const z=-.5-i*3.2,on=i!==3;
+    add(s,B(1.7,.05,.42),M(0xffffff,{e:0xdfe9ff,ei:on?1.4:.1}),0,4.27,z,false);
+    if(on){const l=new THREE.PointLight(0xbfd2ff,3.2,9,1.8);l.position.set(0,3.9,z);if(i<3){l.castShadow=true;l.shadow.mapSize.set(512,512);}s.add(l);}}
+  // fundo do corredor: porta dupla de vidro com luar azul e néon rosa
+  const endZ=-15.4;
+  add(s,B(6,4.4,.2),M(0x1a2244),0,2.2,endZ-.2);
+  add(s,B(2.6,3.1,.05),M(0x9fdcff,{e:0x5fb8ff,ei:.7,r:.1}),0,1.55,endZ,false);
+  for(const x of[-1.33,0,1.33])add(s,B(.12,3.2,.14),M(0xc9ced8,{m:.9,r:.25}),x,1.6,endZ+.05);
+  add(s,B(2.8,.14,.14),M(0xc9ced8,{m:.9,r:.25}),0,3.17,endZ+.05);
+  const moon=new THREE.SpotLight(0x7fc4ff,22,30,.55,.7,1.4);moon.position.set(0,2.6,endZ+.5);moon.target.position.set(0,0,-4);s.add(moon,moon.target);
+  for(const sx of[-1,1]){add(s,B(.07,2.8,.07),M(0xff3fb0,{e:0xff3fb0,ei:2.2}),sx*1.65,1.6,endZ+.25,false);const p=new THREE.PointLight(0xff3fb0,2.2,6,1.8);p.position.set(sx*1.6,1.6,endZ+.8);s.add(p);}
+  // câmara à altura do Milo, ligeiramente baixa
+  const cam=new THREE.PerspectiveCamera(46,W/H,.05,80);cam.position.set(.15,1.35,4.2);cam.lookAt(0,1.75,-12);
+  return {s,cam,bloom:[.55,.45,.92]};
+}
+const SC={hallway};
+window.renderScene=(name)=>{const {s,cam,bloom}=SC[name]();
+  const C=new EffectComposer(R);C.setSize(W,H);C.addPass(new RenderPass(s,cam));
+  C.addPass(new UnrealBloomPass(new THREE.Vector2(W,H),bloom[0],bloom[1],bloom[2]));C.addPass(new OutputPass());C.render();};
+window.ready=true;
+</script></body></html>

@@ -5,9 +5,9 @@
 html,body{margin:0;background:#000;overflow:hidden;font-family:A,Impact,sans-serif}
 #wrap{position:relative;width:1080px;height:1920px;overflow:hidden;background:#07061a}
 .L{position:absolute;inset:0}
-#bg{background:url(bg/hallway.png) center/cover;transform-origin:50% 45%}
-#grade{background:linear-gradient(160deg,rgba(40,140,255,.35),rgba(10,8,40,.2) 45%,rgba(255,60,170,.32));mix-blend-mode:overlay}
-#dark{background:linear-gradient(#07061acc,#07061a33 30%,#07061a00 55%,#07061a99)}
+#bg{background:url(bg/hallway-premium.png) center/cover;transform-origin:50% 45%}
+#grade{background:linear-gradient(160deg,rgba(40,140,255,.18),rgba(10,8,40,.1) 45%,rgba(255,60,170,.16));mix-blend-mode:overlay}
+#dark{background:linear-gradient(#07061aaa,#07061a22 28%,#07061a00 55%,#07061a66)}
 #shafts{mix-blend-mode:screen;filter:blur(18px)}
 #red{background:radial-gradient(circle at 50% 18%,rgba(255,30,45,.75),rgba(255,30,45,0) 60%);mix-blend-mode:screen;opacity:0}
 #vig{background:radial-gradient(ellipse at 50% 55%,transparent 45%,rgba(0,0,0,.75))}
@@ -15,7 +15,7 @@ html,body{margin:0;background:#000;overflow:hidden;font-family:A,Impact,sans-ser
 #flash{background:#fff;opacity:0}
 #title{position:absolute;left:0;right:0;top:300px;text-align:center;color:#fff;font-size:96px;line-height:1.02;letter-spacing:2px;-webkit-text-stroke:7px #000;paint-order:stroke fill;text-shadow:0 10px 0 #000}
 #title b{color:#f6c744;font-weight:400}
-#cap{position:absolute;left:0;right:0;top:1650px;text-align:center;color:#fff;font-size:116px;-webkit-text-stroke:11px #000;paint-order:stroke fill}
+#cap{position:absolute;left:0;right:0;top:1650px;text-align:center;color:#fff;font-size:104px;white-space:nowrap;-webkit-text-stroke:11px #000;paint-order:stroke fill}
 #cap b{color:#4cc3f0;font-weight:400}
 svg{position:absolute;left:0;top:0}
 </style></head><body>
@@ -79,7 +79,7 @@ window.renderAt=function(t){
  // fundo 3D com profundidade de campo e push-in
  const z=cut?1.35+ (t-4.3)*.05:1.04+t*.03;
  $('bg').style.transform=`scale(${z}) translateY(${cut?-60:0}px)`;
- $('bg').style.filter=`blur(${cut?9:4}px) brightness(${.55+pop*.15}) saturate(${.2+pop*1.1}) contrast(1.1)`;
+ $('bg').style.filter=`blur(${cut?4:1.5}px) brightness(${.7+pop*.3}) saturate(${.15+pop*.95})`;
  // feixes de luz do teto (volumétricos)
  let sh='';for(let i=0;i<4;i++){const x=150+i*260+Math.sin(t*.6+i)*20,a=.35+.15*Math.sin(t*1.7+i*2);
   sh+=`<polygon points="${x-40},0 ${x+40},0 ${x+190},1500 ${x-190},1500" fill="url(#sh)" opacity="${a*pop}"/>`;}
@@ -103,7 +103,7 @@ window.renderAt=function(t){
  }else{
   // plano de corpo inteiro: a porta fecha, alarme vermelho; Skye ao lado, convencida
   const shake=t<4.9?Math.sin(t*95)*8:0;
-  w+=`<g transform="translate(540 900)"><rect x="-250" y="-420" width="500" height="700" rx="10" fill="#bfe9ff" opacity=".18" stroke="#c9ced8" stroke-width="22"/><path d="M0 -420 V280" stroke="#c9ced8" stroke-width="12"/><rect x="-250" y="-540" width="500" height="110" rx="16" fill="#120d2e" stroke="#ff2a3a" stroke-width="7"/><text x="0" y="-460" font-family="A" font-size="84" text-anchor="middle" fill="#ff3b4a">MIN 2,000</text><circle cx="0" cy="-575" r="26" fill="#ff1e2d" opacity="${.6+.4*Math.sin(t*14)}"/></g>`;
+  w+=`<g transform="translate(540 900)"><rect x="-250" y="-540" width="500" height="110" rx="16" fill="#120d2e" stroke="#ff2a3a" stroke-width="7"/><text x="0" y="-460" font-family="A" font-size="84" text-anchor="middle" fill="#ff3b4a">MIN 2,000</text><circle cx="0" cy="-575" r="26" fill="#ff1e2d" opacity="${.6+.4*Math.sin(t*14)}"/></g>`;
   const M2={...A.MILO,legs:true,phone:true,expr:'shock',x:330+shake,y:1580,s:.66,still:true};
   const SK={...A.SKYE,legs:true,expr:'smug',x:790,y:1580,s:.64,flip:true};
   for(const [o,label,gold] of [[SK,'2.7M',true],[M2,foll.toLocaleString('en-US'),false]]){
@@ -120,7 +120,7 @@ window.renderAt=function(t){
  $('gt').setAttribute('seed',Math.floor(t*24));
  $('ui').innerHTML=DEFS+A.hud(4,26,foll,t,.55);
  $('title').innerHTML=cut?'':(t<2.4?'3 DAYS AGO:<br><b>0 FOLLOWERS.</b>':'TONIGHT: <b>174</b> AWAY<br>FROM THE DOOR.');
- const caps=[[0,.9,'ONE-SEVENTY-<b>FOUR.</b>'],[.9,1.9,"THAT'S ALL<br>I <b>NEED</b>"],[1.9,3.0,'AND <b>SKYE</b>'],[3.0,4.3,'JUST <b>LOCKED</b>'],[4.3,9,'THE <b>DOOR.</b>']];
+ const caps=[[0,.9,'ONE-SEVENTY-<b>FOUR.</b>'],[.9,1.9,"THAT'S ALL I <b>NEED</b>"],[1.9,3.0,'AND <b>SKYE</b>'],[3.0,4.3,'JUST <b>LOCKED</b>'],[4.3,9,'THE <b>DOOR.</b>']];
  $('cap').innerHTML=caps.find(c=>t>=c[0]&&t<c[1])[2];
 };
 await document.fonts.load('40px A');

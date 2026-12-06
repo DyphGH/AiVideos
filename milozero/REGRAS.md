@@ -61,7 +61,7 @@ Dados reais (Windsor, 06/12): skip nos primeiros 3 s subiu de 27,5% (ep. 1) para
 - Legendas de cada personagem com a sua cor (Skye vermelho, Jade verde, convidada rosa).
 
 ## Visual
-- **Estilo "2D premium" (decidido a 06/12/2026, a partir do ep. 4):** as personagens continuam 2D, com corpo inteiro e pernas, mas com acabamento de cinema: volume (luz difusa + especular), rim lights azul/rosa (vermelho em alarme), sombra projetada e reflexo no chão, fundo 3D desfocado (profundidade de campo), feixes de luz volumétricos, pó na luz, color grading, vinheta e grão. Ver `milozero/preview25d/`. O 3D total (IA e three.js) foi testado e posto de parte.
+- **Estilo "2D premium" (decidido a 06/12/2026, a partir do ep. 4):** as personagens continuam 2D, com corpo inteiro e pernas, mas com acabamento de cinema: volume (luz difusa + especular), rim lights azul/rosa (vermelho em alarme), sombra projetada e reflexo no chão, fundo 3D desfocado (profundidade de campo), feixes de luz volumétricos, pó na luz, color grading, vinheta e grão. Fundos premium feitos em código (`milozero/preview25d/fundos.html`), sem IA. Ver `milozero/preview25d/`. O 3D total (IA e three.js) foi testado e posto de parte.
 - Personagens 2D com sombreado sobre **cenários 3D** feitos em three.js (`milozero/bg3d/` → `remotion/public/bg3d/`): rua de noite/dia, corredor, cantina.
 - Personagens a **andar** e a mexer-se, nunca paradas muito tempo.
 - Ecrãs de destaque (telemóvel, comentários, fecho) podem usar fundo de raios.
