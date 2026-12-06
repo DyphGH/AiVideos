@@ -64,7 +64,7 @@ Pedido do Daniel (06/12): história mais elaborada, com ganchos em cadeia.
   1. **Pergunta cliffhanger** em letras grandes (ex.: `WHAT DID JADE SEE?`);
   2. **Meta real** com número do Windsor (ex.: `174 TO OPEN THE DOOR`);
   3. **Mecânica de repost** (`EVERY REPOST = +1 …`);
-  4. `MILO'S FOLLOWERS = THIS ACCOUNT'S FOLLOWERS` + `EP. X+1 · TOMORROW 11PM`.
+  4. `MILO'S FOLLOWERS = THIS ACCOUNT'S FOLLOWERS` + `EP. X+1 · TOMORROW` (nunca horas: o público é sobretudo inglês/americano, noutros fusos — dizer sempre "TONIGHT"/"TOMORROW").
 - É o frame que fica no loop — tem de dar vontade de voltar amanhã.
 
 ## Mundo (regras dentro da história)

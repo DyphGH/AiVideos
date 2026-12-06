@@ -228,7 +228,7 @@ window.renderAt=function(t){
  $('back').innerHTML=BKG;$('world').innerHTML=w;
  // faixa do topo
  const k=clamp(t/.3);
- ui+=`<g transform="translate(540 390) scale(${k<1?backOut(k):1+.02*Math.sin(t*6)})"><rect x="-470" y="-90" width="940" height="180" rx="34" fill="#141019" stroke="#f6c744" stroke-width="8"/><text x="0" y="-12" font-family="A" font-size="66" text-anchor="middle" fill="#fff">EP. 4 · TONIGHT 11PM</text><text x="0" y="62" font-family="A" font-size="50" text-anchor="middle" fill="#f6c744">ASK MILO ANYTHING ⬇</text></g>`;
+ ui+=`<g transform="translate(540 390) scale(${k<1?backOut(k):1+.02*Math.sin(t*6)})"><rect x="-470" y="-90" width="940" height="180" rx="34" fill="#141019" stroke="#f6c744" stroke-width="8"/><text x="0" y="-12" font-family="A" font-size="66" text-anchor="middle" fill="#fff">EP. 4 · TONIGHT</text><text x="0" y="62" font-family="A" font-size="50" text-anchor="middle" fill="#f6c744">ASK MILO ANYTHING ⬇</text></g>`;
  ui+=A.hud(4,26,FOLL,t,.3);
  $('ui').innerHTML=ui;$('title').innerHTML='';
  const C=capAt(t);$('cap').innerHTML=C?C.html:'';if(C)$('cap').style.fontSize=Math.min(C.size,84)+'px';

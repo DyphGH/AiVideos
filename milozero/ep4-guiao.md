@@ -15,7 +15,7 @@ Versão **B** (passou os 2000 até às 23h). Versão **A** (não passou): ver no
 | 23–29 s | **SUSPENSE 2** | Jade entra a andar (balão 1.9M), olha para o telemóvel dele. | **JADE** [whispers] "Zero… Skye NEVER follows anyone. Unless she wants something." |
 | 29–34 s | **CLIFFHANGER** | Relógio na parede 23:59. O balão da Jade pisca… **1.9M → 0**. A Jade fica a cinzento. Sombra da borracha gigante no chão. | **MILO** [panicked] "And then… Jade's number went to ZERO." |
 | 34–40 s | **CTA** | Milo agarra a mão da Jade (cinzenta), olha para a câmara. Seta para o Follow. | **MILO** [urgent] "Follow — you keep us ALIVE. Every repost is a follower for Jade. Comment 'I'm real' — your name's in TOMORROW." |
-| 40–42 s | Cartão final | Raios roxos. | `WHO ERASED JADE?` · `NEXT DOOR: 5,000` · `EVERY REPOST = +1 FOLLOWER FOR JADE` · `MILO'S FOLLOWERS = THIS ACCOUNT'S FOLLOWERS` · `EP. 5 · TOMORROW 11PM` |
+| 40–42 s | Cartão final | Raios roxos. | `WHO ERASED JADE?` · `NEXT DOOR: 5,000` · `EVERY REPOST = +1 FOLLOWER FOR JADE` · `MILO'S FOLLOWERS = THIS ACCOUNT'S FOLLOWERS` · `EP. 5 · TOMORROW` |
 
 ## Vozes para gerar (ElevenLabs v3, velocidade 1.2, Creative)
 
