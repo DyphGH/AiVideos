@@ -105,6 +105,7 @@ Pedido do Daniel (06/12): história mais elaborada, com ganchos em cadeia.
 ## Stories
 - Story das 13h: "EP. X · TONIGHT" com HUD, deixando espaço livre para o sticker de contagem até às 23h e a caixinha de perguntas.
 - Seguir o caminho do @caiozerinho: contagem decrescente, teaser com HUD, "EPISODE X IS LIVE" + link, teaser do dia seguinte com sondagem.
+- **Respostas a perguntas nos stories** (pedido do Daniel, 06/12): mostrar **sempre o @ da pessoa** (etiqueta grande com ✓) e, sempre que possível, **uma personagem dela** (aspeto inspirado na foto de perfil) com o @ por cima da cabeça, ao lado do Milo. Topo livre para o sticker da pergunta; publicar pelo botão "Responder". Templates: `milozero/ep4/q-*.html`.
 - **Marcos de seguidores** (1,000, 2,000, 3,000…): story de agradecimento (`MiloMilestone`). **Nunca publicar sozinho** — o Daniel avisa quando passa a meta; mandar-lhe o texto da voz do Milo, ele gera, e faz-se o vídeo.
 
 ## Estatísticas
