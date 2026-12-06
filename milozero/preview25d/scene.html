@@ -1,0 +1,123 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:A;src:url(fonts/anton.woff2) format("woff2")}
+html,body{margin:0;background:#000;overflow:hidden;font-family:A,Impact,sans-serif}
+#wrap{position:relative;width:1080px;height:1920px;overflow:hidden;background:#07061a}
+.L{position:absolute;inset:0}
+#bg{background:url(bg/hallway.png) center/cover;transform-origin:50% 45%}
+#grade{background:linear-gradient(160deg,rgba(40,140,255,.35),rgba(10,8,40,.2) 45%,rgba(255,60,170,.32));mix-blend-mode:overlay}
+#dark{background:linear-gradient(#07061acc,#07061a33 30%,#07061a00 55%,#07061a99)}
+#shafts{mix-blend-mode:screen;filter:blur(18px)}
+#red{background:radial-gradient(circle at 50% 18%,rgba(255,30,45,.75),rgba(255,30,45,0) 60%);mix-blend-mode:screen;opacity:0}
+#vig{background:radial-gradient(ellipse at 50% 55%,transparent 45%,rgba(0,0,0,.75))}
+#grain{opacity:.07;mix-blend-mode:overlay}
+#flash{background:#fff;opacity:0}
+#title{position:absolute;left:0;right:0;top:300px;text-align:center;color:#fff;font-size:96px;line-height:1.02;letter-spacing:2px;-webkit-text-stroke:7px #000;paint-order:stroke fill;text-shadow:0 10px 0 #000}
+#title b{color:#f6c744;font-weight:400}
+#cap{position:absolute;left:0;right:0;top:1600px;text-align:center;color:#fff;font-size:116px;-webkit-text-stroke:11px #000;paint-order:stroke fill}
+#cap b{color:#4cc3f0;font-weight:400}
+svg{position:absolute;left:0;top:0}
+</style></head><body>
+<div id="wrap">
+<div id="bg" class="L"></div>
+<div id="grade" class="L"></div>
+<svg id="shafts" width="1080" height="1920"></svg>
+<div id="dark" class="L"></div>
+<svg id="world" width="1080" height="1920"></svg>
+<svg id="dust" width="1080" height="1920" style="mix-blend-mode:screen"></svg>
+<div id="red" class="L"></div>
+<div id="vig" class="L"></div>
+<svg id="grain" width="1080" height="1920"><filter id="gn"><feTurbulence id="gt" type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="1"/></filter><rect width="1080" height="1920" filter="url(#gn)"/></svg>
+<svg id="ui" width="1080" height="1920"></svg>
+<div id="title"></div>
+<div id="cap"></div>
+<div id="flash" class="L"></div>
+</div>
+<script type="module">
+// carrega a arte 2D da série (remotion/src/milo-art.js) e expõe as funções
+const src=await (await fetch('art/milo-art.js')).text();
+const code=src.replace('export {buildMilo};','window.MZA={person,MILO,SKYE,JADE,hud,defs,setGT:v=>{MZ_GT=v}};');
+await import(URL.createObjectURL(new Blob([code],{type:'text/javascript'})));
+const A=window.MZA;
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+
+// ---- iluminação "premium" 2.5D: volume (luz difusa + especular sobre a silhueta) + rim lights ----
+const LIT=(id,az,rimA,rimB,rimK=1)=>`
+<filter id="${id}" x="-15%" y="-10%" width="130%" height="120%" color-interpolation-filters="sRGB">
+ <feGaussianBlur in="SourceAlpha" stdDeviation="16" result="b"/>
+ <feDiffuseLighting in="b" surfaceScale="7" diffuseConstant="1.05" lighting-color="#fff" result="d"><feDistantLight azimuth="${az}" elevation="48"/></feDiffuseLighting>
+ <feComposite in="d" in2="SourceGraphic" operator="arithmetic" k1="1.12" result="shaded"/>
+ <feSpecularLighting in="b" surfaceScale="7" specularConstant=".55" specularExponent="24" lighting-color="#fff3dc" result="s"><feDistantLight azimuth="${az}" elevation="48"/></feSpecularLighting>
+ <feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/>
+ <feComposite in="shaded" in2="s2" operator="arithmetic" k2="1" k3=".45" result="lit"/>
+ <feOffset in="SourceAlpha" dx="-13" dy="5" result="o1"/><feComposite in="SourceAlpha" in2="o1" operator="out" result="e1"/>
+ <feFlood flood-color="${rimA}" flood-opacity="${rimK}"/><feComposite in2="e1" operator="in"/><feGaussianBlur stdDeviation="3.5" result="rA"/>
+ <feOffset in="SourceAlpha" dx="13" dy="5" result="o2"/><feComposite in="SourceAlpha" in2="o2" operator="out" result="e2"/>
+ <feFlood flood-color="${rimB}" flood-opacity="${rimK*.8}"/><feComposite in2="e2" operator="in"/><feGaussianBlur stdDeviation="3.5" result="rB"/>
+ <feMerge><feMergeNode in="lit"/><feMergeNode in="rA"/><feMergeNode in="rB"/></feMerge>
+</filter>`;
+const DEFS=`<defs>
+${LIT('lit','300','#5fd0ff','#ff4fb0')}
+${LIT('litRed','270','#ff2a3a','#ff2a3a',1.2)}
+<filter id="sil"><feFlood flood-color="#05040f"/><feComposite in2="SourceAlpha" operator="in"/><feGaussianBlur stdDeviation="14"/></filter>
+<filter id="refl"><feGaussianBlur stdDeviation="4"/></filter>
+<filter id="gray"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="linear" slope=".8"/><feFuncG type="linear" slope=".8"/><feFuncB type="linear" slope=".85"/></feComponentTransfer></filter>
+<linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<mask id="rm"><rect x="0" y="1500" width="1080" height="420" fill="url(#fade)"/></mask>
+<linearGradient id="sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe6ff" stop-opacity=".55"/><stop offset="1" stop-color="#bfe6ff" stop-opacity="0"/></linearGradient>
+<radialGradient id="mote"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+</defs>`;
+const rnd=i=>{const x=Math.sin(i*91.7)*43758.5;return x-Math.floor(x);};
+
+window.renderAt=function(t){
+ A.setGT(t);
+ const pop=clamp((t-.55)/.25), cut=t>=4.3;
+ const foll=t<.55?0:Math.round(1826*ease(clamp((t-.55)/.9)));
+ // fundo 3D com profundidade de campo e push-in
+ const z=cut?1.35+ (t-4.3)*.05:1.04+t*.03;
+ $('bg').style.transform=`scale(${z}) translateY(${cut?-60:0}px)`;
+ $('bg').style.filter=`blur(${cut?9:4}px) brightness(${.55+pop*.15}) saturate(${.2+pop*1.1}) contrast(1.1)`;
+ // feixes de luz do teto (volumétricos)
+ let sh='';for(let i=0;i<4;i++){const x=150+i*260+Math.sin(t*.6+i)*20,a=.35+.15*Math.sin(t*1.7+i*2);
+  sh+=`<polygon points="${x-40},0 ${x+40},0 ${x+190},1500 ${x-190},1500" fill="url(#sh)" opacity="${a*pop}"/>`;}
+ $('shafts').innerHTML=DEFS+sh;
+ // pó a flutuar na luz
+ let d='';for(let i=0;i<40;i++){const x=(rnd(i)*1080+Math.sin(t*.5+i)*40)%1080,y=(rnd(i+3)*1700+ -t*(20+rnd(i+9)*50)+1700)%1700+100,r=3+rnd(i+5)*7;
+  d+=`<circle cx="${x}" cy="${y}" r="${r}" fill="url(#mote)" opacity="${(.3+.5*rnd(i+1))*pop}"/>`;}
+ $('dust').innerHTML=DEFS+d;
+ // personagem
+ let w=DEFS;
+ if(!cut){
+  const s=.62+ease(clamp(t/4.2))*.2, y=1640+t*25, x=540+Math.sin(t*1.1)*18;
+  const m={...A.MILO,legs:true,walk:true,phone:true,expr:t<.55?'sad':'squint',x,y,s,still:false};
+  const P=A.person(m,t);
+  // sombra projetada no chão + reflexo no chão brilhante
+  w+=`<g filter="url(#sil)" opacity=".55" transform="translate(${x} ${y}) scale(1 .22) skewX(-35) translate(${-x} ${-y})">${P}</g>`;
+  w+=`<ellipse cx="${x}" cy="${y-4}" rx="${170*s/.7}" ry="26" fill="#000" opacity=".5" filter="url(#refl)"/>`;
+  w+=`<g mask="url(#rm)"><g filter="url(#refl)" transform="translate(0 ${2*y}) scale(1 -1)">${P}</g></g>`;
+  w+=`<g filter="url(#lit)"><g filter="${pop<1?'url(#gray)':''}" opacity="1">${P}</g></g>`;
+  // pílula de seguidores por cima da cabeça
+  const hy=y-1520*s*1.0+40; const col=foll?'#1aa860':'#e0483a';
+  if(t<2.3)w+=`<g transform="translate(${x} ${hy})"><rect x="-120" y="-40" width="240" height="80" rx="40" fill="#fff" stroke="#141019" stroke-width="6"/><text x="0" y="24" font-family="A" font-size="58" text-anchor="middle" fill="${col}">👤 ${foll.toLocaleString('en-US')}</text></g>`;
+ }else{
+  // grande plano: a porta fecha, alarme vermelho, Milo em choque
+  const k=ease(clamp((t-4.3)/.25)), shake=t<4.9?Math.sin(t*95)*10:0;
+  const m={...A.MILO,legs:false,phone:false,expr:'shock',x:540+shake,y:1520,s:1.25+k*.08,still:true};
+  w+=`<g filter="url(#litRed)">${A.person(m,t)}</g>`;
+  w+=`<g transform="translate(540 330)"><rect x="-300" y="-80" width="600" height="160" rx="22" fill="#120d2e" stroke="#ff2a3a" stroke-width="8"/><text x="0" y="48" font-family="A" font-size="120" text-anchor="middle" fill="#ff3b4a">MIN 2,000</text></g>`;
+ }
+ $('world').innerHTML=w;
+ $('red').style.opacity=cut?(.55+.45*Math.sin(t*14)):0;
+ $('flash').style.opacity=t>.55&&t<.85?(1-(t-.55)/.3)*.9:(t>4.3&&t<4.42?.7:0);
+ $('gt').setAttribute('seed',Math.floor(t*24));
+ $('ui').innerHTML=DEFS+A.hud(4,26,foll,t,.55);
+ $('title').innerHTML=cut?'':(t<2.4?'3 DAYS AGO:<br><b>0 FOLLOWERS.</b>':'TONIGHT:<br><b>174 AWAY</b><br>FROM THE DOOR.');
+ const caps=[[0,.9,'ONE-SEVENTY-<b>FOUR.</b>'],[.9,1.9,"THAT'S ALL<br>I <b>NEED</b>"],[1.9,3.0,'AND <b>SKYE</b>'],[3.0,4.3,'JUST <b>LOCKED</b>'],[4.3,9,'THE <b>DOOR.</b>']];
+ $('cap').innerHTML=caps.find(c=>t>=c[0]&&t<c[1])[2];
+};
+await document.fonts.load('40px A');
+renderAt(0);window.ready=true;
+</script></body></html>

@@ -1,6 +1,6 @@
 # @milozero_ — personagens 3D (a partir de 06/12/2026)
 
-A série passa a ser **3D**: personagens com corpo inteiro (pernas, pés, braços) e animação a sério.
+(Testado e posto de parte a 06/12/2026 — a série ficou em 2D premium, ver `../preview25d/`.)
 
 ## Como se faz (formato misto)
 - **Planos fortes em IA (Higgsfield):** gancho e momento principal, 2–3 clips de 5 s por episódio (~40–75 créditos/episódio). Modelo de teste: `magi_2` (2,5 créditos/s, 1080p). Alternativa melhor: `seedance_2_5` 720p (7 créditos/s).
