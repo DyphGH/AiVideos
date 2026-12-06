@@ -1,0 +1,7 @@
+[
+ {"n":"51-legs-reindeer-stools","mode":"legs3","t1":"HOW MANY LEGS?","t2":"COUNT CAREFULLY... MOST PEOPLE MISS SOME","acc":"#ff8787","bg1":"#2a0606","bg2":"#8a1c1c","panel":"#fff5f5","ink":"#2e0808","ans":30,
+  "items":[["reindeer",200,430,0.74],["spider",540,380,0.8],["spider",880,380,0.8],["chicken",175,815,0.86],["stool",420,800,0.9],["stool",660,800,0.9],["elf",905,815,1.15]],
+  "bd":["SPIDERS 2×8 + REINDEER 4 + CHICKEN 2","+ STOOLS 2×3 + ELF 2  →  16+4+2+6+2 = 30"]},
+ {"n":"52-squares-10x10","mode":"sq","t1":"HOW MANY SQUARES?","t2":"HINT: IT'S NOT 100","acc":"#63e6be","bg1":"#03201a","bg2":"#0c6b56","panel":"#f0fff9","ink":"#04261e","x0":225,"y0":230,"size":630,"n4":10,"ans":385},
+ {"n":"53-spot-the-e","mode":"grid","icon":"letter","font":"60px Anton","char":"F","odd":"E","ink":"#2a1f00","t1":"SPOT THE E AMONG THE F'S","t2":"ONLY 1 IN 10 FIND IT IN 10 SECONDS","acc":"#ffd43b","bg1":"#1f1600","bg2":"#7a5a00","panel":"#fffbea","lab":"#8a6a1a","cols":10,"rows":12,"or":8,"oc":3,"sc":1}
+]

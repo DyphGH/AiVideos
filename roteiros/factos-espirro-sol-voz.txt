@@ -1,0 +1,41 @@
+2 FATOS (BR) — Por que tem gente que espirra quando olha pro sol (06/12/2026)  (~20 s)
+Texto no topo desde o frame 0: "VOCÊ ESPIRRA OLHANDO PRO SOL? ☀️🤧"
+
+VOZ DO GABRIEL (gancho → explicação curta → surpresa → nome engraçado; acaba com pergunta)
+[excited] Se você sai no sol e ESPIRRA na hora… você não tá doente, não!
+[curious] Até uma em cada três pessoas faz isso! A luz forte parece atiçar um nervo do rosto que também cuida do nariz…
+[amazed] E o cérebro se confunde e manda: ATCHIM!
+[playful] Isso vem de família: se o seu pai ou a sua mãe espirram no sol, você tem metade da chance de espirrar também!
+[mischievously] E sabe o nome científico disso? Síndrome ACHOO! Igualzinho a um espirro em inglês!
+[curious] E aí, você espirra no sol? Comenta!
+
+FONTES
+- "As many as 1 in 3 people" (estudo de 2019 na China: ~25%); nome "photic sneeze reflex". — Live Science: https://www.livescience.com/health/why-does-the-sun-make-people-sneeze ; PBS NewsHour (10 a 30% das pessoas): https://www.pbs.org/newshour/science/does-the-sun-make-you-sneeze
+- A luz forte pode estimular o nervo trigémeo, que tem ramos no rosto (inclui o nariz); a causa exata ainda não é certa. — Live Science (link acima); Scientific American: https://www.scientificamerican.com/article/looking-at-the-sun-can-trigger-a-sneeze/
+- Traço genético autossómico dominante: 50% de chance se um dos pais tem. — Live Science (link acima)
+- ACHOO = "autosomal dominant compelling helio-ophthalmic outburst syndrome". — Live Science (link acima)
+- Cortado (não pôr no vídeo): olhar diretamente para o sol faz mal aos olhos — por isso o texto diz "sai no sol", nunca "olhe pro sol". Aristóteles já perguntava isto (Live Science) — cortado por tempo.
+
+NOTAS DE MONTAGEM
+- Frame 0: menino a sair de casa para o sol com cara de quem vai espirrar, emoji 🤧; texto no topo fixo.
+- "uma em cada três": 3 bonecos, um deles espirra (destacado).
+- "nervo do rosto": cara de perfil com um "fio" amarelo do olho ao nariz a acender.
+- "ATCHIM": espirro cartoon com gotinhas e tremor de ecrã.
+- "vem de família": pai e filho a espirrar ao mesmo tempo, "50%".
+- "ACHOO": letreiro grande A-C-H-O-O com cada letra a saltar.
+- Fim: botões 🤧 SIM / 😎 NÃO. Legendas sincronizadas com align3.py, zona segura (y≈1450).
+- NÃO mostrar ninguém a olhar diretamente para o sol (público com crianças).
+
+LEGENDA
+Você ESPIRRA quando sai no sol? ☀️🤧
+Até 1 em cada 3 pessoas faz isso! A luz forte atiça um nervo do rosto e o cérebro manda: ATCHIM 🤯
+Vem de família… e o nome científico é Síndrome ACHOO 😂
+(Só não vale olhar direto pro sol, tá? 😎)
+Você espirra no sol? Comenta 👇 e manda pra quem espirra sempre!
+#curiosidades #fatos #corpohumano #espirro #2fatos
+
+TÍTULO YOUTUBE
+Por que tem gente que espirra no sol? ☀️🤧 #shorts
+
+COMENTÁRIO PARA FIXAR
+Você espirra no sol? 🤧 SIM ou NÃO? 👇

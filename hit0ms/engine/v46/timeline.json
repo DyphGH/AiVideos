@@ -1,0 +1,55 @@
+{
+ "fps": 30,
+ "attempts": [
+  {
+   "level": 1,
+   "speed": 0.4,
+   "start": 0,
+   "release": 22,
+   "impact": 49,
+   "hold": 30,
+   "rw": 8,
+   "obj": "mallow",
+   "word": "FLUFFY",
+   "end": 87
+  },
+  {
+   "level": 2,
+   "speed": 0.6,
+   "start": 87,
+   "release": 105,
+   "impact": 123,
+   "hold": 30,
+   "rw": 8,
+   "obj": "mochi",
+   "word": "STICKY",
+   "end": 161
+  },
+  {
+   "level": 3,
+   "speed": 0.8,
+   "start": 161,
+   "release": 180,
+   "impact": 193,
+   "hold": 30,
+   "rw": 8,
+   "obj": "flan",
+   "word": "JIGGLE",
+   "end": 231
+  },
+  {
+   "level": 4,
+   "speed": 1.0,
+   "start": 231,
+   "release": 252,
+   "impact": 263,
+   "hold": 29,
+   "rw": 8,
+   "obj": "cheese",
+   "word": "BERRY",
+   "end": 300
+  }
+ ],
+ "total": 300,
+ "offset": 267
+}
