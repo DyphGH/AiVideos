@@ -1,0 +1,225 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:A;src:url(fonts/anton.woff2) format("woff2")}
+html,body{margin:0;background:#000;overflow:hidden;font-family:A,Impact,sans-serif}
+#wrap{position:relative;width:1080px;height:1920px;overflow:hidden;background:#07061a}
+.L{position:absolute;inset:0}
+#bg{background:url(pub/bg3d/hallway-premium.png) center/cover;transform-origin:50% 45%}
+#grade{background:linear-gradient(160deg,rgba(40,140,255,.18),rgba(10,8,40,.1) 45%,rgba(255,60,170,.16));mix-blend-mode:overlay}
+#dark{background:linear-gradient(#07061aaa,#07061a22 28%,#07061a00 55%,#07061a66)}
+#black{background:#020108;opacity:0}
+#shafts{mix-blend-mode:screen;filter:blur(18px)}
+#tint{mix-blend-mode:screen;opacity:0}
+#vig{background:radial-gradient(ellipse at 50% 55%,transparent 45%,rgba(0,0,0,.75))}
+#grain{opacity:.07;mix-blend-mode:overlay}
+#flash{background:#fff;opacity:0}
+#title{position:absolute;left:0;right:0;top:290px;text-align:center;color:#fff;font-size:88px;line-height:1.02;letter-spacing:2px;-webkit-text-stroke:7px #000;paint-order:stroke fill;text-shadow:0 10px 0 #000}
+#title b{color:#f6c744;font-weight:400}
+#cap{position:absolute;left:0;right:0;top:1650px;text-align:center;color:#fff;font-size:100px;white-space:nowrap;-webkit-text-stroke:11px #000;paint-order:stroke fill}
+#cap b{color:#f6c744;font-weight:400}
+#cap .who{display:block;font-size:44px;-webkit-text-stroke:6px #000;margin-bottom:-6px}
+svg{position:absolute;left:0;top:0}
+</style></head><body>
+<div id="wrap">
+<div id="bg" class="L"></div>
+<div id="grade" class="L"></div>
+<svg id="shafts" width="1080" height="1920"></svg>
+<div id="dark" class="L"></div>
+<div id="black" class="L"></div>
+<svg id="world" width="1080" height="1920"></svg>
+<svg id="dust" width="1080" height="1920" style="mix-blend-mode:screen"></svg>
+<div id="tint" class="L"></div>
+<div id="vig" class="L"></div>
+<svg id="grain" width="1080" height="1920"><filter id="gn"><feTurbulence id="gt" type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="1"/></filter><rect width="1080" height="1920" filter="url(#gn)"/></svg>
+<svg id="ui" width="1080" height="1920"></svg>
+<div id="title"></div>
+<div id="cap"></div>
+<div id="flash" class="L"></div>
+</div>
+<script type="module">
+const src=await (await fetch('art/milo-art.js')).text();
+const code=src.replace('export {buildMilo};','window.MZA={person,MILO,SKYE,JADE,hud,defs,fbubble,fmtK,cbubble,clockBoard,eraser,phone,rays,bigText,confetti,setGT:v=>{MZ_GT=v}};');
+await import(URL.createObjectURL(new Blob([code],{type:'text/javascript'})));
+const A=window.MZA;
+const CAPS={milo:await (await fetch('milo-cap.json')).json(),skye:await (await fetch('skye-cap.json')).json(),jade:await (await fetch('jade-cap.json')).json()};
+const P=new URLSearchParams(location.search);
+const FOLL=+(P.get('f')||2000);           // seguidores reais à hora de publicar
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+const rnd=i=>{const x=Math.sin(i*91.7)*43758.5;return x-Math.floor(x);};
+
+// ===== montagem do áudio (segundos no vídeo) =====
+// milo.wav: [0,9.649]→+0 ; [9.867,18.801]→+5.603 ; [19.034,28.62]→+9.396
+const SEG=[{v:'milo',a:0,b:9.649,off:0},{v:'skye',a:0,b:5.471,off:9.85},{v:'milo',a:9.867,b:18.801,off:5.603},
+           {v:'jade',a:0,b:3.734,off:24.55},{v:'milo',a:19.034,b:28.62,off:9.396}];
+window.SEG=SEG;
+const T={skye:9.85,names:15.47,buzz:21.43,jade:24.55,zero:28.43,cta:31.0,card:38.1,end:40.2};
+window.DUR=T.end;
+
+// ===== iluminação 2D premium =====
+const LIT=(id,az,rimA,rimB,rimK=1)=>`
+<filter id="${id}" x="-15%" y="-10%" width="130%" height="120%" color-interpolation-filters="sRGB">
+ <feGaussianBlur in="SourceAlpha" stdDeviation="16" result="b"/>
+ <feDiffuseLighting in="b" surfaceScale="7" diffuseConstant="1.05" lighting-color="#fff" result="d"><feDistantLight azimuth="${az}" elevation="48"/></feDiffuseLighting>
+ <feComposite in="d" in2="SourceGraphic" operator="arithmetic" k1="1.12" result="shaded"/>
+ <feSpecularLighting in="b" surfaceScale="7" specularConstant=".55" specularExponent="24" lighting-color="#fff3dc" result="s"><feDistantLight azimuth="${az}" elevation="48"/></feSpecularLighting>
+ <feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/>
+ <feComposite in="shaded" in2="s2" operator="arithmetic" k2="1" k3=".45" result="lit"/>
+ <feOffset in="SourceAlpha" dx="-13" dy="5" result="o1"/><feComposite in="SourceAlpha" in2="o1" operator="out" result="e1"/>
+ <feFlood flood-color="${rimA}" flood-opacity="${rimK}"/><feComposite in2="e1" operator="in"/><feGaussianBlur stdDeviation="3.5" result="rA"/>
+ <feOffset in="SourceAlpha" dx="13" dy="5" result="o2"/><feComposite in="SourceAlpha" in2="o2" operator="out" result="e2"/>
+ <feFlood flood-color="${rimB}" flood-opacity="${rimK*.8}"/><feComposite in2="e2" operator="in"/><feGaussianBlur stdDeviation="3.5" result="rB"/>
+ <feMerge><feMergeNode in="lit"/><feMergeNode in="rA"/><feMergeNode in="rB"/></feMerge>
+</filter>`;
+const DEFS=`<defs>${A.defs?'' :''}
+${LIT('lit','300','#5fd0ff','#ff4fb0')}
+${LIT('litRed','270','#ff2a3a','#ff2a3a',1.2)}
+${LIT('litGreen','270','#3dffa0','#5fd0ff',1.1)}
+<filter id="dim" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="linear" slope=".28"/><feFuncG type="linear" slope=".3"/><feFuncB type="linear" slope=".42"/></feComponentTransfer></filter>
+<filter id="sil"><feFlood flood-color="#05040f"/><feComposite in2="SourceAlpha" operator="in"/><feGaussianBlur stdDeviation="14"/></filter>
+<filter id="refl"><feGaussianBlur stdDeviation="4"/></filter>
+<filter id="gray"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="linear" slope=".8"/><feFuncG type="linear" slope=".8"/><feFuncB type="linear" slope=".85"/></feComponentTransfer></filter>
+<linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<mask id="rm"><rect x="0" y="1560" width="1080" height="360" fill="url(#fade)"/></mask>
+<linearGradient id="sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe6ff" stop-opacity=".55"/><stop offset="1" stop-color="#bfe6ff" stop-opacity="0"/></linearGradient>
+<radialGradient id="mote"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<radialGradient id="phoneGlow"><stop offset="0" stop-color="#9fdcff" stop-opacity=".75"/><stop offset="1" stop-color="#9fdcff" stop-opacity="0"/></radialGradient>
+</defs>`;
+
+// personagem com sombra, reflexo, luz e balão de seguidores (sempre corpo inteiro)
+function actor(o,t,label,{gold=false,filter='lit',gray=false,dim=false,bub=1}={}){
+ const Pp=A.person(o,t);let w='';
+ w+=`<g filter="url(#sil)" opacity=".5" transform="translate(${o.x} ${o.y}) scale(1 .2) skewX(${o.flip?35:-35}) translate(${-o.x} ${-o.y})">${Pp}</g>`;
+ w+=`<g mask="url(#rm)"><g filter="url(#refl)" transform="translate(0 ${2*o.y}) scale(1 -1)">${Pp}</g></g>`;
+ let inner=gray?`<g filter="url(#gray)">${Pp}</g>`:Pp;
+ if(dim)inner=`<g filter="url(#dim)">${inner}</g>`;
+ w+=`<g filter="url(#${filter})">${inner}</g>`;
+ if(label!=null&&bub>0)w+=A.fbubble(o.x,o.y-1520*o.s+210*o.s,label,bub,gold);
+ return w;
+}
+// legendas: linha atual com as palavras a aparecer
+function capAt(t){
+ for(const s of SEG){const lt=t-s.off; if(lt<s.a-0.05||lt>s.b+0.1)continue;
+  const L=CAPS[s.v].lines.find(l=>lt>=l.start-0.02&&lt<l.end);if(!L)return '';
+  let h='';L.chunks.forEach((c,i)=>{if(lt>=L.times[i]-0.03)h+=(i?' ':'')+c.replace(/\*([^*]+)\*/g,'<b>$1</b>');});
+  const who=s.v==='skye'?'<span class="who" style="color:#c9a8ff">SKYE</span>':s.v==='jade'?'<span class="who" style="color:#3dffa0">JADE</span>':'';
+  return who+h;}
+ return '';
+}
+const NAMES=['k.yychi','rell.s0nn','blackninja_033','richoffsellin1','prayforchrome','mr.cntgobck','football.carried.da.pt2','coolkid745__','londoncece13','hellosaerah','mateo_58130','trever_ankney_','bnatashapatro','noah091254','paddywack0712','lunarqueen130','its_yagirl_lau','krih1243','mikeo13254','dariusss_86','ps._vc.was.here','whatthefreakeverytime','acevi_llegas','ali_hasan4114','tanish.agrawal7','misreds200','jasondady201','jackowt16','yazo_24natoin','the1nonly_q5','markiboi91','kayleeecholos','bryson_8349278','maddisonrj7252','ben_b17','abi.gail3211','_.zahaxxn._','mizzyon1','gr.eyson174','kwaleb_'];
+const MSGS=['im real (name said ky - chi)',"I'm real Milo",'IM YOUR BIGGEST SUPPORTER IM REAL!'];
+
+window.renderAt=function(t){
+ A.setGT(t);
+ let w=DEFS, ui=DEFS, title='', bgB=1, bgBlur=1.5, bgZ=1.04+t*.004, tint='', tintO=0, flash=0, black=0, sat=1;
+ const milo=(x,extra={})=>({...A.MILO,legs:true,x,y:1580,s:.62,...extra});
+ // contador de seguidores do Milo (HUD + balão): 1,999 → FOLL no 1.º segundo
+ const foll=t<.35?FOLL-1:FOLL;
+ const lightsOut=t>=3.55&&t<T.names+.4; // corredor às escuras
+ const nameK=clamp((t-T.names-.2)/5.2); // luzes a voltar com os nomes
+
+ if(t<T.skye){
+  // A/B/C — porta abre (verde) e as luzes apagam
+  const open=ease(clamp((t-.2)/.8));
+  bgZ=1.12-t*.006; tint='radial-gradient(circle at 50% 30%,rgba(60,255,150,.75),rgba(60,255,150,0) 60%)';tintO=t<3.55?open*.8:0;
+  w+=`<g transform="translate(540 640)"><rect x="-250" y="-120" width="500" height="110" rx="16" fill="#0d1f16" stroke="#3dffa0" stroke-width="7"/><text x="0" y="-40" font-family="A" font-size="80" text-anchor="middle" fill="#3dffa0">${t<.35?'MIN 2,000':'OPEN ✓'}</text></g>`;
+  if(t>=3.55){black=.82;sat=.3}
+  flash=t>.35&&t<.6?(.6-t)/.25*.8:(t>3.55&&t<3.7?.5:0);
+  const m=milo(540+Math.sin(t)*10,{phone:true,walk:t>4.4,expr:t<1.3?'smile':t<3.55?'shock':'sad',still:t<4.4});
+  w+=actor(m,t,fmt(foll),{filter:t<3.55?'litGreen':'lit',dim:t>=3.55});
+  if(t>=3.55)w+=`<ellipse cx="${m.x+70}" cy="${m.y-560}" rx="260" ry="320" fill="url(#phoneGlow)"/>`;
+  title=t<3.55?'3 DAYS AGO: <b>0.</b><br>TONIGHT: <b>'+fmt(FOLL)+'.</b>':'';
+ }else if(t<T.names){
+  // D — Skye aparece no escuro (néon rosa), ameaça
+  black=.78;sat=.35;bgZ=1.1;
+  const k=ease(clamp((t-T.skye+.3)/1.2));
+  const m=milo(300,{phone:true,expr:'shock',still:true});
+  w+=actor(m,t,fmt(foll),{dim:true});
+  w+=`<ellipse cx="${m.x+70}" cy="${m.y-560}" rx="240" ry="300" fill="url(#phoneGlow)"/>`;
+  const sk={...A.SKYE,legs:true,x:1100-k*330,y:1580,s:.62,flip:true,walk:k<1,expr:'smug',still:k>=1};
+  tint='radial-gradient(circle at 80% 55%,rgba(255,60,180,.55),rgba(255,60,180,0) 55%)';tintO=.9;
+  w+=actor(sk,t,'2.7M',{gold:true,filter:'litRed',dim:t<T.skye+1.2});
+  if(t>T.skye+3.4){const e=ease(clamp((t-T.skye-3.4)/.5));w+=`<g opacity="${e}">${A.eraser(560,640-40*(1-e),.7,-15)}</g>`;}
+ }else if(t<T.buzz){
+  // E — os comentários reais acendem as luzes uma a uma
+  black=.78*(1-nameK);sat=.35+.65*nameK;bgZ=1.08-nameK*.03;
+  const m=milo(540,{phone:true,armUp:false,expr:'smile',still:false,s:.5});
+  w+=actor(m,t,fmt(foll),{});
+  const lt=t-T.names;
+  const big=[[0.0,0],[1.1,1],[2.05,2]];
+  big.forEach(([s,i],n)=>{const k=clamp((lt-s)/.25);if(k>0&&lt<s+2.2)w+=A.cbubble([520,560,530][n],[470,620,770][n],NAMES[i],MSGS[i],ease(k)*.85,[-3,2,-2][n]);});
+  if(lt>4.1){const n=Math.min(NAMES.length-3,Math.floor((lt-4.1)*22));for(let i=0;i<n;i++){const x=i%2?905:175,y=520+Math.floor(i/2)*58+(i%2)*29;
+   w+=`<g transform="translate(${x} ${y}) scale(.72) rotate(${(rnd(i)-.5)*6})"><rect x="-150" y="-34" width="300" height="68" rx="34" fill="#fff" stroke="#141019" stroke-width="5"/><text x="0" y="14" font-family="A" font-size="34" text-anchor="middle" fill="#141019">@${NAMES[i+3]} ✓</text></g>`;}}
+  flash=[0,1.1,2.05].some(s=>lt>s&&lt<s+.08)?.25:0;
+ }else if(t<T.jade){
+  // F — notificação: a Skye seguiu o Milo
+  bgZ=1.1;const lt=t-T.buzz;
+  const m=milo(540,{phone:true,expr:lt<1.2?'squint':'shock',still:true});
+  w+=actor(m,t,fmt(foll+1),{});
+  const k=ease(clamp((lt-.15)/.3)),sh=lt<1.6?Math.sin(t*80)*6:0;
+  w+=`<g transform="translate(${540+sh} ${520-80*(1-k)})" opacity="${k}"><rect x="-430" y="-95" width="860" height="190" rx="40" fill="#fff" stroke="#141019" stroke-width="8"/>
+   <circle cx="-330" cy="0" r="62" fill="#b48cf0" stroke="#141019" stroke-width="6"/><text x="-330" y="26" font-family="A" font-size="70" text-anchor="middle" fill="#fff">S</text>
+   <text x="-240" y="-14" font-family="A" font-size="58" fill="#141019">@skye.monroe</text><text x="-240" y="52" font-family="A" font-size="48" fill="#6b6b80">started following you</text>
+   <text x="380" y="-40" font-family="A" font-size="40" text-anchor="end" fill="#b48cf0">♛ 2.7M</text></g>`;
+  flash=lt>.15&&lt<.3?.35:0;
+ }else if(t<T.zero){
+  // G — Jade entra e sussurra
+  const k=ease(clamp((t-T.jade+.2)/1.0));
+  w+=actor(milo(330,{phone:true,expr:'shock',still:true}),t,fmt(foll+1),{});
+  const jd={...A.JADE,legs:true,x:-150+k*920,y:1580,s:.6,flip:true,walk:k<1,expr:'sad',still:k>=1};
+  w+=actor(jd,t,'1.9M',{gold:true});
+ }else if(t<T.cta){
+  // H — 23:59, o número da Jade cai para ZERO
+  const lt=t-T.zero,drop=ease(clamp((lt-.9)/1.3)),jv=1.9e6*(1-drop);
+  tint='radial-gradient(circle at 50% 25%,rgba(255,30,45,.7),rgba(255,30,45,0) 60%)';tintO=.5+.4*Math.sin(t*14);
+  bgZ=1.12+lt*.02;
+  w+=A.clockBoard(540,620,'23:59',true,.75);
+  w+=actor(milo(330,{phone:true,expr:'shock',still:true}),t,fmt(foll+1),{filter:'litRed'});
+  const jl=drop<1?(jv>=1e6?(jv/1e6).toFixed(1)+'M':jv>=1e3?Math.round(jv/1e3)+'K':fmt(jv)):'0';
+  w+=actor({...A.JADE,legs:true,x:770,y:1580,s:.6,flip:true,expr:drop>.5?'shock':'sad',still:true},t,jl,{gold:drop<.5,filter:'litRed',gray:drop>=1});
+  if(lt>.9&&lt<2.4){const e=clamp((lt-.9)/1.5);w+=A.eraser(770+Math.sin(lt*20)*60,900+e*40,.55,-15+Math.sin(lt*20)*20);}
+  flash=lt>2.2&&lt<2.35?.6:0;
+ }else if(t<T.card){
+  // I — CTA: Milo ao lado da Jade (cinzenta), olha para a câmara
+  const lt=t-T.cta;bgZ=1.06;sat=.85;
+  w+=actor(milo(360,{phone:false,expr:'squint',still:false}),t,fmt(foll+1),{});
+  w+=actor({...A.JADE,legs:true,x:760,y:1580,s:.6,flip:true,expr:'sad',still:true},t,'0',{gray:true});
+  if(lt>2.2&&lt<4.6)w+=`<g transform="translate(540 600)"><rect x="-470" y="-70" width="940" height="140" rx="30" fill="#f6c744" stroke="#141019" stroke-width="8"/><text x="0" y="26" font-family="A" font-size="64" text-anchor="middle" fill="#141019">EVERY REPOST = +1 FOR JADE</text></g>`;
+  if(lt<2.2){const b=Math.sin(t*10)*14;w+=`<g transform="translate(860 ${560+b})"><path d="M0 -90 L70 0 L28 0 L28 90 L-28 90 L-28 0 L-70 0 Z" fill="#4cc3f0" stroke="#141019" stroke-width="8"/></g><text x="860" y="740" font-family="A" font-size="60" text-anchor="middle" fill="#fff" stroke="#141019" stroke-width="10" paint-order="stroke fill">FOLLOW</text>`;}
+ }else{
+  // cartão final
+  ui+=A.rays(t);
+  ui+=A.bigText([['WHO ERASED','#fff'],['JADE?','#f6c744']],620,150);
+  ui+=`<g font-family="A" text-anchor="middle" fill="#fff" stroke="#141019" stroke-width="10" paint-order="stroke fill">
+   <text x="540" y="1040" font-size="74">NEXT DOOR: 5,000</text>
+   <text x="540" y="1150" font-size="58" fill="#f6c744">EVERY REPOST = +1 FOLLOWER FOR JADE</text>
+   <text x="540" y="1250" font-size="48">MILO'S FOLLOWERS = THIS ACCOUNT'S FOLLOWERS</text>
+   <text x="540" y="1420" font-size="80" fill="#4cc3f0">EP. 5 · TOMORROW 11PM</text></g>`;
+ }
+ // fundo, feixes de luz, pó
+ $('bg').style.transform=`scale(${bgZ})`;
+ $('bg').style.filter=`blur(${bgBlur}px) brightness(${bgB}) saturate(${sat})`;
+ const lightK=lightsOut?nameK:1;
+ let sh='';for(let i=0;i<4;i++){const x=150+i*260+Math.sin(t*.6+i)*20,a=.35+.15*Math.sin(t*1.7+i*2);
+  sh+=`<polygon points="${x-40},0 ${x+40},0 ${x+190},1500 ${x-190},1500" fill="url(#sh)" opacity="${a*lightK}"/>`;}
+ $('shafts').innerHTML=DEFS+sh;
+ let d='';for(let i=0;i<40;i++){const x=(rnd(i)*1080+Math.sin(t*.5+i)*40)%1080,y=(rnd(i+3)*1700-t*(20+rnd(i+9)*50)+17000)%1700+100,r=3+rnd(i+5)*7;
+  d+=`<circle cx="${x}" cy="${y}" r="${r}" fill="url(#mote)" opacity="${(.3+.5*rnd(i+1))*(.3+.7*lightK)}"/>`;}
+ $('dust').innerHTML=DEFS+d;
+ $('black').style.opacity=black;
+ $('tint').style.background=tint;$('tint').style.opacity=tintO;
+ $('world').innerHTML=t<T.card?w:'';
+ $('flash').style.opacity=flash;
+ $('gt').setAttribute('seed',Math.floor(t*24));
+ ui+=t<T.card?A.hud(4,26,t<T.buzz?foll:foll+1,t,.35):'';
+ $('ui').innerHTML=ui;
+ $('title').innerHTML=title;
+ const ch=t<T.card?capAt(t):'';$('cap').innerHTML=ch;
+ const plain=ch.replace(/<span[^>]*>[^<]*<\/span>/,'').replace(/<[^>]+>/g,'');$('cap').style.fontSize=Math.min(100,Math.floor(1900/Math.max(1,plain.length)))+'px';
+};
+await document.fonts.load('40px A');
+renderAt(0);window.ready=true;
+</script></body></html>

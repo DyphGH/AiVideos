@@ -1,0 +1,51 @@
+{
+"y": 1650,
+"lines": [
+{
+"start": 0.0,
+"end": 1.4,
+"chunks": [
+"Your followers",
+"are *BOTS,*"
+],
+"times": [
+0.0,
+0.69
+]
+},
+{
+"start": 1.4,
+"end": 1.68,
+"chunks": [
+"*Zero.*"
+],
+"times": [
+1.4
+]
+},
+{
+"start": 1.68,
+"end": 4.05,
+"chunks": [
+"Prove it —",
+"or the *eraser*"
+],
+"times": [
+1.68,
+3.01
+]
+},
+{
+"start": 4.05,
+"end": 5.36,
+"chunks": [
+"comes for *YOU*",
+"tonight."
+],
+"times": [
+4.05,
+4.85
+]
+}
+]
+}

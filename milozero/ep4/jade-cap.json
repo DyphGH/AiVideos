@@ -1,0 +1,39 @@
+{
+"y": 1650,
+"lines": [
+{
+"start": 0.0,
+"end": 0.67,
+"chunks": [
+"*Zero…*"
+],
+"times": [
+0.0
+]
+},
+{
+"start": 0.67,
+"end": 2.29,
+"chunks": [
+"Skye *NEVER*",
+"follows anyone."
+],
+"times": [
+0.67,
+1.3
+]
+},
+{
+"start": 2.29,
+"end": 3.62,
+"chunks": [
+"Unless she",
+"wants *something.*"
+],
+"times": [
+2.29,
+2.81
+]
+}
+]
+}
