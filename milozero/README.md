@@ -20,7 +20,8 @@ Homecoming em 30 dias — só entra quem tiver 100K.
 ## Regras da série
 - HUD: `DAY x/30 · HOMECOMING IN N DAYS · 👤 seguidores` — o número é o de seguidores REAIS da @milozero_.
 - Cada episódio mostra nomes de seguidores reais novos ("X followed me") e o Milo lê 1–2 comentários reais.
-- Fecho fixo: "MILO'S FOLLOWERS = THIS ACCOUNT'S FOLLOWERS" + seta para o Follow + "Comment, and I'll read it". Acaba quando a voz acaba.
+- Fecho fixo: "MILO'S FOLLOWERS = THIS ACCOUNT'S FOLLOWERS" + seta para o Follow + "Comment, and I'll read it". Depois da voz, só o cartão final de 1,5–2 s (cliffhanger + meta + repost + próximo episódio) — ver `REGRAS.md`.
+- Gancho, ritmo, repost, cartão final e capas: ver `REGRAS.md` (atualizado a 06/12 com base nos números do Windsor e no ep. 8 do @caiozerinho).
 
 ## Ficheiros
 - `ep1-narracao.txt` — guião, tempos e planos do ep. 1 · `ep1-legendas.txt` — legendas para `factos-canvas/align3.py`

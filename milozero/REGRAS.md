@@ -8,8 +8,41 @@ Série animada em inglês: o Milo "Zero" tem 30 dias para existir em Brightwell.
 - Cada episódio puxa comentários e acaba sempre a dizer/mostrar que os seguidores do Milo são os seguidores deste perfil e que o Milo lê os comentários.
 - Usar **comentários reais do episódio anterior** como ideias de história, sempre com o **@ de quem comentou** (balões de comentário com nome + texto). O Windsor não dá o @ — pedir prints ao Daniel.
 - Novos follows aparecem com o nome de quem seguiu.
-- Duração ~40–45 s. O vídeo acaba logo quando a voz acaba (sem ecrã final depois da fala).
-- Frame 0 já com ação (nunca imagem parada) e a primeira frase já é o conflito.
+- Duração ~35–45 s de fala + **cartão final de 1,5–2 s** (ver "Cartão final"). Nada mais depois do cartão.
+
+## Gancho (0–3 s) — a regra mais importante
+Dados reais (Windsor, 06/12): skip nos primeiros 3 s subiu de 27,5% (ep. 1) para 35,6% (ep. 2) e 44,6% (ep. 3). O ep. 3 abria com uma explicação do mundo ("In Brightwell, at midnight, zeros get deleted…") e quem não conhecia a série passava à frente. O gancho tem de ser **fortíssimo** e funcionar para quem **nunca viu** nenhum episódio.
+- **Frame 0 já com ação** (zoom, glitch, contador a cair, borracha a aparecer) — nunca imagem parada, nunca o título "Day X/30" sozinho.
+- **Título grande fixo no ecrã desde o frame 0** (lê-se sem som, em 1 s): contraste antes/depois com o **número real**. Ex.: `3 DAYS AGO: 0 FOLLOWERS.` / `TONIGHT: 174 AWAY FROM THE DOOR.` Fica 2–3 s e sai com corte.
+- **A 1.ª frase falada é o conflito do episódio, não o recap.** Máx. ~12 palavras, com um número real ou uma ameaça. Ex.: *"ONE-SEVENTY-FOUR. That's all I need — and Skye just LOCKED the door."*
+- O recap (quem é o Milo, 0 = não existes) vem **depois** do gancho, numa frase só, ou fica só no título.
+- Tipos de gancho que funcionam (escolher 1 por episódio):
+  1. **Número real + ameaça** — "174 away… and Skye just locked the door."
+  2. **Perda** — "Skye just deleted half my followers."
+  3. **Acusação** — "One of you is lying." / "Skye says you're BOTS."
+  4. **Comentário real como gatilho** — "@nome — you were right. And it's BAD."
+  5. **Contagem** — relógio 23:59 + borracha: "If this video flops, I disappear."
+- Proibido abrir com: "In Brightwell…", "Three days ago…", "Hi, I'm Milo", "Day X", ou qualquer explicação.
+- Antes de gerar a voz, escrever **3 ganchos** e escolher o mais forte (o que dá vontade de ver o segundo seguinte).
+- Depois de publicar, ver no Windsor `media_reel_skip_rate` do episódio: objetivo **≤ 30%**. Se passar, mudar o tipo de gancho no seguinte.
+
+## Ritmo
+- **Mudar de plano a cada 1–2 s** (corte, zoom, mudança de cenário, balão novo). O ritmo vem mais dos cortes do que da voz.
+- Legendas grandes, 1–3 palavras de cada vez, com **uma palavra-chave a cores** por frase (como o @caiozerinho).
+- Alvo de fala: **~180 palavras/minuto** (ep. 1 ≈135, ep. 3 ≈153 — ainda lento).
+- Cortar ao guião: sem "so", "and then", "well", "you know". Frases curtas.
+
+## Repost = seguidor (mecânica de partilhas)
+- O ep. 3 teve **1 partilha**. Cada episódio liga partilhas à história, como o "CADA REPOST = +1 SEGUIDOR PRA MÃE DELE" do @caiozerinho.
+- Ex.: `EVERY REPOST = +1 FOLLOWER FOR JADE'S LITTLE BROTHER` (ou outra personagem que precise de ajuda no episódio). Dito pelo Milo e escrito no cartão final.
+
+## Cartão final (exceção à regra "acaba quando a voz acaba")
+- Logo depois da última fala, **1,5–2 s** de cartão próprio (fundo de raios/roxo), com:
+  1. **Pergunta cliffhanger** em letras grandes (ex.: `WHAT DID JADE SEE?`);
+  2. **Meta real** com número do Windsor (ex.: `174 TO OPEN THE DOOR`);
+  3. **Mecânica de repost** (`EVERY REPOST = +1 …`);
+  4. `MILO'S FOLLOWERS = THIS ACCOUNT'S FOLLOWERS` + `EP. X+1 · TOMORROW 11PM`.
+- É o frame que fica no loop — tem de dar vontade de voltar amanhã.
 
 ## Mundo (regras dentro da história)
 - Toda a gente tem um número de seguidores por cima da cabeça (figurantes, cão, vilões).
@@ -19,7 +52,10 @@ Série animada em inglês: o Milo "Zero" tem 30 dias para existir em Brightwell.
 - Personagens: Milo (protagonista), Jade (1.9M, interesse), Skye (2.7M, vilã), Dex, anjo.
 
 ## Vozes (ElevenLabs v3)
-- Milo: voz "Snap – Fast-paced Viral Narrator". Com **emoção** (etiquetas `[whispers]`, `[sad]`, `[nervous]`, `[excited]`, `[laughs]`, MAIÚSCULAS) mas **rápido**: velocidade 1.1–1.15, estabilidade "Creative", sem pausas longas.
+- Milo: voz "Snap – Fast-paced Viral Narrator". Com **emoção** (etiquetas `[whispers]`, `[sad]`, `[nervous]`, `[excited]`, `[laughs]`, MAIÚSCULAS) mas **rápido**: velocidade **1.2** (máximo), estabilidade "Creative", sem pausas longas.
+- Depois de gerar, **cortar silêncios e acelerar** (sem mudar o tom), em todas as vozes:
+  `ffmpeg -i milo4.mp3 -af "silenceremove=stop_periods=-1:stop_duration=0.12:stop_threshold=-40dB,atempo=1.08" milo4-fast.mp3`
+  Pausas entre falas: máx. 0,1–0,15 s.
 - As personagens (Skye, Jade, convidados…) são geradas **em separado**, cada uma com a sua voz, também rápidas. Nomes dos ficheiros: `milo3.mp3`, `skye3.mp3`, `jade3-a.mp3`, etc.
 - Legendas de cada personagem com a sua cor (Skye vermelho, Jade verde, convidada rosa).
 
@@ -31,6 +67,15 @@ Série animada em inglês: o Milo "Zero" tem 30 dias para existir em Brightwell.
 ## Sons
 - Efeitos em `sfx/` (gerados por `sfx/gerar-sfx-milo.py`): chuva, travagem, pop, tick, passos, relógio, borracha, ding, alarme.
 - Os efeitos **não podem tapar as falas**: volumes baixos (0.12–0.35) e, se calharem em cima de uma fala, ainda mais baixos (×0.45).
+
+## Capas (grelha do perfil)
+- Todas as capas com o **mesmo molde**, para quem chega ao perfil perceber logo que é uma série e ver por ordem:
+  - fundo roxo/raios igual em todas;
+  - topo: `EPISODE X · DAY X/30`;
+  - **frase grande entre aspas** com o momento do episódio (ex.: `"SKYE SAYS YOU'RE BOTS."`), palavra-chave a cores;
+  - Milo (e a personagem do episódio) ao centro + pílula com o nº de seguidores;
+  - rodapé curto: `COMMENT FOR MILO ⬇`.
+- A capa tem de se ler na miniatura da grelha (3 colunas no telemóvel).
 
 ## Stories
 - Story das 13h: "EP. X · TONIGHT" com HUD, deixando espaço livre para o sticker de contagem até às 23h e a caixinha de perguntas.
