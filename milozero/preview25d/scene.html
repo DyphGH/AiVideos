@@ -15,7 +15,7 @@ html,body{margin:0;background:#000;overflow:hidden;font-family:A,Impact,sans-ser
 #flash{background:#fff;opacity:0}
 #title{position:absolute;left:0;right:0;top:300px;text-align:center;color:#fff;font-size:96px;line-height:1.02;letter-spacing:2px;-webkit-text-stroke:7px #000;paint-order:stroke fill;text-shadow:0 10px 0 #000}
 #title b{color:#f6c744;font-weight:400}
-#cap{position:absolute;left:0;right:0;top:1600px;text-align:center;color:#fff;font-size:116px;-webkit-text-stroke:11px #000;paint-order:stroke fill}
+#cap{position:absolute;left:0;right:0;top:1650px;text-align:center;color:#fff;font-size:116px;-webkit-text-stroke:11px #000;paint-order:stroke fill}
 #cap b{color:#4cc3f0;font-weight:400}
 svg{position:absolute;left:0;top:0}
 </style></head><body>
@@ -37,7 +37,7 @@ svg{position:absolute;left:0;top:0}
 <script type="module">
 // carrega a arte 2D da série (remotion/src/milo-art.js) e expõe as funções
 const src=await (await fetch('art/milo-art.js')).text();
-const code=src.replace('export {buildMilo};','window.MZA={person,MILO,SKYE,JADE,hud,defs,setGT:v=>{MZ_GT=v}};');
+const code=src.replace('export {buildMilo};','window.MZA={person,MILO,SKYE,JADE,hud,defs,fbubble,fmtK,setGT:v=>{MZ_GT=v}};');
 await import(URL.createObjectURL(new Blob([code],{type:'text/javascript'})));
 const A=window.MZA;
 const $=id=>document.getElementById(id);
@@ -66,7 +66,7 @@ ${LIT('litRed','270','#ff2a3a','#ff2a3a',1.2)}
 <filter id="refl"><feGaussianBlur stdDeviation="4"/></filter>
 <filter id="gray"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="linear" slope=".8"/><feFuncG type="linear" slope=".8"/><feFuncB type="linear" slope=".85"/></feComponentTransfer></filter>
 <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/></linearGradient>
-<mask id="rm"><rect x="0" y="1500" width="1080" height="420" fill="url(#fade)"/></mask>
+<mask id="rm"><rect x="0" y="1560" width="1080" height="360" fill="url(#fade)"/></mask>
 <linearGradient id="sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe6ff" stop-opacity=".55"/><stop offset="1" stop-color="#bfe6ff" stop-opacity="0"/></linearGradient>
 <radialGradient id="mote"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
 </defs>`;
@@ -91,7 +91,7 @@ window.renderAt=function(t){
  // personagem
  let w=DEFS;
  if(!cut){
-  const s=.62+ease(clamp(t/4.2))*.2, y=1640+t*25, x=540+Math.sin(t*1.1)*18;
+  const s=.6+ease(clamp(t/4.2))*.12, y=1560+t*8, x=540+Math.sin(t*1.1)*18;
   const m={...A.MILO,legs:true,walk:true,phone:true,expr:t<.55?'sad':'squint',x,y,s,still:false};
   const P=A.person(m,t);
   // sombra projetada no chão + reflexo no chão brilhante
@@ -99,22 +99,27 @@ window.renderAt=function(t){
   w+=`<ellipse cx="${x}" cy="${y-4}" rx="${170*s/.7}" ry="26" fill="#000" opacity=".5" filter="url(#refl)"/>`;
   w+=`<g mask="url(#rm)"><g filter="url(#refl)" transform="translate(0 ${2*y}) scale(1 -1)">${P}</g></g>`;
   w+=`<g filter="url(#lit)"><g filter="${pop<1?'url(#gray)':''}" opacity="1">${P}</g></g>`;
-  // pílula de seguidores por cima da cabeça
-  const hy=y-1520*s*1.0+40; const col=foll?'#1aa860':'#e0483a';
-  if(t<2.3)w+=`<g transform="translate(${x} ${hy})"><rect x="-120" y="-40" width="240" height="80" rx="40" fill="#fff" stroke="#141019" stroke-width="6"/><text x="0" y="24" font-family="A" font-size="58" text-anchor="middle" fill="${col}">👤 ${foll.toLocaleString('en-US')}</text></g>`;
+  w+=A.fbubble(x,y-1520*s+210*s,foll.toLocaleString('en-US'),1);
  }else{
-  // grande plano: a porta fecha, alarme vermelho, Milo em choque
-  const k=ease(clamp((t-4.3)/.25)), shake=t<4.9?Math.sin(t*95)*10:0;
-  const m={...A.MILO,legs:false,phone:false,expr:'shock',x:540+shake,y:1520,s:1.25+k*.08,still:true};
-  w+=`<g filter="url(#litRed)">${A.person(m,t)}</g>`;
-  w+=`<g transform="translate(540 330)"><rect x="-300" y="-80" width="600" height="160" rx="22" fill="#120d2e" stroke="#ff2a3a" stroke-width="8"/><text x="0" y="48" font-family="A" font-size="120" text-anchor="middle" fill="#ff3b4a">MIN 2,000</text></g>`;
+  // plano de corpo inteiro: a porta fecha, alarme vermelho; Skye ao lado, convencida
+  const shake=t<4.9?Math.sin(t*95)*8:0;
+  w+=`<g transform="translate(540 900)"><rect x="-250" y="-420" width="500" height="700" rx="10" fill="#bfe9ff" opacity=".18" stroke="#c9ced8" stroke-width="22"/><path d="M0 -420 V280" stroke="#c9ced8" stroke-width="12"/><rect x="-250" y="-540" width="500" height="110" rx="16" fill="#120d2e" stroke="#ff2a3a" stroke-width="7"/><text x="0" y="-460" font-family="A" font-size="84" text-anchor="middle" fill="#ff3b4a">MIN 2,000</text><circle cx="0" cy="-575" r="26" fill="#ff1e2d" opacity="${.6+.4*Math.sin(t*14)}"/></g>`;
+  const M2={...A.MILO,legs:true,phone:true,expr:'shock',x:330+shake,y:1580,s:.66,still:true};
+  const SK={...A.SKYE,legs:true,expr:'smug',x:790,y:1580,s:.64,flip:true};
+  for(const [o,label,gold] of [[SK,'2.7M',true],[M2,foll.toLocaleString('en-US'),false]]){
+   const P=A.person(o,t);
+   w+=`<g filter="url(#sil)" opacity=".5" transform="translate(${o.x} ${o.y}) scale(1 .2) skewX(35) translate(${-o.x} ${-o.y})">${P}</g>`;
+   w+=`<g mask="url(#rm)"><g filter="url(#refl)" transform="translate(0 ${2*o.y}) scale(1 -1)">${P}</g></g>`;
+   w+=`<g filter="url(#litRed)">${P}</g>`;
+   w+=A.fbubble(o.x,o.y-1520*o.s+210*o.s,label,1,gold);
+  }
  }
  $('world').innerHTML=w;
  $('red').style.opacity=cut?(.55+.45*Math.sin(t*14)):0;
  $('flash').style.opacity=t>.55&&t<.85?(1-(t-.55)/.3)*.9:(t>4.3&&t<4.42?.7:0);
  $('gt').setAttribute('seed',Math.floor(t*24));
  $('ui').innerHTML=DEFS+A.hud(4,26,foll,t,.55);
- $('title').innerHTML=cut?'':(t<2.4?'3 DAYS AGO:<br><b>0 FOLLOWERS.</b>':'TONIGHT:<br><b>174 AWAY</b><br>FROM THE DOOR.');
+ $('title').innerHTML=cut?'':(t<2.4?'3 DAYS AGO:<br><b>0 FOLLOWERS.</b>':'TONIGHT: <b>174</b> AWAY<br>FROM THE DOOR.');
  const caps=[[0,.9,'ONE-SEVENTY-<b>FOUR.</b>'],[.9,1.9,"THAT'S ALL<br>I <b>NEED</b>"],[1.9,3.0,'AND <b>SKYE</b>'],[3.0,4.3,'JUST <b>LOCKED</b>'],[4.3,9,'THE <b>DOOR.</b>']];
  $('cap').innerHTML=caps.find(c=>t>=c[0]&&t<c[1])[2];
 };

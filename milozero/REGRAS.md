@@ -45,7 +45,8 @@ Dados reais (Windsor, 06/12): skip nos primeiros 3 s subiu de 27,5% (ep. 1) para
 - É o frame que fica no loop — tem de dar vontade de voltar amanhã.
 
 ## Mundo (regras dentro da história)
-- Toda a gente tem um número de seguidores por cima da cabeça (figurantes, cão, vilões).
+- **Toda a gente tem SEMPRE o número de seguidores por cima da cabeça** (balão `fbubble`: branco para normais, dourado com coroa para milhões) — Milo, Jade, Skye, figurantes, cão, vilões — em **todos os planos**, sem exceção.
+- **Personagens SEMPRE de corpo inteiro, com pernas e pés visíveis.** Nada de grandes planos que cortem as pernas; as legendas ficam abaixo dos pés (y ≈ 1650) para não os tapar.
 - À meia-noite, quem tem 0 é **apagado** por uma borracha gigante (relógio 23:59 → 00:00).
 - Quem tem 0 está a cinzento; ganha cor quando ganha seguidores.
 - Portas/sítios com mínimo de seguidores ("MIN: 2,000"); cada marca real abre um sítio novo.
