@@ -23,7 +23,7 @@ Versão **B** (passou os 2000 até às 23h). Versão **A** (não passou): ver no
 ```
 [excited] TWO THOUSAND. [nervous] The door opened… and every light went OUT.
 [whispers] In Brightwell, zeros get erased at midnight. I'm not a zero anymore…
-[excited] @NOME1 — real! @NOME2 — real! @NOME3 — REAL!
+[excited] Ky-chi — REAL! Rell — REAL! Black Ninja — my BIGGEST supporter! [laughs] Fifty of you said it!
 [shocked] Then my phone buzzed. SKYE… followed me?!
 [panicked] And then… Jade's number went to ZERO.
 [urgent] Follow — you keep us ALIVE. Every repost is a follower for Jade. Comment "I'm real" — your name's in TOMORROW.
@@ -51,3 +51,8 @@ Só muda a 1.ª frase do Milo e o título (N = 2000 − seguidores reais):
 - @NOME1–3: comentários reais "I'm real" do ep. 3 (prints do Daniel).
 - Seguidores reais às 22h30 pelo Windsor (`followers_count`) → HUD, balão do Milo, título e cartão.
 - A Jade a 0 é o gancho para o ep. 5: os seguidores voltam-lhe a pouco e pouco com os reposts/comentários reais.
+
+## Comentários reais do ep. 3 usados (prints do Daniel, 06/12 15:30)
+- Ditos na voz: @k.yychi ("im real (name said ky - chi)" — pediu a pronúncia "Ky-chi"), @rell.s0nn ("I'm real Milo"), @blackninja_033 ("IM YOUR BIGGEST SUPPORTER IM REAL!").
+- Balões no ecrã (cada um acende uma luz): @richoffsellin1, @prayforchrome, @mr.cntgobck, @football.carried.da.pt2, @coolkid745__, @londoncece13, @hellosaerah, @mateo_58130, @trever_ankney_, @bnatashapatro, @noah091254, @paddywack0712, @lunarqueen130, @its_yagirl_lau, @krih1243, @mikeo13254, @dariusss_86, @ps._vc.was.here, @whatthefreakeverytime, @acevi_llegas, @ali_hasan4114, @tanish.agrawal7, @misreds200, @jasondady201, @tatishv._iiiilliiiii4, @jackowt16, @yazo_24natoin, @the1nonly_q5, @markiboi91, @kayleeecholos, @bryson_8349278, @maddisonrj7252, @ben_b17, @abi.gail3211, @_.zahaxxn._, @mizzyon1, @gr.eyson174, @kwaleb_
+- Para o ep. 5: @s._4if5 ("SUMMON ME NEXT TO YOU DEFENDING YOU!") e @londoncece13 ("CAN I BE NEXT TO YOU!") podem aparecer como personagens a defender o Milo. @ugljesavasovic queixou-se de não ter aparecido no 1.º vídeo — dar-lhe destaque.
