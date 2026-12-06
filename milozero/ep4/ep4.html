@@ -17,8 +17,8 @@ html,body{margin:0;background:#000;overflow:hidden;font-family:A,Impact,sans-ser
 #title{position:absolute;left:0;right:0;top:290px;text-align:center;color:#fff;font-size:88px;line-height:1.02;letter-spacing:2px;-webkit-text-stroke:7px #000;paint-order:stroke fill;text-shadow:0 10px 0 #000}
 #title b{color:#f6c744;font-weight:400}
 #cap{position:absolute;left:0;right:0;top:1650px;text-align:center;color:#fff;font-size:100px;white-space:nowrap;-webkit-text-stroke:11px #000;paint-order:stroke fill}
-#cap b{color:#f6c744;font-weight:400}
-#cap .who{display:block;font-size:44px;-webkit-text-stroke:6px #000;margin-bottom:-6px}
+#cap .w{display:inline-block;transform-origin:50% 70%;margin:0 .14em}
+#cap .who{display:block;text-align:center;font-size:44px;-webkit-text-stroke:6px #000;margin-bottom:4px}
 svg{position:absolute;left:0;top:0}
 </style></head><body>
 <div id="wrap">
@@ -42,7 +42,7 @@ const src=await (await fetch('art/milo-art.js')).text();
 const code=src.replace('export {buildMilo};','window.MZA={person,MILO,SKYE,JADE,hud,defs,fbubble,fmtK,cbubble,clockBoard,eraser,phone,rays,bigText,confetti,setGT:v=>{MZ_GT=v}};');
 await import(URL.createObjectURL(new Blob([code],{type:'text/javascript'})));
 const A=window.MZA;
-const CAPS={milo:await (await fetch('milo-cap.json')).json(),skye:await (await fetch('skye-cap.json')).json(),jade:await (await fetch('jade-cap.json')).json()};
+const WORDS={milo:await (await fetch('milo-words.json')).json(),skye:await (await fetch('skye-words.json')).json(),jade:await (await fetch('jade-words.json')).json()};
 const P=new URLSearchParams(location.search);
 const FOLL=+(P.get('f')||2000);           // seguidores reais à hora de publicar
 const $=id=>document.getElementById(id);
@@ -100,14 +100,76 @@ function actor(o,t,label,{gold=false,filter='lit',gray=false,dim=false,bub=1}={}
  if(label!=null&&bub>0)w+=A.fbubble(o.x,o.y-1520*o.s+210*o.s,label,bub,gold);
  return w;
 }
-// legendas: linha atual com as palavras a aparecer
+// legendas animadas: palavra a palavra, ao ritmo da voz (pop com ressalto, palavra ativa maior, ênfase a amarelo, tremor nos gritos)
+const backOut=x=>{const c1=1.9,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2);};
 function capAt(t){
- for(const s of SEG){const lt=t-s.off; if(lt<s.a-0.05||lt>s.b+0.1)continue;
-  const L=CAPS[s.v].lines.find(l=>lt>=l.start-0.02&&lt<l.end);if(!L)return '';
-  let h='';L.chunks.forEach((c,i)=>{if(lt>=L.times[i]-0.03)h+=(i?' ':'')+c.replace(/\*([^*]+)\*/g,'<b>$1</b>');});
+ for(const s of SEG){const lt=t-s.off; if(lt<s.a-0.05||lt>s.b+0.12)continue;
+  const lines=WORDS[s.v];let li=-1;
+  for(let i=0;i<lines.length;i++){if(lt>=lines[i].words[0].t-0.04)li=i;}
+  if(li<0)return null;const L=lines[li];
+  if(lt>L.end+0.25&&li===lines.length-1)return null;
+  const lineIn=clamp((lt-L.words[0].t+0.04)/0.14);
+  let last=-1;L.words.forEach((w,i)=>{if(lt>=w.t-0.03)last=i;});
+  const plain=L.words.map(w=>w.w).join(' ');
+  const size=Math.min(108,Math.floor(1800/Math.max(6,plain.length+L.words.filter(w=>w.e).length*1.2)));
+  let h='';
+  L.words.forEach((w,i)=>{
+   const p=clamp((lt-w.t+0.03)/0.16);if(p<=0){h+=`<span class="w" style="opacity:0;font-size:${w.e?1.14:1}em">${w.w}</span>`;return;}
+   const active=i===last&&lt<(L.words[i+1]?L.words[i+1].t:L.end);
+   let sc=(p<1?0.35+0.65*backOut(p):1)*(active?1.07:1);
+   const caps=w.w===w.w.toUpperCase()&&/[A-Z]{2}/.test(w.w);
+   const shake=caps&&p<1?Math.sin(lt*90+i)*4*(1-p):0;
+   const rot=caps&&active?Math.sin(lt*30)*2.5:0;
+   const col=w.e?'#f6c744':(active?'#ffffff':'#e8ecff');
+   const glow=active?`,0 0 28px ${w.e?'rgba(246,199,68,.8)':'rgba(120,200,255,.7)'}`:'';
+   h+=`<span class="w" style="font-size:${w.e?1.14:1}em;color:${col};transform:translate(${shake}px,${(1-p)*26}px) rotate(${rot}deg) scale(${sc});text-shadow:0 9px 0 #000${glow}">${w.w}</span>`;});
   const who=s.v==='skye'?'<span class="who" style="color:#c9a8ff">SKYE</span>':s.v==='jade'?'<span class="who" style="color:#3dffa0">JADE</span>':'';
-  return who+h;}
- return '';
+  return {html:`<div style="transform:translateY(${(1-lineIn)*40}px) scale(${.9+.1*lineIn});opacity:${lineIn}">${who}${h}</div>`,size};}
+ return null;
+}
+// gente do corredor: aparência fixa por nome
+const SKINS=['#f1c7a5','#e0ac85','#c68642','#a0673f','#8d5524','#5c3a21'],HAIRS=['twists','short','curly','long','bun','short'],HAIRC=['#1c1410','#3b2416','#6b3e1f','#d8b25a','#111','#7a2f1a','#2a2a33'];
+const TOPS=[['#e0483a','#b8372b'],['#3a7bd5','#2c5fa8'],['#2fb37a','#23915f'],['#f6c744','#d6a52a'],['#b48cf0','#9a70dd'],['#ff7fa8','#e0628a'],['#30343f','#1f222b'],['#ffffff','#d9d9e3'],['#ff9a3c','#e07a1a'],['#4cc3f0','#2f9fcc']];
+const PANTS=['#2f3b63','#2b2b38','#5a4a3a','#3a5a8a','#1d1d24','#6b6b7a'];
+function look(i){const r=k=>Math.floor(rnd(i*7+k)*1000);const hair=HAIRS[r(1)%HAIRS.length];const tp=TOPS[r(2)%TOPS.length];
+ return {skin:SKINS[r(3)%SKINS.length],hair,hairC:HAIRC[r(4)%HAIRC.length],top:tp[0],top2:tp[1],pants:PANTS[r(5)%PANTS.length],hoodie:r(6)%3!==0,inner:'#fff',lashes:hair==='long'||hair==='bun',earrings:r(7)%4===0,headphones:r(8)%5===0};}
+// lugares no corredor (perspetiva): 0–2 à frente (ditos na voz), o resto em filas para o fundo
+// três filas em perspetiva: encostadas aos cacifos (esq./dir.) e ao fundo, ao centro; as luzes descem o corredor
+const SLOTS=(()=>{const L=[],Rt=[],C=[];
+ const lane=(n,side)=>{const out=[];for(let j=0;j<n;j++){const d=j/(n-1),y=1470-600*Math.pow(d,.75),sc=.37*(1-.74*d)+.03;
+  const x=side===0?540:540+side*(385-285*d);out.push({x:side===0?x+(j%2?40:-40)*(1-d):x,y:side===0?1150-260*d:y,s:side===0?.2*(1-.6*d)+.03:sc,f:side>0});}return out;};
+ const l=lane(13,-1),r=lane(13,1),c=lane(11,0);
+ // 0,1,2: os nomes ditos na voz (à frente, esq./dir. e 2.º da esquerda)
+ const S=[l[0],r[0],l[1]];const rest=[];
+ for(let j=1;j<13;j++){rest.push(r[j]);if(j+1<13)rest.push(l[j+1]);}
+ c.forEach(o=>rest.push(o));rest.sort((a,b)=>b.y-a.y);
+ return S.concat(rest);})();
+const LIGHT_AT=i=>i<3?[15.67,16.77,17.72][i]:19.85+(i-3)*0.034;
+function crowd(t){
+ let g='';
+ // ordem: do fundo para a frente
+ const order=SLOTS.map((sl,i)=>i).sort((a,b)=>SLOTS[a].y-SLOTS[b].y);
+ for(const i of order){if(i>=NAMES.length)continue;const sl=SLOTS[i],L=LIGHT_AT(i),k=clamp((t-L)/0.18);
+  const o={...look(i),legs:true,x:sl.x,y:sl.y,s:sl.s,flip:sl.f,expr:k>0?(i<3?'laugh':['smile','laugh','smile','smug'][i%4]):'neutral',still:k<=0,blink:false};
+  const P=A.person(o,t+i*.37);
+  if(k>0){
+   // cone de luz do teto
+   const cw=150*sl.s/.36;g+=`<polygon points="${sl.x-cw*.25},${sl.y-1700*sl.s} ${sl.x+cw*.25},${sl.y-1700*sl.s} ${sl.x+cw},${sl.y} ${sl.x-cw},${sl.y}" fill="url(#sh)" opacity="${.55*k}" style="mix-blend-mode:screen"/>`;
+   g+=sl.s>.3?`<g filter="url(#lit)">${P}</g>`:P;
+   const bk=(k<1?backOut(k):1)*Math.pow(sl.s/.5,1.5)*.95;
+   g+=A.fbubble(sl.x,sl.y-1520*sl.s+190*sl.s,'@'+NAMES[i],bk);
+  }else{
+   g+=`<g filter="url(#gray)" opacity=".55"><g filter="url(#dim)">${P}</g></g>`;
+  }
+ }
+ // Milo ao centro, à frente
+ const m={...A.MILO,legs:true,x:540,y:1650,s:.5,phone:true,expr:t>15.6?'smile':'shock',still:false};
+ g+=actor(m,t,fmt(FOLL),{});
+ // comentários dos 3 primeiros
+ const cb=[[15.67,0,360,700,-3],[16.77,1,720,700,3],[17.72,2,420,520,-2]];
+ for(const [st,i,x,y,r] of cb){const lt=t-st;if(lt>0&&lt<1.8){const k=lt<.2?backOut(lt/.2):lt>1.5?1-(lt-1.5)/.3:1;g+=A.cbubble(x,y,NAMES[i],MSGS[i],k*.8,r);}}
+ // flash suave a cada pessoa da frente
+ return g;
 }
 const NAMES=['k.yychi','rell.s0nn','blackninja_033','richoffsellin1','prayforchrome','mr.cntgobck','football.carried.da.pt2','coolkid745__','londoncece13','hellosaerah','mateo_58130','trever_ankney_','bnatashapatro','noah091254','paddywack0712','lunarqueen130','its_yagirl_lau','krih1243','mikeo13254','dariusss_86','ps._vc.was.here','whatthefreakeverytime','acevi_llegas','ali_hasan4114','tanish.agrawal7','misreds200','jasondady201','jackowt16','yazo_24natoin','the1nonly_q5','markiboi91','kayleeecholos','bryson_8349278','maddisonrj7252','ben_b17','abi.gail3211','_.zahaxxn._','mizzyon1','gr.eyson174','kwaleb_'];
 const MSGS=['im real (name said ky - chi)',"I'm real Milo",'IM YOUR BIGGEST SUPPORTER IM REAL!'];
@@ -144,16 +206,10 @@ window.renderAt=function(t){
   w+=actor(sk,t,'2.7M',{gold:true,filter:'litRed',dim:t<T.skye+1.2});
   if(t>T.skye+3.4){const e=ease(clamp((t-T.skye-3.4)/.5));w+=`<g opacity="${e}">${A.eraser(560,640-40*(1-e),.7,-15)}</g>`;}
  }else if(t<T.buzz){
-  // E — os comentários reais acendem as luzes uma a uma
-  black=.78*(1-nameK);sat=.35+.65*nameK;bgZ=1.08-nameK*.03;
-  const m=milo(540,{phone:true,armUp:false,expr:'smile',still:false,s:.5});
-  w+=actor(m,t,fmt(foll),{});
+  // E — corredor cheio de pessoas reais (quem comentou "I'm real") às escuras; acendem uma a uma
   const lt=t-T.names;
-  const big=[[0.0,0],[1.1,1],[2.05,2]];
-  big.forEach(([s,i],n)=>{const k=clamp((lt-s)/.25);if(k>0&&lt<s+2.2)w+=A.cbubble([520,560,530][n],[470,620,770][n],NAMES[i],MSGS[i],ease(k)*.85,[-3,2,-2][n]);});
-  if(lt>4.1){const n=Math.min(NAMES.length-3,Math.floor((lt-4.1)*22));for(let i=0;i<n;i++){const x=i%2?905:175,y=520+Math.floor(i/2)*58+(i%2)*29;
-   w+=`<g transform="translate(${x} ${y}) scale(.72) rotate(${(rnd(i)-.5)*6})"><rect x="-150" y="-34" width="300" height="68" rx="34" fill="#fff" stroke="#141019" stroke-width="5"/><text x="0" y="14" font-family="A" font-size="34" text-anchor="middle" fill="#141019">@${NAMES[i+3]} ✓</text></g>`;}}
-  flash=[0,1.1,2.05].some(s=>lt>s&&lt<s+.08)?.25:0;
+  black=.8*(1-nameK);sat=.3+.7*nameK;bgZ=1.08-nameK*.03;
+  w+=crowd(t);
  }else if(t<T.jade){
   // F — notificação: a Skye seguiu o Milo
   bgZ=1.1;const lt=t-T.buzz;
@@ -217,8 +273,7 @@ window.renderAt=function(t){
  ui+=t<T.card?A.hud(4,26,t<T.buzz?foll:foll+1,t,.35):'';
  $('ui').innerHTML=ui;
  $('title').innerHTML=title;
- const ch=t<T.card?capAt(t):'';$('cap').innerHTML=ch;
- const plain=ch.replace(/<span[^>]*>[^<]*<\/span>/,'').replace(/<[^>]+>/g,'');$('cap').style.fontSize=Math.min(100,Math.floor(1900/Math.max(1,plain.length)))+'px';
+ const C=t<T.card?capAt(t):null;$('cap').innerHTML=C?C.html:'';if(C)$('cap').style.fontSize=C.size+'px';
 };
 await document.fonts.load('40px A');
 renderAt(0);window.ready=true;
