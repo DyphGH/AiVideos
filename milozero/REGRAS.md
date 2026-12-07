@@ -40,6 +40,14 @@ Pedido do Daniel (06/12): história mais elaborada, com ganchos em cadeia.
 - O cliffhanger de um episódio é o gancho do seguinte.
 - Guião de cada episódio em `milozero/epN-guiao.md` (tabela tempo · batida · imagem · fala + textos das vozes).
 
+## Retenção (dados do ep. 4, 07/12) — a aplicar a partir do ep. 5
+- Ep. 4: 3,134 views, 2,281 visualizadores, **74 reposts**, 79 comentários, 46 seguidores novos (~2%) — mas skip 40% e **tempo médio 17 s em 43 s** → o algoritmo parou de empurrar. Os reposts chegam sobretudo a quem já segue (e às contas pequenas dos fãs); o alcance novo depende da retenção.
+- **Duração máx. 25–30 s** (com 17 s de tempo médio, 30 s já dá >55% visto).
+- **Momento mais forte antes dos 8 s** (no ep. 4 o corredor dos nomes só chegava aos 15 s).
+- **Final em loop:** o último frame liga ao primeiro, para quem chega ao fim rever sem dar por isso.
+- Os reposts mantêm-se (funcionam para a comunidade), mas não substituem a retenção.
+- Nota: no Windsor, `media_shares` = envios por DM; os reposts são `media_reposts`.
+
 ## Dopamine loop (vídeo de @bruno.ai.made.easy, 07/12) — repetir 2–3 vezes por episódio
 Cada **ciclo** tem 4 passos; uma boa história faz 1 ciclo, as melhores fazem vários:
 1. **Stakes** = 3 coisas: personagem por quem torcer (o Milo, o "zero"), o que quer (existir / abrir as portas / salvar a Jade) e um **prazo** (dias que faltam, meia-noite). **O prazo tem de ser dito ou mostrado em grande em todos os episódios** — não só no HUD.
