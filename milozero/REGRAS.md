@@ -79,7 +79,7 @@ Cada **ciclo** tem 4 passos; uma boa história faz 1 ciclo, as melhores fazem v�
 ## Legendas (07/12)
 - **Centradas**: mostrar só as palavras já ditas (nunca espaços reservados para as que faltam), tamanho fixo pela linha inteira (não salta), máx. ~124 px.
 - **Posição: a meio do ecrã (top ≈ 820 px)**, acima dos balões das personagens — fora da zona de baixo, que fica tapada pela UI do Instagram e pelos pés das personagens.
-- **Sincronia**: cada palavra aparece ~0,15 s ANTES de ser dita e entra rápido (0,08 s). Se aparecer só quando é dita, parece que a voz vai à frente do vídeo.
+- **Sincronia**: depois do align3, correr SEMPRE `factos-canvas/align4.py voz.mp3 words.json` (reparte as sílabas pela voz real e encaixa as vírgulas/pontos nas pausas). O align3 sozinho adianta as legendas em frases longas. Palavra aparece ~0,05 s antes de ser dita. Verificar os segundos com frases longas antes de renderizar.
 - Etiqueta de quem fala (LONDON, KALEB, SKYE, JADE) por cima da linha, centrada.
 - Referência: `milozero/ep5/ep5.html` (capAt).
 
