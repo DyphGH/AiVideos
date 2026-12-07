@@ -1,0 +1,55 @@
+{
+ "fps": 30,
+ "attempts": [
+  {
+   "level": 1,
+   "speed": 0.4,
+   "start": 0,
+   "release": 15,
+   "impact": 42,
+   "hold": 33,
+   "rw": 8,
+   "obj": "cereal",
+   "word": "PULP",
+   "end": 83
+  },
+  {
+   "level": 2,
+   "speed": 0.6,
+   "start": 83,
+   "release": 102,
+   "impact": 120,
+   "hold": 33,
+   "rw": 8,
+   "obj": "pancake",
+   "word": "TOMATO",
+   "end": 161
+  },
+  {
+   "level": 3,
+   "speed": 0.8,
+   "start": 161,
+   "release": 176,
+   "impact": 189,
+   "hold": 33,
+   "rw": 8,
+   "obj": "toast",
+   "word": "SUGAR",
+   "end": 230
+  },
+  {
+   "level": 4,
+   "speed": 1.0,
+   "start": 230,
+   "release": 249,
+   "impact": 260,
+   "hold": 32,
+   "rw": 8,
+   "obj": "coffee",
+   "word": "YOLK",
+   "end": 300
+  }
+ ],
+ "total": 300,
+ "offset": 264
+}

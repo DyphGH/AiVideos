@@ -14,7 +14,7 @@ vf=lambda f:((f-off)%T)/fps   # frame da timeline → segundos do vídeo
 # batida de fundo (pulso grave + hi-hat) a 120 bpm
 for k in range(int(T/fps*2)):
     t0=k*0.5
-    if KIND in ('brulee','gema','lava','bomb','quente'):   # tique-taque de relógio (sem música)
+    if KIND in ('brulee','gema','lava','bomb','quente','tomate'):   # tique-taque de relógio (sem música)
         w=tt(.04);f0=2600 if k%2==0 else 1900;add((bp(noise(.04),f0*0.7,f0*1.4)*0.6+np.sin(2*np.pi*f0*w)*0.4)*np.exp(-w*260),t0,0.3);continue
     w=tt(.18);add(np.sin(2*np.pi*55*w*(1-w))*np.exp(-w*18),t0,0.35)
     add(hp(noise(.03),7000)*np.exp(-tt(.03)*120),t0+0.25,0.06)
@@ -142,6 +142,22 @@ for a in TL['attempts']:
         w=tt(1.1);oz=lp(noise(1.1),700)*(0.55+0.45*np.sin(2*np.pi*w*(5+9*w)));add(oz*np.minimum(1,w/0.05)*np.exp(-w*2.6),p+0.03,0.7)   # gema a escorrer (gooey ooze)
         for j in range(9):                                                                          # bolhinhas viscosas
             w=tt(.09);f0=rng.uniform(140,320);add(np.sin(2*np.pi*np.cumsum(f0*np.exp(-w*18)+60)/SR)*np.exp(-w*40),p+0.08+j*0.09+rng.uniform(0,.04),rng.uniform(.12,.28))
+        rw=vf(cf+a['hold']);w=tt(.35);f=np.linspace(2400,300,len(w));add(np.sin(2*np.pi*np.cumsum(f)/SR)*np.sin(np.pi*w/.35)*0.12,rw)   # rewind baixinho
+        add(bp(noise(.35),500,4000)*np.sin(np.pi*tt(.35)/.35),rw,0.08)
+        continue
+    if KIND=='tomate':
+        # garfo a descer: sopro suave que cresce
+        w=tt(dur);add(lp(noise(dur),450)*np.minimum(1,w/0.2)*(0.15+0.85*(w/dur)**2),vf(s),0.18)
+        w=tt(.1);f=np.linspace(260,520,len(w));add(np.sin(2*np.pi*np.cumsum(f)/SR)*np.sin(np.pi*w/.1)*0.6+bp(noise(.1),300,1500)*0.4,vf(cf+1),0.3)   # pele a esticar (rangido curto)
+        p=vf(cf+2)
+        add(hp(noise(.02),2500)*np.exp(-tt(.02)*200),p,0.9)                                         # pele a rebentar (estalo)
+        w=tt(.12);add(np.sin(2*np.pi*np.cumsum(380*np.exp(-w*30)+120)/SR)*np.exp(-w*30),p,0.85)        # POP molhado
+        w=tt(.5);sq=bp(noise(.5),1200,6500)*(0.7+0.3*np.sin(2*np.pi*w*(30+40*w)));add(sq*np.minimum(1,w/0.01)*np.exp(-w*6),p+0.005,0.6)   # SQUIRT (jato de sumo)
+        w=tt(.35);sq=bp(noise(.35),300,1800)*(0.6+0.4*np.sin(2*np.pi*w*(14+20*w)));add(sq*np.exp(-w*8),p+0.01,0.45)   # polpa a espremer
+        for _ in range(30):                                                                         # gotas a salpicar na tábua
+            dd=rng.uniform(.01,.03);add(bp(noise(dd),700,3500)*np.exp(-tt(dd)*150),p+abs(rng.normal(0.32,0.14)),rng.uniform(.06,.18))
+        for j in range(6):                                                                          # bolhinhas do sumo (blop)
+            w=tt(.08);f0=rng.uniform(180,360);add(np.sin(2*np.pi*np.cumsum(f0*np.exp(-w*18)+70)/SR)*np.exp(-w*40),p+0.15+j*0.1+rng.uniform(0,.04),rng.uniform(.1,.22))
         rw=vf(cf+a['hold']);w=tt(.35);f=np.linspace(2400,300,len(w));add(np.sin(2*np.pi*np.cumsum(f)/SR)*np.sin(np.pi*w/.35)*0.12,rw)   # rewind baixinho
         add(bp(noise(.35),500,4000)*np.sin(np.pi*tt(.35)/.35),rw,0.08)
         continue

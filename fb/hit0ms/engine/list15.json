@@ -1,0 +1,7 @@
+[
+ {"n":"54-legs-reindeer-dog-elf","mode":"legs3","t1":"HOW MANY LEGS?","t2":"COUNT CAREFULLY... MOST PEOPLE MISS SOME","acc":"#b197fc","bg1":"#120a2a","bg2":"#4b2a8a","panel":"#f6f2ff","ink":"#160a2e","ans":28,
+  "items":[["reindeer",200,430,0.74],["spider",540,380,0.8],["reindeer",880,430,0.74],["dog",175,800,0.78],["stool",420,800,0.9],["stool",660,800,0.9],["elf",905,815,1.15]],
+  "bd":["REINDEER 2×4 + SPIDER 8 + DOG 4","+ STOOLS 2×3 + ELF 2  →  8+8+4+6+2 = 28"]},
+ {"n":"55-squares-4x4","mode":"sq","t1":"HOW MANY SQUARES?","t2":"HINT: IT'S NOT 16","acc":"#ffa8a8","bg1":"#2a0612","bg2":"#8a1c3c","panel":"#fff5f7","ink":"#2e0814","x0":225,"y0":230,"size":630,"n4":4,"ans":30},
+ {"n":"56-triangles-72","mode":"tri","t1":"HOW MANY TRIANGLES?","t2":"MOST PEOPLE STOP WAY TOO EARLY","acc":"#8ce99a","bg1":"#03200c","bg2":"#0c6b2e","panel":"#f2fff5","ink":"#04260e","apex":[540,250],"base":[[160,830],[920,830]],"inner":[255,350,445,540,635,730,825],"hy":600,"ans":72,"bd":["TOP PART (BLUE): 36 TRIANGLES","WHOLE SHAPE: 36 MORE  →  36 + 36 = 72"]}
+]

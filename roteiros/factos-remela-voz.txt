@@ -1,0 +1,35 @@
+2 FATOS (BR) — O que é a remela que aparece quando você acorda (07/12/2026)  (~20 s)
+Texto no topo desde o frame 0: "O QUE É A REMELA? 👀🤢"
+
+VOZ DO GABRIEL (gancho nojento → do que é feita → por que só de manhã → surpresa do nariz; acaba com pergunta)
+[excited] Sabe aquela REMELA no cantinho do olho quando você acorda? Prepara que é nojento!
+[curious] Ela é uma mistura de muco, óleo, lágrima e pelezinhas mortas do seu olho!
+[amazed] De dia, cada piscada lava tudo isso… mas dormindo você não pisca! Aí a gosma vai se juntando no cantinho e seca.
+[mischievously] E sabe pra onde vai essa sujeira de dia? Desce junto com a lágrima… direto pro seu NARIZ!
+[curious] E aí, você tira a remela com o dedo ou lava o rosto? Comenta!
+
+FONTES
+- Remela ("sleep crust", nome médico "rheum") = mistura de muco, células de pele que se soltam, óleos e lágrimas; de dia as piscadas lavam tudo; a dormir, sem piscar e com a gravidade, junta-se nos cantos dos olhos. — University of Utah Health (Dr. Jeff Pettey): https://healthcare.utah.edu/healthfeed/postings/2018/01/eye-gunk
+- De dia, as piscadas empurram o muco com as lágrimas para o canal nasolacrimal (que desce para o nariz). — McGill Office for Science and Society: https://mcgill.ca/oss/article/did-you-know/did-you-know-real-name-eye-sleepies-rheum-and-it-doesnt-only-come-your-eyes
+- Cortado (não pôr no vídeo): remela amarela/verde ou olhos colados pode ser infeção (conjuntivite) — ver médico; não esfregar os olhos com mãos sujas, lavar com pano morno (Utah Health). Pode entrar na legenda como dica.
+
+NOTAS DE MONTAGEM
+- Frame 0: menino a acordar, a espreguiçar-se, com zoom no cantinho do olho com uma bolinha de remela; emoji 🤢; texto no topo fixo.
+- "muco, óleo, lágrima e pelezinhas": 4 ícones a cair num potinho e a misturar (gota azul, gota amarela, gota transparente, flocos).
+- "cada piscada lava": olho a piscar com "vassourinha" de lágrima; "dormindo você não pisca": olho fechado, Zzz, gosma a juntar-se e a secar (fica crocante).
+- "direto pro seu NARIZ": corte do rosto com um tubinho do canto do olho ao nariz, gotinha a escorregar e a sair no nariz (cara de nojo).
+- Fim: botões 👆 DEDO / 💦 LAVAR. Legendas sincronizadas com align3.py, zona segura (y≈1450).
+
+LEGENDA
+Sabe aquela REMELA de manhã? 👀🤢
+É muco + óleo + lágrima + pelezinhas mortas do olho! De dia a piscada lava tudo… dormindo você não pisca e ela se junta no cantinho 😱
+E de dia essa sujeira desce com a lágrima… pro seu NARIZ 🤯
+(Remela amarela ou verde? Mostra pra um adulto e vai ao médico 👨‍⚕️)
+Você tira com o dedo ou lava o rosto? Comenta 👇 e manda pra quem acorda cheio de remela!
+#curiosidades #fatos #corpohumano #remela #2fatos
+
+TÍTULO YOUTUBE
+O que é a REMELA do olho? 👀🤢 #shorts
+
+COMENTÁRIO PARA FIXAR
+Dedo 👆 ou lavar o rosto 💦? Comenta 👇
