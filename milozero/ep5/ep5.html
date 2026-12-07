@@ -17,8 +17,8 @@ html,body{margin:0;background:#000;overflow:hidden;font-family:A,Impact,sans-ser
 #flash{background:#fff;opacity:0}
 #title{position:absolute;left:0;right:0;top:290px;text-align:center;color:#fff;font-size:88px;line-height:1.02;letter-spacing:2px;-webkit-text-stroke:7px #000;paint-order:stroke fill;text-shadow:0 10px 0 #000}
 #title b{color:#f6c744;font-weight:400}
-#cap{position:absolute;left:0;right:0;top:1650px;text-align:center;color:#fff;font-size:100px;white-space:nowrap;-webkit-text-stroke:11px #000;paint-order:stroke fill}
-#cap .w{display:inline-block;transform-origin:50% 70%;margin:0 .14em}
+#cap{position:absolute;left:40px;right:40px;top:820px;text-align:center;color:#fff;font-size:100px;white-space:nowrap;-webkit-text-stroke:11px #000;paint-order:stroke fill}
+#cap .w{display:inline-block;transform-origin:50% 70%;margin:0 .12em}
 #cap .who{display:block;text-align:center;font-size:44px;-webkit-text-stroke:6px #000;margin-bottom:4px}
 svg{position:absolute;left:0;top:0}
 </style></head><body>
@@ -140,23 +140,21 @@ function capAt(t){
   for(let i=0;i<lines.length;i++){if(lt>=lines[i].words[0].t-0.04)li=i;}
   if(li<0)return null;const L=lines[li];
   if(lt>L.end+0.25&&li===lines.length-1)return null;
-  const lineIn=clamp((lt-L.words[0].t+0.04)/0.14);
+  // só as palavras já ditas, sempre centradas; tamanho fixo pela linha inteira (não salta)
+  const full=L.words.map(w=>w.w).join(' ');
+  const size=Math.min(124,Math.floor(2300/Math.max(8,full.length)));
   let last=-1;L.words.forEach((w,i)=>{if(lt>=w.t-0.03)last=i;});
-  const plain=L.words.map(w=>w.w).join(' ');
-  const size=Math.min(108,Math.floor(1800/Math.max(6,plain.length+L.words.filter(w=>w.e).length*1.2)));
   let h='';
-  L.words.forEach((w,i)=>{
-   const p=clamp((lt-w.t+0.03)/0.16);if(p<=0){h+=`<span class="w" style="opacity:0;font-size:${w.e?1.14:1}em">${w.w}</span>`;return;}
-   const active=i===last&&lt<(L.words[i+1]?L.words[i+1].t:L.end);
-   let sc=(p<1?0.35+0.65*backOut(p):1)*(active?1.07:1);
+  L.words.forEach((w,i)=>{if(i>last)return;
+   const p=clamp((lt-w.t+0.03)/0.14);const active=i===last;
+   const sc=(p<1?0.5+0.5*backOut(p):1)*(active?1.06:1);
    const caps=w.w===w.w.toUpperCase()&&/[A-Z]{2}/.test(w.w);
    const shake=caps&&p<1?Math.sin(lt*90+i)*4*(1-p):0;
-   const rot=caps&&active?Math.sin(lt*30)*2.5:0;
-   const col=w.e?'#f6c744':(active?'#ffffff':'#e8ecff');
-   const glow=active?`,0 0 28px ${w.e?'rgba(246,199,68,.8)':'rgba(120,200,255,.7)'}`:'';
-   h+=`<span class="w" style="font-size:${w.e?1.14:1}em;color:${col};transform:translate(${shake}px,${(1-p)*26}px) rotate(${rot}deg) scale(${sc});text-shadow:0 9px 0 #000${glow}">${w.w}</span>`;});
-  const who=s.v==='london'?'<span class="who" style="color:#ff7fa8">LONDON</span>':s.v==='kaleb'?'<span class="who" style="color:#4cc3f0">KALEB</span>':s.v==='skye'?'<span class="who" style="color:#c9a8ff">SKYE</span>':s.v==='jade'?'<span class="who" style="color:#3dffa0">JADE</span>':'';
-  return {html:`<div style="transform:translateY(${(1-lineIn)*40}px) scale(${.9+.1*lineIn});opacity:${lineIn}">${who}${h}</div>`,size};}
+   const col=w.e?'#f6c744':'#ffffff';
+   h+=`<span class="w" style="font-size:${w.e?1.1:1}em;color:${col};transform:translate(${shake}px,${(1-p)*18}px) scale(${sc});text-shadow:0 8px 0 #000${active?`,0 0 24px ${w.e?'rgba(246,199,68,.8)':'rgba(120,200,255,.6)'}`:''}">${w.w}</span>`;});
+  const who=s.v==='london'?['LONDON','#ff7fa8']:s.v==='kaleb'?['KALEB','#4cc3f0']:s.v==='skye'?['SKYE','#c9a8ff']:s.v==='jade'?['JADE','#3dffa0']:null;
+  const tag=who?`<div class="who" style="color:${who[1]}">${who[0]}</div>`:'';
+  return {html:tag+`<div>${h}</div>`,size};}
  return null;
 }
 // gente do corredor: aparência fixa por nome
@@ -274,7 +272,7 @@ window.renderAt=function(t){
   steps.forEach(st=>{w+=sparks(xs[2],1300,t,st,10,'#3dffa0');});
   w+=actor({...KAL,legs:true,x:xs[3],y:1720,s:.38,flip:true,expr:'smug',still:true},t,'@kwaleb_',{bub:.52});w+=shades(xs[3],1720,.38,true);
   const items=[[17.6,'FOLLOW','#4cc3f0'],[18.4,'REPOST','#f6c744'],[19.4,'COMMENT "I\'M REAL"','#3dffa0']];
-  items.forEach(([st,txt,col],i)=>{const ap=clamp((t-st+.1)/.2);if(ap<=0)return;const y=600+i*96,sc=ap<1?backOut(ap):1;
+  items.forEach(([st,txt,col],i)=>{const ap=clamp((t-st+.1)/.2);if(ap<=0)return;const y=520+i*92,sc=ap<1?backOut(ap):1;
    w+=`<g transform="translate(540 ${y}) scale(${sc})"><rect x="-400" y="-42" width="800" height="84" rx="42" fill="#141019" stroke="${col}" stroke-width="6"/><circle cx="-355" cy="0" r="28" fill="${col}"/><text x="-355" y="12" font-family="A" font-size="36" text-anchor="middle" fill="#141019">✓</text><text x="-310" y="18" font-family="A" font-size="52" fill="#fff">${txt} = +1 FOR JADE</text></g>`;});
  }else{
   // G — alguém está a apagar TODA a gente → liga ao início (loop)

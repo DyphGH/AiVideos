@@ -76,6 +76,12 @@ Cada **ciclo** tem 4 passos; uma boa história faz 1 ciclo, as melhores fazem v�
 - Pedidos de @ dos comentários: mostrar as pessoas reais (corredor de pessoas que acendem uma a uma), não balões soltos.
 - Implementação de referência: `milozero/ep4/ep4.html` (camAt, hop, slam, stamp, sparks).
 
+## Legendas (07/12)
+- **Centradas**: mostrar só as palavras já ditas (nunca espaços reservados para as que faltam), tamanho fixo pela linha inteira (não salta), máx. ~124 px.
+- **Posição: a meio do ecrã (top ≈ 820 px)**, acima dos balões das personagens — fora da zona de baixo, que fica tapada pela UI do Instagram e pelos pés das personagens.
+- Etiqueta de quem fala (LONDON, KALEB, SKYE, JADE) por cima da linha, centrada.
+- Referência: `milozero/ep5/ep5.html` (capAt).
+
 ## Repost = seguidor (mecânica de partilhas)
 - O ep. 3 teve **1 partilha**. Cada episódio liga partilhas à história, como o "CADA REPOST = +1 SEGUIDOR PRA MÃE DELE" do @caiozerinho.
 - Ex.: `EVERY REPOST = +1 FOLLOWER FOR JADE'S LITTLE BROTHER` (ou outra personagem que precise de ajuda no episódio). Dito pelo Milo e escrito no cartão final.
