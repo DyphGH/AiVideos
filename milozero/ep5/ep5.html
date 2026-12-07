@@ -229,11 +229,11 @@ window.renderAt=function(t){
  }else if(t<T.skye){
   // B — regra + prazo: CAN MILO SAVE JADE?
   const fl=Math.sin(t*30)>.2?1:.35;
-  w+=A.clockBoard(540,640,'23:59',true,.7);
+  if(t<4.85)w+=A.clockBoard(540,640,'23:59',true,.7);
   w+=actor({...A.MILO,legs:true,x:330,y:1700+hop(t,[3.4],50),s:.44,phone:false,expr:'sad',still:false},t,fmt(FOLL5),{});
   w+=`<g opacity="${fl}">${actor({...A.JADE,legs:true,x:740,y:1700,s:.42,flip:true,expr:'sad',still:true},t,'0',{gray:true})}</g>`;
-  slam('FOREVER',t,4.85,T.skye,1150,300,'#ff2a3a',-5);
-  title='CAN MILO<br><b>SAVE JADE?</b>';
+  slam('FOREVER',t,4.85,T.skye,640,300,'#ff2a3a',-5);
+  title=t<4.85?'CAN MILO<br><b>SAVE JADE?</b>':'';
  }else if(t<T.cry){
   // C — toda a gente aponta para a Skye; o Milo corre até ela
   const pos=[[120,1500,.3,false],[960,1500,.3,true],[230,1300,.24,false],[850,1300,.24,true]];
@@ -242,7 +242,7 @@ window.renderAt=function(t){
   const k=ease(clamp((t-7.4)/1.3));
   w+=actor({...A.SKYE,legs:true,x:820,y:1720,s:.44,flip:true,expr:'smug',still:true},t,'2.7M',{gold:true});
   w+=actor({...A.MILO,legs:true,x:250+k*300,y:1720+hop(t,[6.0],40),s:.44,phone:false,expr:'squint',walk:t>7.4&&k<1,still:!(t>7.4&&k<1),lean:t>7.4&&k<1?10:0},t,fmt(FOLL5),{});
-  slam('SKYE?!',t,6.6,T.cry,1150,320,'#ff4fb0',5);
+  slam('SKYE?!',t,6.6,T.cry,640,320,'#ff4fb0',5);
  }else if(t<T.friends){
   // D — reviravolta: a Skye está a chorar e o número dela também cai
   const k=clamp((t-10.2)/1.2),sv=2.7e6*(1-.4*ease(k));
@@ -250,7 +250,7 @@ window.renderAt=function(t){
   w+=actor({...A.SKYE,legs:true,x:820,y:1720,s:.44,flip:true,expr:'sad',still:true},t,(sv/1e6).toFixed(2)+'M',{gold:true});
   w+=tears(820,1720,.44,9.0);
   if(t>10.2)for(let i=0;i<8;i++){const d=((t-10.2)*1.4+i/8)%1;w+=`<text x="${700+rnd(i)*240}" y="${1000-d*260}" font-family="A" font-size="54" fill="#ff3b4a" stroke="#000" stroke-width="6" paint-order="stroke fill" opacity="${1-d}">-1</text>`;}
-  slam('HER TOO?!',t,10.3,T.friends,1150,260,'#ff2a3a',-4);
+  slam('HER TOO?!',t,10.3,T.friends,640,260,'#ff2a3a',-4);
  }else if(t<T.cta){
   // E — a London e o Kaleb chegam
   const kl=backOut(clamp((t-11.75)/.7)),kk=backOut(clamp((t-12.25)/.7));
@@ -261,7 +261,7 @@ window.renderAt=function(t){
   w+=actor({...KAL,legs:true,x:kx,y:ky,s:.36,flip:true,walk:kk<.97,expr:'smug',still:kk>=.97},t,'@kwaleb_',{bub:.55});
   w+=shades(kx,ky,.36,true);
   if(t>14.85){const a2=clamp((t-14.85)/.12),sc=a2<1?2-a2:1;w+=`<g transform="translate(${kx} 1480) rotate(-8) scale(${sc})" opacity="${Math.min(1,a2*1.4)}"><rect x="-190" y="-44" width="380" height="88" rx="14" fill="rgba(10,10,20,.35)" stroke="#3dffa0" stroke-width="9"/><text x="0" y="22" font-family="A" font-size="60" text-anchor="middle" fill="#3dffa0">BODYGUARD ✓</text></g>`;}
-  slam('TEAM JADE',t,13.1,T.cta,1150,250,'#3dffa0',-4);
+  slam('TEAM JADE',t,13.1,T.cta,640,250,'#3dffa0',-4);
  }else if(t<T.who){
   // F — pedidos: cada pedido sobe o número da Jade
   const steps=[17.6,18.4,19.4,20.4],jk=steps.filter(x=>t>x).length,jv=[0,250,600,1000,1500][jk];
@@ -284,7 +284,7 @@ window.renderAt=function(t){
   w+=actor({...A.JADE,legs:true,x:xs[2],y:1720,s:.36,flip:true,expr:'shock',still:true},t,'0',{gray:true});
   w+=actor({...KAL,legs:true,x:xs[3],y:1720,s:.38,flip:true,expr:'shock',still:true},t,fl?'@kwaleb_':'0',{bub:.52,gray:fl});w+=shades(xs[3],1720,.38,true);
   w+=A.eraser(540+Math.sin(t*5)*200,600+k*260,1.6,-14+Math.sin(t*5)*10);
-  slam('WHO?',t,23.9,T.end,1150,380,'#ff2a3a',-5);
+  slam('WHO?',t,23.9,T.end,640,380,'#ff2a3a',-5);
   title=t<23.9?'SOMEONE IS ERASING<br><b>EVERYONE.</b>':'';
   if(t>24.6){const e=clamp((t-24.6)/.2);ui+=`<g transform="translate(540 1520) scale(${e<1?backOut(e):1})"><rect x="-300" y="-48" width="600" height="96" rx="48" fill="#f6c744" stroke="#141019" stroke-width="7"/><text x="0" y="22" font-family="A" font-size="56" text-anchor="middle" fill="#141019">EP. 6 · TOMORROW</text></g>`;}
   flash=t>T.end-.12?(t-(T.end-.12))/.12*.5:0;
