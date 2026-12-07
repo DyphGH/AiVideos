@@ -54,10 +54,13 @@ const rnd=i=>{const x=Math.sin(i*91.7)*43758.5;return x-Math.floor(x);};
 
 // ===== montagem do áudio (segundos no vídeo) =====
 // milo.wav: [0,9.649]→+0 ; [9.867,18.801]→+5.603 ; [19.034,28.62]→+9.396
-const SEG=[{v:'milo',a:0,b:12.979,off:0},{v:'london',a:0,b:1.551,off:13.1},{v:'kaleb',a:0,b:1.414,off:14.8},{v:'milo',a:13.195,b:21.835,off:3.155}];
+const SEG=[{v:'milo',a:0,b:14.70,off:0},{v:'london',a:0,b:1.551,off:14.75},{v:'kaleb',a:0,b:1.414,off:16.45},{v:'milo',a:14.75,b:21.7,off:3.24}];
+// tempo real (voz) -> tempo das cenas (desenhadas antes); mantém as cenas em cima das falas
+const WA=[[0,0],[2.11,2.03],[5.69,4.38],[7.33,5.84],[8.77,7.40],[10.18,8.91],[11.53,10.31],[13.09,11.61],[14.75,13.1],[16.45,14.8],[18.05,16.35],[20.26,18.27],[21.42,20.6],[22.78,21.85],[23.5,23.05],[25.4,25.6]];
+function WARP(t){for(let i=1;i<WA.length;i++){const[a0,b0]=WA[i-1],[a1,b1]=WA[i];if(t<=a1)return b0+(t-a0)*(b1-b0)/(a1-a0);}return t;}
 window.SEG=SEG;
 const T={erase:0,rule:2.0,skye:5.85,cry:8.9,friends:11.6,cta:16.35,who:22.85,end:25.6};
-window.DUR=T.end;
+window.DUR=25.4;
 
 // ===== iluminação 2D premium =====
 const LIT=(id,az,rimA,rimB,rimK=1)=>`
@@ -135,7 +138,7 @@ function actor(o,t,label,{gold=false,filter='lit',gray=false,dim=false,bub=1}={}
 // legendas animadas: palavra a palavra, ao ritmo da voz (pop com ressalto, palavra ativa maior, ênfase a amarelo, tremor nos gritos)
 const backOut=x=>{const c1=1.9,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2);};
 function capAt(t){
- t-=0.25; // legendas um pouco DEPOIS do início da palavra (pedido do Daniel: estavam rápidas)
+ t-=0.03; // palavra aparece quando começa a ser dita
  for(const s of SEG){const lt=t-s.off; if(lt<s.a-0.05||lt>s.b+0.12)continue;
   const lines=WORDS[s.v];let li=-1;
   for(let i=0;i<lines.length;i++){if(lt>=lines[i].words[0].t-0.04)li=i;}
@@ -210,7 +213,7 @@ function crowd(t){
 const NAMES=['k.yychi','mateo_58130','blackninja_033','rell.s0nn','richoffsellin1','prayforchrome','mr.cntgobck','football.carried.da.pt2','coolkid745__','londoncece13','hellosaerah','trever_ankney_','bnatashapatro','noah091254','paddywack0712','lunarqueen130','its_yagirl_lau','krih1243','mikeo13254','dariusss_86','ps._vc.was.here','whatthefreakeverytime','acevi_llegas','ali_hasan4114','tanish.agrawal7','misreds200','jasondady201','jackowt16','yazo_24natoin','the1nonly_q5','markiboi91','kayleeecholos','bryson_8349278','maddisonrj7252','ben_b17','abi.gail3211','_.zahaxxn._','mizzyon1','gr.eyson174','kwaleb_'];
 const MSGS=['im real (name said ky - chi)',"I’m real",'IM YOUR BIGGEST SUPPORTER IM REAL!'];
 
-window.renderAt=function(t){
+window.renderAt=function(tr){const t=WARP(tr);
  A.setGT(t);BKG='';
  let w=DEFS,ui=DEFS,title='',tint='',tintO=0,black=0,flash=0,sat=1;
  const CM=camAt(t);
@@ -305,7 +308,7 @@ window.renderAt=function(t){
  ui+=A.hud(5,25,FOLL5,t,-1);
  $('ui').innerHTML=ui;
  $('title').innerHTML=title;
- const C=capAt(t);$('cap').innerHTML=C?C.html:'';if(C)$('cap').style.fontSize=C.size+'px';
+ const C=capAt(tr);$('cap').innerHTML=C?C.html:'';if(C)$('cap').style.fontSize=C.size+'px';
 };
 await document.fonts.load('40px A');
 renderAt(0);window.ready=true;
