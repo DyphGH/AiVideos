@@ -40,6 +40,19 @@ Pedido do Daniel (06/12): história mais elaborada, com ganchos em cadeia.
 - O cliffhanger de um episódio é o gancho do seguinte.
 - Guião de cada episódio em `milozero/epN-guiao.md` (tabela tempo · batida · imagem · fala + textos das vozes).
 
+## Dopamine loop (vídeo de @bruno.ai.made.easy, 07/12) — repetir 2–3 vezes por episódio
+Cada **ciclo** tem 4 passos; uma boa história faz 1 ciclo, as melhores fazem vários:
+1. **Stakes** = 3 coisas: personagem por quem torcer (o Milo, o "zero"), o que quer (existir / abrir as portas / salvar a Jade) e um **prazo** (dias que faltam, meia-noite). **O prazo tem de ser dito ou mostrado em grande em todos os episódios** — não só no HUD.
+2. **A grande pergunta**, escrita no ecrã no início (ex.: `CAN MILO SAVE JADE?`, `WHO ERASED JADE?`) e que fica em aberto.
+3. **Head fake / contraste**: mostrar primeiro o que o público espera (A) e virar para algo inesperado (B) por um caminho diferente.
+4. **Re-hook**: resolver uma parte e abrir logo outra pergunta → recomeça o ciclo.
+- Episódio = **2–3 ciclos** + cliffhanger final (o último re-hook não se resolve). Marcar os ciclos no guião (`epN-guiao.md`).
+
+## Trial reels (sobre a série)
+- Para quem ainda não segue: o Milo apresenta-se e a série em ~25–30 s, mas **começa sempre pelo gancho** (a regra do mundo / a ameaça), nunca por "Hi, I'm Milo".
+- Estrutura: gancho (0 seguidores = apagado) → quem é + conquista (2,000) → head fake ("…or so I thought": continuam a gozar, quase tudo fechado) → pedidos (comentar no último reel = aparecer no próximo episódio · repost = salvar a Jade · comentar porque devias entrar na série — se for bom, entras).
+- Publicar como `TRIAL_REEL` no Metricool; testar 2–3 ganchos diferentes e ver o skip rate no Windsor.
+
 ## Ritmo
 - **Mudar de plano a cada 1–2 s** (corte, zoom, mudança de cenário, balão novo). O ritmo vem mais dos cortes do que da voz.
 - Legendas grandes, 1–3 palavras de cada vez, com **uma palavra-chave a cores** por frase (como o @caiozerinho).
