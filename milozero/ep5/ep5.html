@@ -135,7 +135,7 @@ function actor(o,t,label,{gold=false,filter='lit',gray=false,dim=false,bub=1}={}
 // legendas animadas: palavra a palavra, ao ritmo da voz (pop com ressalto, palavra ativa maior, ênfase a amarelo, tremor nos gritos)
 const backOut=x=>{const c1=1.9,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2);};
 function capAt(t){
- t+=0.05; // legendas só um pouco à frente da voz
+ t-=0.25; // legendas um pouco DEPOIS do início da palavra (pedido do Daniel: estavam rápidas)
  for(const s of SEG){const lt=t-s.off; if(lt<s.a-0.05||lt>s.b+0.12)continue;
   const lines=WORDS[s.v];let li=-1;
   for(let i=0;i<lines.length;i++){if(lt>=lines[i].words[0].t-0.04)li=i;}
