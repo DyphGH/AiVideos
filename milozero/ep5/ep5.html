@@ -230,11 +230,11 @@ window.renderAt=function(t){
  }else if(t<T.skye){
   // B — regra + prazo: CAN MILO SAVE JADE?
   const fl=Math.sin(t*30)>.2?1:.35;
-  if(t<5.3)w+=A.clockBoard(540,640,'23:59',true,.7);
+  if(t<5.15)w+=A.clockBoard(540,640,'23:59',true,.7);
   w+=actor({...A.MILO,legs:true,x:330,y:1700+hop(t,[3.4],50),s:.44,phone:false,expr:'sad',still:false},t,fmt(FOLL5),{});
   w+=`<g opacity="${fl}">${actor({...A.JADE,legs:true,x:740,y:1700,s:.42,flip:true,expr:'sad',still:true},t,'0',{gray:true})}</g>`;
-  slam('FOREVER',t,5.3,T.skye,640,300,'#ff2a3a',-5);
-  title=t<5.3?'CAN MILO<br><b>SAVE JADE?</b>':'';
+  slam('FOREVER',t,5.15,T.skye,640,300,'#ff2a3a',-5);
+  title=t<5.15?'CAN MILO<br><b>SAVE JADE?</b>':'';
  }else if(t<T.cry){
   // C — toda a gente aponta para a Skye; o Milo corre até ela
   const pos=[[120,1500,.3,false],[960,1500,.3,true],[230,1300,.24,false],[850,1300,.24,true]];
