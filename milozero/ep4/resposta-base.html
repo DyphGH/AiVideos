@@ -55,7 +55,7 @@ const rnd=i=>{const x=Math.sin(i*91.7)*43758.5;return x-Math.floor(x);};
 // ===== montagem do áudio (segundos no vídeo) =====
 // milo.wav: [0,9.649]→+0 ; [9.867,18.801]→+5.603 ; [19.034,28.62]→+9.396
 const SDUR=+(P.get('d')||30);
-const SEG=[];const FAN=P.get('fan')==='1';window.SEG=SEG;
+const SEG=[];const FAN=P.get('fan')==='1';const ASK=P.get('mode')==='ask';window.SEG=SEG;
 const T={skye:999,names:999,buzz:999,jade:999,zero:999,cta:999,card:999,end:SDUR+1.2};
 window.DUR=SDUR;
 
@@ -222,7 +222,7 @@ window.renderAt=function(t){
  const mx=FAN?360:540, ms=FAN?.44:.5;
  // olhar: fala para a câmara, de vez em quando vira-se para o fã
  const look=FAN&&(ph>2.6&&ph<3.8);
- w+=actor({...A.MILO,legs:true,x:mx,y:1700+hop(t,hops,60,.34),s:ms,phone:false,expr:'talk',still:false,armUp:arm,flip:look},t,null,{});
+ w+=actor({...A.MILO,legs:true,x:mx,y:1700+hop(t,hops,60,.34),s:ms,phone:false,expr:ASK?(ph<3?'smile':'laugh'):'talk',still:false,armUp:arm,flip:look,phone:ASK},t,null,{});
  if(FAN){
   // fã genérico (silhueta neutra) com balão vazio para escreveres o @ por cima no Instagram
   const F={skin:'#c68642',hair:'short',hairC:'#2a2a33',top:'#4cc3f0',top2:'#2f9fcc',pants:'#2b2b38',hoodie:true,inner:'#fff'};
@@ -233,7 +233,18 @@ window.renderAt=function(t){
  }
  // cabeçalho
  const hk=clamp(t/.4);
- w+=`<g transform="translate(540 300) scale(${hk<1?backOut(hk):1+.015*Math.sin(t*3)})"><rect x="-290" y="-54" width="580" height="108" rx="24" fill="#f6c744" stroke="#141019" stroke-width="8"/><text x="0" y="26" font-family="A" font-size="72" text-anchor="middle" fill="#141019">MILO ANSWERS</text></g>`;
+ if(!ASK)w+=`<g transform="translate(540 300) scale(${hk<1?backOut(hk):1+.015*Math.sin(t*3)})"><rect x="-290" y="-54" width="580" height="108" rx="24" fill="#f6c744" stroke="#141019" stroke-width="8"/><text x="0" y="26" font-family="A" font-size="72" text-anchor="middle" fill="#141019">MILO ANSWERS</text></g>`;
+ else{
+  const bob=1+.02*Math.sin(t*3);
+  const k1=clamp(t/.35),k2=clamp((t-.5)/.35),k3=clamp((t-1.1)/.35);
+  w+=`<g transform="translate(540 270) scale(${(k1<1?backOut(k1):1)*bob})"><text x="0" y="0" font-family="A" font-size="120" text-anchor="middle" fill="#fff" stroke="#141019" stroke-width="12" paint-order="stroke fill">ASK ME ANYTHING</text></g>`;
+  w+=`<g transform="translate(540 370) scale(${k2<1?backOut(k2):1})"><rect x="-420" y="-48" width="840" height="96" rx="22" fill="#f6c744" stroke="#141019" stroke-width="8"/><text x="0" y="22" font-family="A" font-size="60" text-anchor="middle" fill="#141019">OR TELL ME WHAT HAPPENS NEXT</text></g>`;
+  // seta a apontar para onde vai a caixa de perguntas
+  const ay=470+10*Math.sin(t*5);
+  if(k2>=1)w+=`<text x="540" y="${ay+60}" font-family="A" font-size="80" text-anchor="middle" fill="#fff" stroke="#141019" stroke-width="8" paint-order="stroke fill">👇</text>`;
+  const pk=clamp((t-1.6)/.35),pulse=1+.04*Math.sin(t*6);
+  w+=`<g transform="translate(540 1010) scale(${(pk<1?backOut(pk):1)*pulse}) rotate(-3)"><rect x="-400" y="-62" width="800" height="124" rx="30" fill="#3dffa0" stroke="#141019" stroke-width="8"/><text x="0" y="30" font-family="A" font-size="74" text-anchor="middle" fill="#141019">BEST ONE GOES IN EP. 6</text></g>`;
+ }
  $('back').innerHTML=BKG;$('world').innerHTML=w;
  $('ui').innerHTML=ui;$('title').innerHTML='';$('cap').innerHTML='';
  $('flash').style.opacity=0;$('black').style.opacity=0;$('tint').style.opacity=0;
