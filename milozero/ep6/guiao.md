@@ -1,29 +1,29 @@
-# Milo "Zero" — Episódio 6 (Day 6/30 · 24 DAYS) — guião
+# Milo "Zero" — Episódio 6 (Day 6/30 · 24 DAYS) — guião v2 (10/12, pedido do Daniel)
 
-Seguidores no HUD: **3,416** (Windsor, 10/12). Duração alvo: **18–20 s** (ep. 5 perdia metade até aos 7 s → mais curto e pedido de ENVIO logo no início).
-O que avança: descobre-se **quem/o quê** está a apagar as pessoas — uma conta, **@null**, que ganha um seguidor cada vez que alguém cai para zero. E agora segue o Milo.
+O ep. 6 **descobre quem é o @null, apanha-o (desliga-se a internet dele) e acaba a perguntar o que fazemos com ele.**
+Entram fãs reais: @londoncece13 (desliga a ficha), @kwaleb_ e @78babymere3 (guarda-costas, bloqueiam a porta).
+Seguidores no HUD: 3,416. Duração alvo ≤ 25 s. Publicar às 23:00.
 
-Grande pergunta no ecrã (0–3 s): **WHO IS @null?**
+## Voz do Milo (Snap)
+[urgent] We FOUND @null. [whispers] The signal came from the school's server room…
+[urgent] Kaleb and our new bodyguard blocked the door —
+[excited] London pulled the plug. Internet: OFF!
+[shocked] And every follower came BACK.
+[shocked] Then we pulled down the hood… it was Noah. The first kid EVER erased in Brightwell.
+[whispers] He said he just didn't want to disappear again.
+[urgent] So… what do we do with him? Comment ERASE or SAVE.
 
-## Voz do Milo (ElevenLabs, voz Snap) — colar tal e qual
-[panicked] Jade's phone just buzzed… but Jade got ERASED.
-[shocked] One notification: "@null started following you."
-[urgent] Every time someone drops to zero… @null gets a follower.
-[whispers] It's not erasing people. It's TAKING them.
-[shocked] And right now… @null just followed ME.
-[urgent] Send this to the friend you'd save at midnight — and comment if @null follows YOU.
+## Vozes curtas (opcionais)
+- London (Lauren): `[angry] Got it! It's OFF!` — entra logo depois de "London pulled the plug".
+- Kaleb (Daniel Galmi): `[deep] Nobody's leaving.` — entra depois de "blocked the door".
 
-## Ciclos (dopamine loop)
-1. **Stakes + pergunta** (0–3 s): telemóvel da Jade a vibrar no chão, ecrã a brilhar; título `WHO IS @null?`; relógio 23:59 / 24 DAYS.
-2. **Pista** (3–6 s): notificação gigante `@null started following you` (slam).
-3. **Head fake** (6–11 s): esperamos que alguém esteja a apagar → afinal o @null **ganha** seguidores: pessoas no corredor ficam cinzentas uma a uma e o contador do @null (sombra com capuz, sem cara) sobe 0 → 1 → 2 → 3…; slam `TAKING THEM`.
-4. **Re-hook / cliffhanger** (11–15 s): bolha do Milo 3,416 → notificação `@null followed you` por cima dele; o Milo congela (shock), luz vermelha; o contador dele treme.
-5. **CTA** (15–19 s): `SEND THIS TO YOUR FRIEND` + `COMMENT IF @null FOLLOWS YOU`; cartão final `EP. 7 · TOMORROW`. Final em loop para a primeira imagem (telemóvel a vibrar).
+## Ciclos
+1. Gancho + pergunta (0–3 s): `WE FOUND @null` — silhueta de capuz com olhos vermelhos num ecrã de servidor.
+2. Ação (3–9 s): corredor → sala dos servidores; Kaleb + @78babymere3 de óculos à porta; London puxa a ficha → faíscas, tudo escuro, `INTERNET: OFF`.
+3. Recompensa (9–12 s): balões de seguidores voltam a subir (Jade a ganhar cor?), confetti.
+4. Head fake / revelação (12–18 s): tiram o capuz → **Noah**, balão "0", cara triste; `THE FIRST ONE ERASED`.
+5. Cliffhanger (18–24 s): `WHAT DO WE DO WITH HIM?` + dois botões grandes `ERASE` (vermelho) / `SAVE` (verde); cartão `EP. 7 · TOMORROW`.
 
 ## Legenda do post
-Jade's phone just buzzed… after she got ERASED 📱 Who is @null? Send this to the friend you'd save at midnight 0️⃣ Day 6/30 #animation #series #storytime
-Primeiro comentário: Does @null follow you? Check your followers 👀 Best answer shows up in Ep. 7
-
-## Notas
-- Personagens sempre de corpo inteiro com balão de seguidores; @null = silhueta escura com capuz, balão a subir.
-- Legendas a meio do ecrã; verificar blocos de fala vs. frases (contar sílabas) antes de alinhar.
+We FOUND @null… and it's someone nobody remembers 😳 What do we do with him? Comment ERASE or SAVE 👇 0️⃣ Day 6/30 #animation #series #storytime
+Primeiro comentário: ERASE or SAVE? The most-liked answer decides Ep. 7 👇
