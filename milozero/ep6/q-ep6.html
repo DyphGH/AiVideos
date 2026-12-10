@@ -92,7 +92,7 @@ ${LIT('litGreen','270','#3dffa0','#5fd0ff',1.1)}
 // ===== MOVIMENTO =====
 const EMPH=[],BANG=[];
 SEG.forEach(sg=>WORDS[sg.v].forEach(L=>L.words.forEach(w=>{if(w.t<sg.a-0.05||w.t>sg.b)return;const te=w.t+sg.off;if(w.e)EMPH.push(te);if(sg.v==='milo'&&/[!]/.test(w.w))BANG.push(te);})));
-const SHAKES=MODE==='london'?[[6.72,18],[11.2,10]]:[[1.51,16],[6.2,12]];const GLITCH=MODE==='london'?[[6.72,.35],[11.2,.3]]:[[6.2,.35]];const CUTS=[];
+const SHAKES=MODE==='nate'?[[3.95,14],[5.25,10]]:MODE==='london'?[[6.72,18],[11.2,10]]:[[1.51,16],[6.2,12]];const GLITCH=MODE==='nate'?[[3.95,.25]]:MODE==='london'?[[6.72,.35],[11.2,.3]]:[[6.2,.35]];const CUTS=[];
 const SHOTS=[[0,2.7,1.0,1.04,-15,15,-1,1],[2.7,4.8,1.06,1.0,20,-20,1,-1],[4.8,99,1.0,1.05,-15,10,0,0]];
 function camAt(t){
  const sh=SHOTS.find(q=>t>=q[0]&&t<q[1])||SHOTS[SHOTS.length-1];const k=ease(clamp((t-sh[0])/(sh[1]-sh[0])));
@@ -238,6 +238,21 @@ window.renderAt=function(t){
   if(t>T0(6.42)&&t<T0(7.3))slam('@null',t,T0(6.42),T0(7.3),640,260,'#ff2a3a',-4);
   w+=pill('EPISODE 6 · TONIGHT',690,t,T0(8.78),'#f6c744',72,760);
   if(late)tint=.25+.1*Math.sin(t*12);
+ } else if(MODE==='nate'){
+  const NATE={skin:'#6b4423',hair:'short',hairC:'#0e0e0e',top:'#3b6fd8',top2:'#2c56b0',pants:'#1f1f29',hoodie:true,inner:'#fff'};
+  const twin=t>T0(4.94);const nk=backOut(clamp((t-T0(.1))/.6));
+  const NT=twin?{...NATE,top:A.MILO.top,top2:A.MILO.top2,hoodie:A.MILO.hoodie,inner:A.MILO.inner}:NATE;
+  const ex=t<T0(1.15)?'shock':t<T0(4.28)?'talk':t<T0(6.0)?'laugh':'smug';
+  const hp=[T0(4.94),T0(5.3)];
+  w+=actor({...A.MILO,legs:true,x:330,y:1730+hop(t,hp,90),s:.42,phone:false,expr:ex,still:false,armUp:t>T0(4.94)&&t<T0(5.9)},t,'0',{bub:.7});
+  w+=actor({...NT,legs:true,x:1250-nk*480,y:1730+hop(t,hp,80),s:.42,flip:true,walk:nk<.97,expr:t<T0(4.28)?'smile':(t<T0(6.0)?'laugh':'smug'),still:nk>=.97,armUp:t>T0(4.94)&&t<T0(5.9)},t,'@_luhnate45baby',{bub:.55});
+  if(twin&&t<T0(5.9)){const p=clamp((t-T0(4.94))/.5);w+=`<text x="540" y="${500-p*30}" font-family="A" font-size="72" text-anchor="middle" fill="#f6c744" stroke="#141019" stroke-width="6" paint-order="stroke fill" opacity="${1-p*.3}">MATCHING FITS</text>`;}
+  if(t>T0(3.4)&&t<T0(4.5))slam('BROTHER?!',t,T0(3.45),T0(4.5),620,170,'#4cc3f0',-5);
+  w+=A.confetti(t,T0(4.97),540,700,40);
+  w+=pill('✓ BROTHERS',620,t,T0(4.94),'#3dffa0',80,560).replace(/<g /,`<g opacity="${t<T0(6.0)?1:0}" `);
+  if(t>T0(6.0)){tint=Math.min(.35,(t-T0(6.0))*1.2);}
+  if(t>T0(6.98))slam("DON'T TELL MOM 🤫",t,T0(6.98),SDUR+1,640,120,'#ff7fa8',-4);
+  w+=pill('EPISODE 6 · TONIGHT',400,t,T0(7.9),'#f6c744',72,760);
  } else {
   const gk=backOut(clamp((t-T0(.1))/.6));
   w+=actor({...A.MILO,legs:true,x:230,y:1730+hop(t,[T0(1.21)],90),s:.4,phone:false,expr:t>T0(5.59)?'shock':(t>T0(1.21)&&t<T0(2.2)?'laugh':'talk'),still:false,armUp:t>T0(1.21)&&t<T0(2.4)},t,null,{});
