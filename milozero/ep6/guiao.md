@@ -10,9 +10,18 @@ MILO: [excited] And every follower came BACK!
 NATE (voz masculina jovem): [laughing] Bro… Jade's number is MOVING!
 MILO: [shocked] Then we pulled down the hood… it wasn't an entity. It was Noah. The first kid EVER erased.
 LOTTIE (voz feminina jovem): [soft] Guys… he's crying.
-MILO: [whispers] So… what do we do with him? Comment ERASE or SAVE.
+MILO: [whispers] So… what do we do with him? [urgent] LIKE if we punish him. REPOST if we forgive him. COMMENT what you'd do — and SEND this to a friend who'd do anything for followers.
 
 No ecrã: Khazzie no corredor com balão "YO 👋" quando os seguidores voltam; @4_xeq_xh971 num cartão "THEORY BY" no início; @gabriela.bravo.2, @will5782021, @coop_ersport8, @lthejoker._ no corredor de fãs que se acendem quando a internet volta.
+
+## Final (pedido do Daniel): 4 opções no ecrã, cada uma com ícone do Instagram
+❤️ LIKE = PUNISH HIM · 🔁 REPOST = FORGIVE HIM · 💬 COMMENT = YOUR IDEA · ✈️ SEND = to a friend who wants followers
+
+## Elenco completo do ep. 6
+- Da série: Milo, Jade (cinzenta, número a mexer), Skye, London (@londoncece13), Kaleb (@kwaleb_).
+- Stories de 10/12: @78babymere3 (guarda-costas 2), @_luhnate45baby (Nate, irmão), @lottiebarnstaple (Lottie, irmã), Saarim (@nonchalant_me… — @ por confirmar), @khazzie5 ("YO").
+- Comentários do ep. 5: THEORY BY @4_xeq_xh971 (entity, 4 gostos); @playernotfound032 (entity disfarçada de famoso); @coop_ersport8 (the GOVERNMENT); @mr_stxckz_da_sec0nd (SAVE JADE 😂); @raul._.rcz (bought bots); @lthejoker._ (not Jade).
+- Corredor "I'm real" que acende: finn_luvsbatman16, mulamamiii._, coffeeaddictartz, lirockstarrr_07, trafficdemon_.mikey13, madisonmcelroy23, itzrehaaneditz, ray.ryan14, kwan_ava, gloocstax, defnot_jamiya, mustafa_shamaa2026, flint_rol, kjboxedyou, cieryaj, gabriela.bravo.2, patrick_jane_cbi_2009, harleyneal13, aiynalekshmi.s, will5782021, lust4k2.
 
 # Milo "Zero" — Episódio 6 (Day 6/30 · 24 DAYS) — guião v2 (10/12, pedido do Daniel)
 
