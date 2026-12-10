@@ -1,3 +1,19 @@
+# >>> VERSÃO FINAL (v3, 10/12 19:15) — usar esta <<<
+Seguidores no HUD: **3,500**. Day 6/30 · 24 DAYS. ≤ 30 s. Publicar 23:00.
+Teoria mais votada nos comentários do ep. 5 (4 gostos): "not a person, it could be an ENTITY" — o @4_xeq_xh971 apoiou ("that is a good point") → aparece no ecrã como quem deu a pista. Usernames dos comentários não vêm no Windsor; só os @ mencionados nas respostas.
+
+MILO (Snap): [urgent] One of you said @null isn't a person… it's an ENTITY. [whispers] So we followed the signal… to the server room.
+KALEB (Daniel Galmi): [deep] Nobody's leaving.
+MILO: [urgent] Kaleb and our new bodyguard blocked the door — Saarim didn't even blink.
+LONDON (Lauren): [angry] Got it! Internet's OFF!
+MILO: [excited] And every follower came BACK!
+NATE (voz masculina jovem): [laughing] Bro… Jade's number is MOVING!
+MILO: [shocked] Then we pulled down the hood… it wasn't an entity. It was Noah. The first kid EVER erased.
+LOTTIE (voz feminina jovem): [soft] Guys… he's crying.
+MILO: [whispers] So… what do we do with him? Comment ERASE or SAVE.
+
+No ecrã: Khazzie no corredor com balão "YO 👋" quando os seguidores voltam; @4_xeq_xh971 num cartão "THEORY BY" no início; @gabriela.bravo.2, @will5782021, @coop_ersport8, @lthejoker._ no corredor de fãs que se acendem quando a internet volta.
+
 # Milo "Zero" — Episódio 6 (Day 6/30 · 24 DAYS) — guião v2 (10/12, pedido do Daniel)
 
 O ep. 6 **descobre quem é o @null, apanha-o (desliga-se a internet dele) e acaba a perguntar o que fazemos com ele.**
