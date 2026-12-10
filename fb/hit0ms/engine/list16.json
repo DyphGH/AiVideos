@@ -1,0 +1,7 @@
+[
+ {"n":"57-legs-chickens-spider-reindeer","mode":"legs3","t1":"HOW MANY LEGS?","t2":"COUNT CAREFULLY... MOST PEOPLE MISS SOME","acc":"#ffd43b","bg1":"#1f1300","bg2":"#8a5a00","panel":"#fffbea","ink":"#2a1a00","ans":25,
+  "items":[["chicken",200,445,0.86],["spider",540,380,0.8],["chicken",880,445,0.86],["reindeer",200,800,0.74],["stool",440,800,0.9],["dog",680,800,0.78],["elf",905,815,1.15]],
+  "bd":["CHICKENS 2×2 + SPIDER 8 + REINDEER 4","+ STOOL 3 + DOG 4 + ELF 2  →  4+8+4+3+4+2 = 25"]},
+ {"n":"58-squares-11x11","mode":"sq","t1":"HOW MANY SQUARES?","t2":"HINT: IT'S NOT 121","acc":"#74c0fc","bg1":"#03142a","bg2":"#0b4a8a","panel":"#f0f8ff","ink":"#04182e","x0":225,"y0":230,"size":630,"n4":11,"ans":506},
+ {"n":"59-triangles-90","mode":"tri","t1":"HOW MANY TRIANGLES?","t2":"MOST PEOPLE STOP WAY TOO EARLY","acc":"#ff8787","bg1":"#2a0505","bg2":"#8a1c1c","panel":"#fff4f4","ink":"#2e0606","apex":[540,250],"base":[[160,830],[920,830]],"inner":[244,329,413,498,582,667,751,836],"hy":600,"ans":90,"bd":["TOP PART (BLUE): 45 TRIANGLES","WHOLE SHAPE: 45 MORE  →  45 + 45 = 90"]}
+]

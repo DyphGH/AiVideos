@@ -1,0 +1,34 @@
+2 FATOS (BR) — Por que a sua voz soa ESTRANHA na gravação? (10/12/2026)  (~20 s)
+Texto no topo desde o frame 0: "SUA VOZ É ASSIM? 😳🎙️"
+
+VOZ DO GABRIEL (gancho do "eca, minha voz" → 2 caminhos do som → osso deixa mais grave → reviravolta: os outros ouvem a da gravação; acaba com pergunta)
+[excited] Você já ouviu a sua voz num áudio e pensou: ECA, essa não sou eu?!
+[curious] É que quando você fala, a sua voz chega no ouvido por DOIS caminhos: pelo ar… e tremendo pelos ossos da sua cabeça!
+[amazed] Os ossos deixam ela mais grossa e mais grave. Mas a gravação só pega o som do ar!
+[mischievously] Ou seja… a voz esquisita do áudio é EXATAMENTE a voz que todo mundo ouve!
+[curious] E aí, você gosta da sua voz no áudio? Comenta!
+
+FONTES
+- Ao falar, ouvimos a própria voz por condução aérea (ar → ouvido) e por condução óssea (vibração dos ossos do crânio → cóclea); a condução óssea reforça as frequências graves, por isso a voz "por dentro" parece mais grave e cheia; a gravação só capta o som pelo ar. — Scientific American: https://www.scientificamerican.com/article/why-does-my-voice-sound-different/ · The Conversation: https://theconversation.com/why-do-we-hate-the-sound-of-our-own-voices-158376
+- A voz gravada é a que os outros ouvem (eles só recebem o som pelo ar). — The Conversation (link acima) · Popular Science: https://www.popsci.com/science/why-your-voice-sounds-weird-on-recordings/
+- Cortado (sem fonte suficiente / fora do tema): "toda a gente odeia a própria voz" (estudos variam), detalhes de microfones.
+
+NOTAS DE MONTAGEM
+- Frame 0: menino a ouvir um áudio no telemóvel com cara de nojo 😳, onda sonora no ecrã; texto no topo fixo.
+- "DOIS caminhos": cabeça em corte com 2 setas — onda azul a entrar pela orelha (AR) e ondinhas laranja a vibrar pelo crânio (OSSOS) até ao ouvido.
+- "mais grossa e mais grave": balão de fala a engordar, onda a ficar mais lenta/grossa; "a gravação só pega o ar": microfone só com a seta azul.
+- "todo mundo ouve": amigos à volta com a mesma onda azul, menino em choque 🤯.
+- Fim: botões 👍 GOSTO / 🙈 ODEIO. Legendas sincronizadas com align3.py, zona segura (y≈1450).
+
+LEGENDA
+Você já ouviu sua voz num áudio e pensou "ECA, essa não sou eu"? 😳🎙️
+Quando você fala, ouve sua voz pelo AR e pelos OSSOS da cabeça 🤯 Os ossos deixam ela mais grave… mas a gravação só pega o som do ar!
+Ou seja: a voz do áudio é a que todo mundo ouve 😂
+Você gosta da sua voz no áudio? Comenta 👇 e manda pra quem odeia ouvir a própria voz!
+#curiosidades #fatos #corpohumano #voz #2fatos
+
+TÍTULO YOUTUBE
+Por que sua voz soa ESTRANHA no áudio? 😳🎙️ #shorts
+
+COMENTÁRIO PARA FIXAR
+Gosta 👍 ou odeia 🙈 a sua voz no áudio? Comenta 👇
