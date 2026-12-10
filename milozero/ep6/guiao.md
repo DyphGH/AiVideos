@@ -27,3 +27,15 @@ Seguidores no HUD: 3,416. Duração alvo ≤ 25 s. Publicar às 23:00.
 ## Legenda do post
 We FOUND @null… and it's someone nobody remembers 😳 What do we do with him? Comment ERASE or SAVE 👇 0️⃣ Day 6/30 #animation #series #storytime
 Primeiro comentário: ERASE or SAVE? The most-liked answer decides Ep. 7 👇
+
+## Elenco do ep. 6 (fãs que responderam aos stories de 10/12) — TODOS têm de aparecer
+| Fã | Papel no ep. 6 | Aspeto (igual aos stories) |
+|---|---|---|
+| @londoncece13 (London) | puxa a ficha → INTERNET: OFF | loira, rosa |
+| @kwaleb_ (Kaleb) | guarda-costas 1, bloqueia a porta | óculos escuros, preto |
+| @78babymere3 | guarda-costas 2, ao lado do Kaleb | óculos escuros, hoodie cinzento |
+| @_luhnate45baby (Nate) | irmão do Milo, hoodie amarelo igual | pele escura, hoodie amarelo |
+| @lottiebarnstaple (Lottie) | irmã do Milo, hoodie amarelo | ruiva, hoodie amarelo |
+| SAARIM (@nonchalant_me… — confirmar @ completo) | está à porta da sala dos servidores ("don't blink") | hoodie azul-acinzentado |
+| @khazzie5 | aparece no corredor a dizer "yo" quando os seguidores voltam | preto |
+Personagens no ficheiro `q-ep6.html` (LON, KAL, BG2, NATE, LOT, SAR, KHA) — reutilizar.

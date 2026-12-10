@@ -92,7 +92,7 @@ ${LIT('litGreen','270','#3dffa0','#5fd0ff',1.1)}
 // ===== MOVIMENTO =====
 const EMPH=[],BANG=[];
 SEG.forEach(sg=>WORDS[sg.v].forEach(L=>L.words.forEach(w=>{if(w.t<sg.a-0.05||w.t>sg.b)return;const te=w.t+sg.off;if(w.e)EMPH.push(te);if(sg.v==='milo'&&/[!]/.test(w.w))BANG.push(te);})));
-const SHAKES=MODE==='nate'?[[3.95,14],[5.25,10]]:MODE==='london'?[[6.72,18],[11.2,10]]:[[1.51,16],[6.2,12]];const GLITCH=MODE==='nate'?[[3.95,.25]]:MODE==='london'?[[6.72,.35],[11.2,.3]]:[[6.2,.35]];const CUTS=[];
+const SHAKES=MODE==='lottie'?[[0.64,14],[8.0,12]]:MODE==='saarim'?[[2.54,12]]:MODE==='khazzie'?[[0.32,20],[4.43,16]]:MODE==='nate'?[[3.95,14],[5.25,10]]:MODE==='london'?[[6.72,18],[11.2,10]]:[[1.51,16],[6.2,12]];const GLITCH=MODE==='khazzie'?[[4.43,.3]]:MODE==='saarim'?[[6.75,.25]]:MODE==='nate'?[[3.95,.25]]:MODE==='london'?[[6.72,.35],[11.2,.3]]:[[6.2,.35]];const CUTS=[];
 const SHOTS=[[0,2.7,1.0,1.04,-15,15,-1,1],[2.7,4.8,1.06,1.0,20,-20,1,-1],[4.8,99,1.0,1.05,-15,10,0,0]];
 function camAt(t){
  const sh=SHOTS.find(q=>t>=q[0]&&t<q[1])||SHOTS[SHOTS.length-1];const k=ease(clamp((t-sh[0])/(sh[1]-sh[0])));
@@ -238,6 +238,45 @@ window.renderAt=function(t){
   if(t>T0(6.42)&&t<T0(7.3))slam('@null',t,T0(6.42),T0(7.3),640,260,'#ff2a3a',-4);
   w+=pill('EPISODE 6 · TONIGHT',690,t,T0(8.78),'#f6c744',72,760);
   if(late)tint=.25+.1*Math.sin(t*12);
+ } else if(MODE==='lottie'||MODE==='saarim'||MODE==='khazzie'){
+  const NATEY={skin:'#6b4423',hair:'short',hairC:'#0e0e0e',top:A.MILO.top,top2:A.MILO.top2,pants:'#1f1f29',hoodie:A.MILO.hoodie,inner:A.MILO.inner};
+  const LOT={skin:'#f3d2b8',hair:'long',hairC:'#b5532a',top:'#f4f4f4',top2:'#dcdcdc',pants:'#2b2b38',hoodie:false,inner:'#fff',lashes:true,earrings:true};
+  const SAR={skin:'#b07a4f',hair:'short',hairC:'#121212',top:'#5a6b7d',top2:'#46566a',pants:'#22222b',hoodie:true,inner:'#ddd'};
+  const KHA={skin:'#5a3a22',hair:'short',hairC:'#0c0c0c',top:'#1b1b20',top2:'#111115',pants:'#151519',hoodie:true,inner:'#333'};
+  if(MODE==='lottie'){
+   const lk=backOut(clamp((t-T0(.05))/.6)),nk=backOut(clamp((t-T0(4.34))/.6)),yel=t>T0(2.71);
+   const L2=yel?{...LOT,top:A.MILO.top,top2:A.MILO.top2,hoodie:A.MILO.hoodie,inner:A.MILO.inner}:LOT;
+   const hp=[T0(2.71),T0(7.71)];
+   w+=actor({...A.MILO,legs:true,x:nk>0?540:360,y:1730+hop(t,hp,80),s:.4,expr:t<T0(1.1)?'shock':t<T0(3.4)?'laugh':t<T0(3.9)?'neutral':t<T0(6.3)?'talk':'laugh',still:false,armUp:t>T0(7.71)},t,'0',{bub:.7});
+   w+=actor({...L2,legs:true,x:1250-lk*(nk>0?420:530),y:1730+hop(t,hp,70),s:.4,flip:true,walk:lk<.97,expr:t<T0(2.7)?'smile':'laugh',still:lk>=.97,armUp:t>T0(7.71)},t,'@lottiebarnstaple',{bub:.55,by:-110});
+   if(nk>0)w+=actor({...NATEY,legs:true,x:-200+nk*390,y:1730+hop(t,hp,70),s:.4,walk:nk<.97,expr:'laugh',still:nk>=.97,armUp:t>T0(7.71)},t,'@_luhnate45baby',{bub:.55});
+   if(t<T0(1.1))slam('SISTER?!',t,T0(.34),T0(1.1),620,190,'#ff7fa8',-5);
+   if(yel&&t<T0(3.4)){const p=clamp((t-T0(2.71))/.5);w+=`<text x="540" y="${500-p*30}" font-family="A" font-size="72" text-anchor="middle" fill="#f6c744" stroke="#141019" stroke-width="7" paint-order="stroke fill">MATCHING FITS</text>`;}
+   w+=A.confetti(t,T0(2.75),540,700,36);w+=A.confetti(t,T0(7.75),540,700,50);
+   if(t>T0(6.36)){const n=t<T0(6.9)?1:t<T0(7.4)?2:3;w+=pill('FAMILY: '+n,620,t,T0(6.36),'#3dffa0',84,520);}
+   w+=pill('EPISODE 6 · TONIGHT',400,t,T0(7.95),'#f6c744',72,760);
+  } else if(MODE==='saarim'){
+   const sk=backOut(clamp((t-T0(.05))/.6));const dk=clamp((t-T0(5.1))/.5);
+   if(dk>0){const dx=760,dy=1720,a=dk;BKG+=`<g opacity="${a}"><rect x="${dx-170}" y="${dy-620}" width="340" height="620" rx="10" fill="#1a1f2b" stroke="#4cc3f0" stroke-width="10"/><rect x="${dx-120}" y="${dy-560}" width="240" height="70" rx="8" fill="#ff2a3a"/><text x="${dx}" y="${dy-512}" font-family="A" font-size="40" text-anchor="middle" fill="#fff">SERVER ROOM</text><circle cx="${dx+120}" cy="${dy-300}" r="12" fill="#f6c744"/></g>`;}
+   w+=actor({...A.MILO,legs:true,x:300,y:1730+hop(t,[T0(2.24)],80),s:.42,expr:t<T0(2.7)?'talk':t<T0(6.1)?'talk':'shock',still:false,armUp:t>T0(2.24)&&t<T0(2.9)},t,'0',{bub:.7});
+   w+=actor({...SAR,legs:true,x:1250-sk*490,y:1730+hop(t,[T0(2.24)],80),s:.42,flip:true,walk:sk<.97,expr:t<T0(6.1)?'smile':'shock',still:sk>=.97,armUp:t>T0(2.24)&&t<T0(2.9)},t,'SAARIM',{bub:.6,by:-60});
+   w+=pill('✓ YOU\'RE IN',620,t,T0(2.24),'#3dffa0',80,560).replace(/<g /,`<g opacity="${t<T0(2.73)?1:0}" `);
+   w+=A.confetti(t,T0(2.28),540,700,36);
+   w+=pill('EPISODE 6 · TONIGHT',620,t,T0(2.73),'#f6c744',72,760).replace(/<g /,`<g opacity="${t<T0(6.1)?1:0}" `);
+   if(t>T0(6.1)){tint=Math.min(.45,(t-T0(6.1))*1.4);}
+   if(t>T0(6.45))slam("DON'T BLINK 👀",t,T0(6.45),SDUR+1,620,130,'#ff2a3a',-4);
+   if(t>T0(7.1))w+=pill('EPISODE 6 · TONIGHT',400,t,T0(7.1),'#f6c744',72,760);
+  } else {
+   const kk=backOut(clamp((t-T0(.05))/.5));const stare=t>T0(1.1)&&t<T0(2.2);
+   w+=actor({...A.MILO,legs:true,x:330,y:1730+hop(t,[T0(.02)],80),s:.42,expr:t<T0(1.1)?'laugh':stare?'neutral':t<T0(6.1)?'angry':'talk',still:stare,armUp:t<T0(1.0)},t,'0',{bub:.7});
+   w+=actor({...KHA,legs:true,x:1250-kk*490,y:1730,s:.42,flip:true,walk:kk<.97,expr:t<T0(4.6)?'smug':'laugh',still:kk>=.97,armUp:t<T0(1.0)},t,'@khazzie5',{bub:.6});
+   if(t<T0(1.15))slam('YO!',t,T0(.02),T0(1.15),620,260,'#f6c744',-6);
+   if(stare){const n=1+Math.floor((t-T0(1.1))*4)%3;w+=`<text x="150" y="1230" font-family="A" font-size="130" text-anchor="middle" fill="#fff" stroke="#141019" stroke-width="8" paint-order="stroke fill">${'.'.repeat(n)}</text>`;}
+   if(t>T0(4.0)&&t<T0(5.3)){w+=A.eraser(330+Math.sin(t*20)*30,1730-1520*.42-60,.6,-12+Math.sin(t*40)*6);slam('ERASED',t,T0(4.13),T0(5.3),620,190,'#ff2a3a',-4);}
+   w+=pill('FOLLOW @milozero_',620,t,T0(6.13),'#3dffa0',72,720);
+   if(t>T0(6.9)){tint=Math.min(.3,(t-T0(6.9))*1.0);}
+   w+=pill('EPISODE 6 · TONIGHT',400,t,T0(7.6),'#f6c744',72,760);
+  }
  } else if(MODE==='nate'){
   const NATE={skin:'#6b4423',hair:'short',hairC:'#0e0e0e',top:'#3b6fd8',top2:'#2c56b0',pants:'#1f1f29',hoodie:true,inner:'#fff'};
   const twin=t>T0(4.94);const nk=backOut(clamp((t-T0(.1))/.6));
