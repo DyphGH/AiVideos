@@ -1,0 +1,35 @@
+2 FATOS (BR) — Por que o pé "dorme" e fica formigando (11/12/2026)  (~20 s)
+Texto no topo desde o frame 0: "POR QUE O PÉ DORME? 🦶😴"
+
+VOZ DO GABRIEL (gancho → nervos esmagados → mito do sangue → formigamento → nome chique; acaba com pergunta)
+[excited] Seu pé já DORMIU e ficou formigando? Ele não dormiu de verdade!
+[curious] Quando você senta em cima dele, você ESMAGA os nervos… os fiozinhos que levam as mensagens do pé pro cérebro!
+[amazed] Aí o cérebro fica sem notícias do pé! E não é falta de sangue, viu?
+[mischievously] Quando você se mexe, os nervos acordam todos de uma vez… e vem aquele formigamento de agulhinhas!
+[curious] O nome chique disso é parestesia! Já dormiu o pé ou o braço? Comenta!
+
+FONTES
+- O pé "dorme" porque os nervos que ligam o pé ao cérebro ficam apertados ("squished"); NÃO é falta de circulação de sangue ("that's not right"); o nome técnico é parestesia ("pins and needles"); ao mexer, a pressão sai, os nervos "acordam" e dá o formigamento, que dura poucos minutos e não faz mal. — The Conversation (académicos, série Curious Kids): https://theconversation.com/what-happens-when-your-foot-falls-asleep-164655
+- Os nervos levam mensagens entre o corpo e o cérebro; sentar em cima do pé comprime os nervos; ao mudar de posição voltam a comunicar; braços e mãos também "dormem". — Wonderopolis (National Center for Families Learning): https://wonderopolis.org/wonder/Why-Does-My-Foot-Fall-Asleep
+- Cortado: "o cérebro fica sem notícias" é a simplificação de "os nervos deixam de comunicar" (Wonderopolis) — ok. Não usei números nem dicas médicas sem fonte.
+
+NOTAS DE MONTAGEM
+- Frame 0: menino sentado em cima do pé a jogar videogame; levanta-se e o pé está "a dormir" com touca de dormir e Zzz 😴; texto no topo fixo.
+- "ESMAGA os nervos": corte da perna com fiozinhos amarelos do pé até ao cérebro; o rabo do menino carrega e os fios ficam espremidos; mensagens (envelopes ✉️) param a meio.
+- "sem notícias do pé": cérebro com cara confusa e um ecrã "SEM SINAL 📵"; "não é falta de sangue": gota de sangue vermelha a passar a dizer "eu tô passando!" com ✋, e um ❌ em "FALTA DE SANGUE".
+- "acordam todos de uma vez": fios acendem em sequência, chuva de agulhinhas/estrelinhas ✨ no pé, menino a pular numa perna só (engraçado).
+- Fim: palavra "PARESTESIA" grande a aparecer letra a letra; botões 🦶 PÉ / 💪 BRAÇO. Legendas sincronizadas com align3.py, zona segura (y≈1450).
+
+LEGENDA
+Seu pé já DORMIU? 🦶😴
+Sentar em cima dele ESMAGA os nervos que levam as mensagens pro cérebro… e o cérebro fica sem notícias do pé! 🤯
+E não é falta de sangue! Quando você se mexe, os nervos acordam e vem o formigamento ✨
+O nome chique: PARESTESIA 🤓
+Já dormiu o pé ou o braço? Comenta 👇 e manda pra quem senta em cima do pé!
+#curiosidades #fatos #corpohumano #pedormente #2fatos
+
+TÍTULO YOUTUBE
+Por que o PÉ DORME e formiga? 🦶😴 #shorts
+
+COMENTÁRIO PARA FIXAR
+Pé 🦶 ou braço 💪? Qual já dormiu em você? Comenta 👇

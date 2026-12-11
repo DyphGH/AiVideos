@@ -1,0 +1,55 @@
+{
+ "fps": 30,
+ "attempts": [
+  {
+   "level": 1,
+   "speed": 0.4,
+   "start": 0,
+   "release": 19,
+   "impact": 46,
+   "hold": 31,
+   "rw": 8,
+   "obj": "spaghetti",
+   "word": "COCOA",
+   "end": 85
+  },
+  {
+   "level": 2,
+   "speed": 0.6,
+   "start": 85,
+   "release": 104,
+   "impact": 122,
+   "hold": 31,
+   "rw": 8,
+   "obj": "mac",
+   "word": "GUMMY",
+   "end": 161
+  },
+  {
+   "level": 3,
+   "speed": 0.8,
+   "start": 161,
+   "release": 182,
+   "impact": 195,
+   "hold": 31,
+   "rw": 8,
+   "obj": "penne",
+   "word": "BANANA",
+   "end": 234
+  },
+  {
+   "level": 4,
+   "speed": 1.0,
+   "start": 234,
+   "release": 251,
+   "impact": 262,
+   "hold": 30,
+   "rw": 8,
+   "obj": "sundae",
+   "word": "CREAM",
+   "end": 300
+  }
+ ],
+ "total": 300,
+ "offset": 266
+}

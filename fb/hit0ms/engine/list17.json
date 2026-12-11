@@ -1,0 +1,7 @@
+[
+ {"n":"60-legs-dogs-spider-reindeer","mode":"legs3","t1":"HOW MANY LEGS?","t2":"COUNT CAREFULLY... MOST PEOPLE MISS SOME","acc":"#63e6be","bg1":"#03201a","bg2":"#0c6b56","panel":"#f0fffa","ink":"#03241c","ans":27,
+  "items":[["dog",200,430,0.78],["spider",540,380,0.8],["dog",880,430,0.78],["chicken",200,815,0.86],["stool",440,800,0.9],["reindeer",680,800,0.74],["elf",905,815,1.15]],
+  "bd":["DOGS 2×4 + SPIDER 8 + CHICKEN 2","+ STOOL 3 + REINDEER 4 + ELF 2  →  8+8+2+3+4+2 = 27"]},
+ {"n":"61-spot-the-r","mode":"grid","icon":"letter","font":"60px Anton","char":"P","odd":"R","ink":"#1a0a2e","t1":"SPOT THE R AMONG THE P'S","t2":"ONLY 1 IN 10 FIND IT IN 10 SECONDS","acc":"#da77f2","bg1":"#16052a","bg2":"#5a1a8a","panel":"#fbf2ff","lab":"#7a4a9a","cols":10,"rows":12,"or":7,"oc":9,"sc":1},
+ {"n":"62-squares-12x12","mode":"sq","t1":"HOW MANY SQUARES?","t2":"HINT: IT'S NOT 144","acc":"#ffc078","bg1":"#2a1200","bg2":"#8a4a0e","panel":"#fff8f0","ink":"#2e1404","x0":225,"y0":230,"size":630,"n4":12,"ans":650}
+]
