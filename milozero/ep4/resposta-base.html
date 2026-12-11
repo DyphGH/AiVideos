@@ -233,7 +233,7 @@ window.renderAt=function(t){
  }
  if(FAN){
   // fã genérico (silhueta neutra) com balão vazio para escreveres o @ por cima no Instagram
-  const F={skin:'#c68642',hair:'short',hairC:'#2a2a33',top:'#4cc3f0',top2:'#2f9fcc',pants:'#2b2b38',hoodie:true,inner:'#fff'};
+  const F=P.get('g')==='1'?{skin:'#e8b58f',hair:'long',hairC:'#4a2a1a',top:'#c58bff',top2:'#a66ee6',pants:'#2b2b38',hoodie:true,inner:'#fff',lashes:true,earrings:true}:{skin:'#c68642',hair:'short',hairC:'#2a2a33',top:'#4cc3f0',top2:'#2f9fcc',pants:'#2b2b38',hoodie:true,inner:'#fff'};
   const fx=760,fy=1720+hop(t,hops.map(x=>x+.5),40,.3);
   w+=actor({...F,legs:true,x:fx,y:fy,s:.4,flip:true,expr:(ph>2.6&&ph<3.8)?'laugh':'smile',still:false},t,null,{});
   const by=fy-1520*.4+150*.4;

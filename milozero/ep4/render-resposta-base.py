@@ -10,7 +10,7 @@ tmp=tempfile.mkdtemp()
 with sync_playwright() as p:
   b=p.chromium.launch(args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
   pg=b.new_page(viewport={'width':1080,'height':1920},device_scale_factor=scale);pg.on('pageerror',lambda e:print('ERR',e))
-  pg.goto(f'http://127.0.0.1:{srv.server_port}/resposta-base.html?d='+os.environ.get('SDUR','30')+'&fan='+os.environ.get('FAN','0')+'&mode='+os.environ.get('MODE','')+f'&f={foll}');pg.wait_for_function('window.ready===true',timeout=60000)
+  pg.goto(f'http://127.0.0.1:{srv.server_port}/resposta-base.html?d='+os.environ.get('SDUR','30')+'&fan='+os.environ.get('FAN','0')+'&mode='+os.environ.get('MODE','')+'&g='+os.environ.get('G','0')+f'&f={foll}');pg.wait_for_function('window.ready===true',timeout=60000)
   dur=pg.evaluate('window.DUR');n=int(dur*fps)
   for i in range(n):
     pg.evaluate(f'renderAt({i/fps})');pg.screenshot(path=f'{tmp}/f{i:05d}.jpg',type='jpeg',quality=92)
