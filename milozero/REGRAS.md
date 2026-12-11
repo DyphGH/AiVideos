@@ -145,3 +145,6 @@ cd remotion && sh build-art.sh
 npx remotion render src/index.ts MiloEp3 out/milo-ep3.mp4
 ```
 Os MP4 finais só vão para o repositório quando o Daniel pedir.
+
+## Movimento das personagens (11/12)
+- Usar o `actor()` com movimento do `milozero/ep7/ep/ep7.html`: entrada a andar em cada cena, respiração/balanço, o Milo salta e levanta o braço nas palavras de ênfase e anda de um lado para o outro, quem está com medo treme, saltos nas viragens, a Jade a falhar como um glitch. Nunca personagens paradas.

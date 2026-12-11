@@ -117,7 +117,26 @@ function sparks(x,y,t,t0,n=12,col='#fff6c0'){const d=t-t0;if(d<0||d>.45)return '
 function speedLines(t,amt){if(amt<=0)return '';let g='';for(let i=0;i<26;i++){const a=i/26*Math.PI*2+rnd(i)*.2,r0=520+rnd(i+4)*200;g+=`<line x1="${540+Math.cos(a)*r0}" y1="${960+Math.sin(a)*r0*1.6}" x2="${540+Math.cos(a)*1400}" y2="${960+Math.sin(a)*2200}" stroke="#fff" stroke-width="${4+rnd(i+9)*8}" opacity="${amt*.5}"/>`;}return g;}
 
 // personagem com sombra, reflexo, luz e balão de seguidores (sempre corpo inteiro)
-function actor(o,t,label,{gold=false,filter='lit',gray=false,dim=false,bub=1,by=0}={}){
+
+// ===== movimento extra das personagens (entradas, respiração, gestos na ênfase, tremer, inclinar) =====
+const SCN=[0,4.6,8,12.5,16];
+function actor(o,t,label,opts={}){
+ o={...o};const isMilo=o.skin===A.MILO.skin&&o.hair!=='long',isNoah=o.skin==='#d9a37a',isJade=o.skin===A.JADE.skin&&o.top===A.JADE.top;
+ const s0=SCN.filter(x=>x<=t).pop()||0,since=t-s0,ph=o.x*.013;
+ // entrada a andar no início de cada cena (menos a primeira)
+ if(s0>0&&since<.55){const k=ease(clamp(since/.55));const dir=o.x<540?-1:1;o.x+=dir*(1-k)*420;o.walk=true;o.still=false;}
+ // respiração / balanço
+ o.y+=Math.sin(t*3.1+ph)*7;let rot=Math.sin(t*1.6+ph)*2.2;
+ if(isMilo){let up=false,h=0;for(const te of EMPH){const d=t-te;if(d>0&&d<.32)h+=50*Math.sin(d/.32*Math.PI);if(d>-.05&&d<.55)up=true;}o.y-=h;if(up)o.armUp=true;o.still=false;rot+=Math.sin(t*5.3)*2.5;
+  const dx=Math.sin(t*1.1)*22;o.x+=dx;}
+ if(isNoah){if(o.expr==='shock'||o.expr==='sad'){o.x+=Math.sin(t*47)*3.5;}
+  for(const te of [1.28,11.84,15.14]){const d=t-te;if(d>0&&d<.4)o.y-=(te===15.14?90:35)*Math.sin(d/.4*Math.PI);}
+  if(t>15.14&&t<16)o.armUp=true;rot+=o.expr==='sad'?-3:0;}
+ if(isJade){if(Math.sin(t*23)>.86)o.x+=18*Math.sign(Math.sin(t*7));rot=0;}
+ const out=actor0(o,t,label,opts);
+ return `<g transform="rotate(${rot.toFixed(2)} ${o.x} ${o.y})">${out}</g>`;
+}
+function actor0(o,t,label,{gold=false,filter='lit',gray=false,dim=false,bub=1,by=0}={}){
  const Pp=A.person(o,t);let w='';
  w+=`<g filter="url(#sil)" opacity=".5" transform="translate(${o.x} ${o.y}) scale(1 .2) skewX(${o.flip?35:-35}) translate(${-o.x} ${-o.y})">${Pp}</g>`;
  w+=`<g mask="url(#rm)"><g filter="url(#refl)" transform="translate(0 ${2*o.y}) scale(1 -1)">${Pp}</g></g>`;
