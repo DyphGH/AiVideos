@@ -1,0 +1,140 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(anton-latin-400-normal.woff2)}@font-face{font-family:Inter;font-weight:800;src:url(inter-latin-800-normal.woff2)}@font-face{font-family:Inter;font-weight:900;src:url(inter-latin-900-normal.woff2)}
+html,body{margin:0;background:#000}canvas{display:block}</style></head><body><canvas id="cv" width="1080" height="1350"></canvas>
+<script>
+// fb8 (13/12/2026): novos formatos FB pedidos pelo Daniel (inspirados em "Qual peça se encaixa?", "Um objeto com 4 letras", "Quantos rostos tem aqui?").
+//  mode "fit":    objeto (spoon | pan | bat) com um buraco em forma de peça de puzzle + 15 peças numeradas; só UMA encaixa.
+//                 P: obj, hole:[t,r,b,l] (cada lado -1 buraco / 1 saliência), pieces: 15 arrays [t,r,b,l] (uma igual a hole), wood cores opcionais.
+//                 window.check = {match:[índices 1-based das peças iguais ao buraco], unique:bool}
+//  mode "letters": "AN OBJECT WITH / 4 LETTERS" + caixas vazias (P.show = letras visíveis, '' = vazia) + boneco a pensar. Resposta: P.ans (palavra).
+//  mode "hidden": campo de bolachas com pepitas; P.faces bolachas escondem uma cara (2 olhos + sorriso de pepitas). window.check={faces:n, cookies:n}
+// Geral: P.t1, P.t2, P.acc, P.bg1, P.bg2, P.panel, P.ink, P.seed, P.answer (versão resposta).
+const cv=document.getElementById('cv'),c=cv.getContext('2d');
+const P=JSON.parse(decodeURIComponent(location.hash.slice(1)));
+let SEED=P.seed||7;const rnd=()=>{SEED=(SEED*16807)%2147483647;return (SEED-1)/2147483646;};
+function lin(x0,y0,x1,y1,st){const g=c.createLinearGradient(x0,y0,x1,y1);st.forEach(([o,k])=>g.addColorStop(o,k));return g;}
+function fs(f,lw,s='#14202e'){c.fillStyle=f;c.fill();if(lw){c.lineWidth=lw;c.strokeStyle=s;c.stroke();}}
+function fit(txt,font,size,maxw){c.font=font.replace('$',size);while(c.measureText(txt).width>maxw&&size>20){size-=2;c.font=font.replace('$',size);}}
+function bg(){c.fillStyle=lin(0,0,0,1350,[[0,P.bg1],[1,P.bg2]]);c.fillRect(0,0,1080,1350);c.save();c.globalAlpha=.06;c.fillStyle='#fff';for(let y=0;y<1350;y+=28)for(let x=(y/28%2)*14;x<1080;x+=28){c.beginPath();c.arc(x,y,2,0,7);c.fill();}c.restore();}
+function pill(x,y,txt,font,col='#ff3b3b'){c.save();c.font=font;const w=c.measureText(txt).width+44;x=Math.max(70+w/2,Math.min(1010-w/2,x));c.beginPath();c.roundRect(x-w/2,y-32,w,64,32);c.shadowColor='rgba(0,0,0,.35)';c.shadowBlur=14;fs(col,4,'#fff');c.shadowBlur=0;c.fillStyle='#fff';c.textAlign='center';c.textBaseline='middle';c.fillText(txt,x,y+2);c.restore();}
+const px=60,py=200,pw=960,ph=930;
+
+// ---------- jigsaw piece path ----------
+// lados por ordem top,right,bottom,left; 1 = saliência para fora, -1 = encaixe para dentro, 0 = liso
+function edge(x0,y0,x1,y1,t){const L=Math.hypot(x1-x0,y1-y0),dx=(x1-x0)/L,dy=(y1-y0)/L,nx=dy,ny=-dx,h=t*0.30*L;
+  const p=(u,v)=>[x0+dx*L*u+nx*v,y0+dy*L*u+ny*v];
+  if(!t){c.lineTo(x1,y1);return;}
+  c.lineTo(...p(.36,0));c.bezierCurveTo(...p(.44,.30*h),...p(.26,.95*h),...p(.5,h));c.bezierCurveTo(...p(.74,.95*h),...p(.56,.30*h),...p(.64,0));c.lineTo(x1,y1);}
+function piece(cx,cy,s,sd){const a=s/2;c.beginPath();c.moveTo(cx-a,cy-a);edge(cx-a,cy-a,cx+a,cy-a,sd[0]);edge(cx+a,cy-a,cx+a,cy+a,sd[1]);edge(cx+a,cy+a,cx-a,cy+a,sd[2]);edge(cx-a,cy+a,cx-a,cy-a,sd[3]);c.closePath();}
+const W1=P.wood1||'#f7a73a',W2=P.wood2||'#e8892a',WK=P.woodK||'#7a3c0c';
+function woodFill(x0,y0,x1,y1){const g=lin(x0,y0,x1,y1,[[0,W1],[1,W2]]);c.fillStyle=g;c.fill();}
+function grain(x0,y0,w,h,vertical){c.save();c.clip();c.strokeStyle='rgba(122,60,12,.35)';c.lineWidth=3;
+  for(let i=0;i<7;i++){c.beginPath();if(vertical){const x=x0+w*(i+.5)/7+ (rnd()-.5)*8;c.moveTo(x,y0);c.bezierCurveTo(x+12,y0+h*.3,x-12,y0+h*.6,x+6,y0+h);}else{const y=y0+h*(i+.5)/7;c.moveTo(x0,y);c.bezierCurveTo(x0+w*.3,y+10,x0+w*.6,y-10,x0+w,y+5);}c.stroke();}c.restore();}
+function drawPiece(cx,cy,s,sd){piece(cx,cy,s,sd);woodFill(cx-s,cy-s,cx+s,cy+s);piece(cx,cy,s,sd);grain(cx-s,cy-s,2*s,2*s,false);piece(cx,cy,s,sd);c.lineWidth=6;c.strokeStyle=WK;c.lineJoin='round';c.stroke();}
+
+// objetos com buraco: devolvem o centro do buraco
+function spoon(){const cx=205;c.save();c.lineJoin='round';
+  // cabo
+  c.beginPath();c.moveTo(cx-40,520);c.bezierCurveTo(cx-52,700,cx-98,900,cx-92,1060);c.quadraticCurveTo(cx-90,1112,cx-40,1112);c.lineTo(cx+40,1112);c.quadraticCurveTo(cx+90,1112,cx+92,1060);c.bezierCurveTo(cx+98,900,cx+52,700,cx+40,520);c.closePath();
+  woodFill(cx-100,500,cx+100,1112);c.lineWidth=7;c.strokeStyle=WK;c.stroke();
+  c.beginPath();c.ellipse(cx,1066,16,24,0,0,7);fs('#fff',6,WK);
+  // concha
+  c.beginPath();c.ellipse(cx,375,128,175,0,0,7);woodFill(cx-130,200,cx+130,560);c.beginPath();c.ellipse(cx,375,128,175,0,0,7);c.lineWidth=7;c.strokeStyle=WK;c.stroke();
+  c.beginPath();c.ellipse(cx+4,362,92,138,0,0,7);c.fillStyle=lin(cx-90,230,cx+90,500,[[0,W2],[1,'#c96d1c']]);c.fill();c.lineWidth=6;c.strokeStyle=WK;c.stroke();
+  c.beginPath();c.ellipse(cx+4,362,92,138,0,0,7);grain(cx-90,224,180,276,true);
+  c.restore();return [cx,800,92];}
+function pan(){const cx=205;c.save();c.lineJoin='round';
+  c.beginPath();c.moveTo(cx-72,560);c.lineTo(cx-78,1060);c.quadraticCurveTo(cx-78,1110,cx-20,1110);c.lineTo(cx+20,1110);c.quadraticCurveTo(cx+78,1110,cx+78,1060);c.lineTo(cx+72,560);c.closePath();
+  woodFill(cx-78,560,cx+78,1110);c.lineWidth=7;c.strokeStyle=WK;c.stroke();c.beginPath();c.ellipse(cx,1066,14,20,0,0,7);fs('#fff',6,WK);
+  c.beginPath();c.rect(cx-30,500,60,70);fs('#8a96a6',6,'#2a3340');
+  c.beginPath();c.arc(cx,350,150,0,7);fs(lin(cx-150,200,cx+150,500,[[0,'#5b6676'],[1,'#2a3340']]),7,'#141a22');
+  c.beginPath();c.arc(cx,350,118,0,7);fs(lin(cx-118,232,cx+118,468,[[0,'#3a4452'],[1,'#1c232c']]),0);
+  c.save();c.globalAlpha=.35;c.beginPath();c.ellipse(cx-50,300,50,24,-.6,0,7);c.fillStyle='#fff';c.fill();c.restore();
+  c.restore();return [cx,800,74];}
+
+function hole(hx,hy,s,sd){piece(hx,hy,s,sd);c.fillStyle=P.panel;c.fill();piece(hx,hy,s,sd);c.setLineDash([]);c.lineWidth=7;c.strokeStyle=WK;c.lineJoin='round';c.stroke();
+  piece(hx,hy,s,sd);c.save();c.clip();c.fillStyle='rgba(0,0,0,.08)';c.fillRect(hx-s,hy-s,2*s,10+s*.15);c.restore();}
+
+function badge(x,y,n){c.save();c.beginPath();c.arc(x,y,31,0,7);fs('#e8262b',5,'#fff');c.font='34px Anton';c.fillStyle='#fff';c.textAlign='center';c.textBaseline='middle';c.fillText(String(n).padStart(2,'0'),x,y+2);c.restore();}
+
+// ---------- boneco a pensar (para "letters") ----------
+function thinker(x,y,s){c.save();c.translate(x,y);c.scale(s,s);c.lineJoin='round';c.lineCap='round';const K='#2b1a10';
+  c.beginPath();c.moveTo(-120,190);c.quadraticCurveTo(-118,95,0,92);c.quadraticCurveTo(118,95,120,190);c.closePath();fs('#5b8fd8',6,K);
+  c.beginPath();c.rect(-26,58,52,42);fs('#f6c9a0',6,K);
+  c.beginPath();c.ellipse(0,0,78,88,0,0,7);fs('#f6c9a0',6,K);
+  c.beginPath();c.moveTo(-82,-10);c.bezierCurveTo(-92,-110,60,-128,84,-30);c.bezierCurveTo(60,-60,10,-50,-20,-70);c.bezierCurveTo(-30,-40,-60,-40,-82,-10);c.closePath();fs('#3a2414',6,K);
+  c.beginPath();c.arc(-28,2,7,0,7);c.arc(28,2,7,0,7);c.fillStyle=K;c.fill();
+  c.lineWidth=6;c.strokeStyle=K;c.beginPath();c.moveTo(-44,-22);c.lineTo(-14,-30);c.stroke();c.beginPath();c.moveTo(14,-24);c.lineTo(44,-20);c.stroke();
+  c.beginPath();c.moveTo(-14,44);c.quadraticCurveTo(4,36,20,46);c.stroke();
+  // mão no queixo
+  c.beginPath();c.moveTo(-70,190);c.quadraticCurveTo(-60,120,-20,96);c.lineTo(10,70);c.quadraticCurveTo(30,58,36,74);c.quadraticCurveTo(30,96,10,106);c.quadraticCurveTo(-10,140,-20,190);c.closePath();fs('#f6c9a0',6,K);
+  c.font='70px Anton';c.fillStyle='#4a7fd0';c.textAlign='center';c.fillText('?',-130,-40);c.fillText('?',130,-60);
+  c.restore();}
+
+// ---------- bolachas ----------
+function cookie(x,y,r,rot,face){c.save();c.translate(x,y);c.rotate(rot);
+  c.beginPath();for(let i=0;i<=24;i++){const a=i/24*Math.PI*2,rr=r*(1+((i*37)%7-3)*.012);c.lineTo(Math.cos(a)*rr,Math.sin(a)*rr);}c.closePath();
+  const g=c.createRadialGradient(-r*.3,-r*.3,r*.1,0,0,r);g.addColorStop(0,'#f2c27a');g.addColorStop(1,'#c98a3e');c.fillStyle=g;c.fill();c.lineWidth=4;c.strokeStyle='#7a4a18';c.stroke();
+  const chip=(u,v,k=1)=>{c.beginPath();c.ellipse(u*r,v*r,r*.11*k,r*.095*k,u*3,0,7);c.fillStyle='#4a2810';c.fill();};
+  if(face){chip(-.32,-.25,1.15);chip(.32,-.25,1.15);for(let i=0;i<5;i++){const a=Math.PI*(.18+.64*i/4);chip(Math.cos(a)*.48,Math.sin(a)*.48*.9+.04,.95);}}
+  else{const n=4+Math.floor(rnd()*3);const pts=[];let tries=0;while(pts.length<n&&tries<200){tries++;const a=rnd()*7,d=Math.sqrt(rnd())*.66,u=Math.cos(a)*d,v=Math.sin(a)*d;if(pts.every(([p,q])=>Math.hypot(p-u,q-v)>.34))pts.push([u,v]);}pts.forEach(([u,v])=>chip(u,v,.9+rnd()*.3));}
+  c.restore();}
+
+(async()=>{await document.fonts.load('70px Anton');await document.fonts.load('800 38px Inter');await document.fonts.load('900 38px Inter');
+bg();c.textAlign='center';c.textBaseline='middle';
+fit(P.t1,'$px Anton',72,990);c.fillStyle='#fff';c.fillText(P.t1,540,92);
+fit(P.t2,'800 $px Inter',38,980);c.fillStyle=P.acc;c.fillText(P.t2,540,156);
+c.beginPath();c.roundRect(px,py,pw,ph,36);fs(P.panel,5,'rgba(255,255,255,.25)');
+
+if(P.mode==='fit'){const O={spoon,pan};
+  if(!P.hole)P.hole=[0,0,0,0].map(()=>rnd()<.5?-1:1);
+  if(!P.pieces){const k=a=>a.join(','),H=k(P.hole),seen=new Set([H]),L=[];
+    // 6 quase-iguais (1 lado diferente) + o resto ao calhas, todos diferentes
+    for(let j=0;j<4&&L.length<6;j++)for(const v of [-1,0,1]){const a=P.hole.slice();if(a[j]===v)continue;a[j]=v;if(!seen.has(k(a))&&L.length<6&&rnd()<.6){seen.add(k(a));L.push(a);}}
+    while(L.length<14){const a=[0,0,0,0].map(()=>[-1,0,1][Math.floor(rnd()*3)]);if(!seen.has(k(a))){seen.add(k(a));L.push(a);}}
+    L.sort(()=>rnd()-.5);const at=(P.at||1+Math.floor(rnd()*15))-1;L.splice(at,0,P.hole.slice());P.pieces=L;}const [hx,hy,s]=O[P.obj||'spoon']();hole(hx,hy,s,P.hole);
+  const key=a=>a.join(',');const match=P.pieces.map((p,i)=>key(p)===key(P.hole)?i+1:0).filter(Boolean);
+  const keys=P.pieces.map(key);window.check={match,unique:new Set(keys).size===keys.length&&match.length===1,n:P.pieces.length};
+  const S=s,X=[480,690,900]; // peças do mesmo tamanho do buraco
+  // 15 peças: 3 colunas × 5 linhas (as últimas linhas mais juntas para caber)
+  const YY=[290,455,620,785,950];
+  P.pieces.forEach((sd,i)=>{const x=X[i%3],y=YY[Math.floor(i/3)]+40;drawPiece(x,y,S,sd);badge(x-S/2-34,y-S/2-26,i+1);
+    if(P.answer&&match[0]===i+1){c.save();c.beginPath();c.arc(x,y,S*1.02,0,7);c.lineWidth=10;c.strokeStyle='#ff3b3b';c.shadowColor='#ff3b3b';c.shadowBlur=20;c.stroke();c.restore();}});
+  if(P.answer){const i=match[0]-1;pill(690,1098,`ANSWER: PIECE ${String(match[0]).padStart(2,'0')}`,'64px Anton');
+    // peça certa desenhada dentro do buraco
+    drawPiece(hx,hy,s,P.hole);}
+}
+
+if(P.mode==='letters'){const n=P.show.length;
+  fit(P.q1,'900 $px Inter',92,860);c.fillStyle=P.ink;c.fillText(P.q1,540,330);
+  fit(P.q2,'900 $px Inter',104,860);c.fillStyle='#e8262b';c.fillText(P.q2,540,450);
+  const bw=Math.min(150,Math.floor(820/n)),x0=540-bw*n/2,y0=560;
+  for(let i=0;i<n;i++){c.beginPath();c.rect(x0+bw*i,y0,bw,bw*1.25);fs('#fff',9,'#111');
+    const L=P.answer?P.ans[i]:P.show[i];if(L){c.font=`${Math.round(bw*.8)}px Anton`;c.fillStyle=(P.answer&&!P.show[i])?'#e8262b':'#111';c.fillText(L,x0+bw*(i+.5),y0+bw*.66);}}
+  window.check={boxes:n,ans:P.ans,consistent:P.ans.length===n&&P.show.every((ch,i)=>!ch||ch===P.ans[i])};
+  if(P.answer)pill(540,y0+bw*1.25+70,`ANSWER: ${P.ans}`,'64px Anton');
+  thinker(540,P.answer?960:910,P.answer?.85:1.0);
+}
+
+if(P.mode==='hidden'){const R=P.r||58;const cells=[];
+  c.save();c.beginPath();c.roundRect(px+6,py+6,pw-12,ph-12,32);c.clip();
+  const cols=Math.floor(pw/(R*1.62)),rows=Math.floor(ph/(R*1.62)),cw=pw/cols,ch=ph/rows;
+  for(let r=0;r<rows;r++)for(let q=0;q<cols;q++)cells.push([px+cw*(q+.5)+(rnd()-.5)*cw*.28,py+ch*(r+.5)+(rnd()-.5)*ch*.28]);
+  // escolher as caras longe umas das outras e longe das bordas
+  const idx=[...cells.keys()].filter(i=>{const [x,y]=cells[i];return x>px+R&&x<px+pw-R&&y>py+R&&y<py+ph-R;});
+  const faces=[];while(faces.length<P.faces){const i=idx[Math.floor(rnd()*idx.length)];if(faces.every(j=>Math.hypot(cells[i][0]-cells[j][0],cells[i][1]-cells[j][1])>R*3.2))faces.push(i);}
+  const order=[...cells.keys()].sort(()=>rnd()-.5).sort((a,b)=>faces.includes(a)-faces.includes(b)); // caras por cima: nunca ficam tapadas
+  order.forEach(i=>cookie(cells[i][0],cells[i][1],R*(1+(rnd()-.5)*.1),faces.includes(i)?(rnd()-.5)*(P.tilt||1.6):rnd()*7,faces.includes(i)));
+  c.restore();
+  window.check={faces:faces.length,cookies:cells.length};
+  if(P.answer){faces.forEach((i,k)=>{const [x,y]=cells[i];c.save();c.beginPath();c.arc(x,y,R*1.22,0,7);c.lineWidth=9;c.strokeStyle='#ff3b3b';c.shadowColor='#ff3b3b';c.shadowBlur=18;c.stroke();c.restore();
+    c.beginPath();c.arc(x+R*.9,y-R*.9,22,0,7);fs('#ff3b3b',3,'#fff');c.font='800 24px Inter';c.fillStyle='#fff';c.fillText(k+1,x+R*.9,y-R*.9+1);});
+    pill(540,1092,`ANSWER: ${faces.length} FACES`,'60px Anton');}
+}
+
+c.beginPath();c.roundRect(240,1170,600,140,26);c.lineWidth=5;c.strokeStyle='#3ccf73';c.shadowColor='#3ccf73';c.shadowBlur=24;c.stroke();c.shadowBlur=0;
+c.textAlign='center';c.textBaseline='middle';
+c.font='68px Anton';c.fillStyle='#d7ffe3';c.shadowColor='#3ccf73';c.shadowBlur=18;c.fillText('@hit0ms',540,1218);c.shadowBlur=0;
+c.font='800 25px Inter';c.fillStyle='#fff';c.fillText('FOLLOW FOR DAILY CHALLENGES',540,1278);
+window.done=true;})();
+</script></body></html>
