@@ -1,0 +1,7 @@
+[
+ {"n":"63-legs-spiders-chicken-dog","mode":"legs3","t1":"HOW MANY LEGS?","t2":"COUNT CAREFULLY... MOST PEOPLE MISS SOME","acc":"#ffa94d","bg1":"#2a1000","bg2":"#8a3c00","panel":"#fff6ea","ink":"#2a1200","ans":31,
+  "items":[["spider",200,380,0.8],["dog",540,430,0.78],["spider",880,380,0.8],["chicken",200,815,0.86],["stool",440,800,0.9],["reindeer",680,800,0.74],["elf",905,815,1.15]],
+  "bd":["SPIDERS 2×8 + DOG 4 + CHICKEN 2","+ STOOL 3 + REINDEER 4 + ELF 2  →  16+4+2+3+4+2 = 31"]},
+ {"n":"64-spot-the-b","mode":"grid","icon":"letter","font":"60px Anton","char":"8","odd":"B","ink":"#04182e","t1":"SPOT THE B AMONG THE 8'S","t2":"ONLY 1 IN 10 FIND IT IN 10 SECONDS","acc":"#4dabf7","bg1":"#03142a","bg2":"#0b4a8a","panel":"#f0f8ff","lab":"#3a6a9a","cols":10,"rows":12,"or":4,"oc":6,"sc":1},
+ {"n":"65-triangles-110","mode":"tri","t1":"HOW MANY TRIANGLES?","t2":"MOST PEOPLE STOP WAY TOO EARLY","acc":"#69db7c","bg1":"#03200a","bg2":"#0c6b26","panel":"#f2fff4","ink":"#03240c","apex":[540,250],"base":[[160,830],[920,830]],"inner":[236,312,388,464,540,616,692,768,844],"hy":600,"ans":110,"bd":["TOP PART (BLUE): 55 TRIANGLES","WHOLE SHAPE: 55 MORE  →  55 + 55 = 110"]}
+]

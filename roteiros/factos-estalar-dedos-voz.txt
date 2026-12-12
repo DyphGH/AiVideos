@@ -1,0 +1,34 @@
+2 FATOS (BR) — Por que os dedos ESTALAM? (12/12/2026)  (~20 s)
+Texto no topo desde o frame 0: "POR QUE O DEDO ESTALA? 🖐️💥"
+
+VOZ DO GABRIEL (gancho → líquido na junta → bolha no MRI → cientista 60 anos → pergunta)
+[excited] Sabe aquele CREC quando você estala os dedos? Não é osso quebrando!
+[curious] Entre os ossos do dedo tem um líquido, tipo um óleo que deixa a junta deslizar.
+[amazed] Cientistas puxaram dedos dentro de uma máquina de ressonância… e viram: quando você puxa, nasce uma BOLHA lá dentro! POC!
+[mischievously] E um médico estalou só os dedos de UMA mão por mais de 60 anos… pra ver se dava artrite. Não deu em nenhuma das duas!
+[curious] E aí, você estala os dedos? Comenta!
+
+FONTES
+- O estalo é a formação rápida de uma cavidade (bolha de gás) no líquido sinovial da articulação, filmada em ressonância magnética em tempo real enquanto puxavam o dedo de voluntários (Kawchuk et al., 2015). — PLOS ONE / PMC: https://pmc.ncbi.nlm.nih.gov/articles/PMC4398549 ; Universidade de Alberta: https://www.ualberta.ca/rehabilitation/news-and-events/news/2015/april/pull-my-finger-say-scientists-who-solve-knuckle-cracking-riddle.html ; NPR: https://www.npr.org/sections/health-shots/2015/04/15/399636388/why-knuckles-crack
+- Donald Unger estalou os dedos da mão esquerda (e não da direita) pelo menos duas vezes por dia durante mais de 60 anos; nenhuma das mãos teve artrite; ganhou o Ig Nobel de Medicina 2009. — Improbable Research: https://improbable.com/2010/02/15/ig-nobel-acceptance-speech-knuckle-cracking/ ; Live Science: https://www.livescience.com/9729-knuckle-cracking-ig-nobel-prize.html
+- "Tipo um óleo que deixa a junta deslizar" = simplificação de líquido sinovial (lubrificante da articulação). Cortado: o tempo de espera para voltar a estalar (sem fonte verificada hoje) e qualquer conselho médico.
+
+NOTAS DE MONTAGEM
+- Frame 0: mão a estalar os dedos em grande plano, "CREC!" em letras de BD; ossinho com cara assustada e um ❌ em "OSSO QUEBRANDO".
+- "líquido": corte transparente do dedo com a junta e um líquido amarelado brilhante entre dois ossos a deslizar.
+- "máquina de ressonância": tubo de ressonância com um dedo lá dentro a ser puxado por um cientista; no ecrã, uma bolha preta a aparecer de repente — "POC!" 🫧.
+- "60 anos": velhinho simpático a estalar só a mão esquerda; calendário a voar 📅 60 anos; no fim as duas mãos com ✅ "SEM ARTRITE" e uma medalha de prémio engraçado 🏅.
+- Fim: botões 🖐️ ESTALO / 🙅 NÃO ESTALO. Legendas sincronizadas com align3.py, zona segura (y≈1450).
+
+LEGENDA
+Por que o dedo ESTALA? 🖐️💥
+Não é osso quebrando! Quando você puxa, nasce uma BOLHA no líquido da junta — cientistas filmaram isso numa ressonância 🫧🤯
+E um médico estalou só UMA mão por 60 anos… nenhuma das duas teve artrite! 🏅
+Você estala os dedos? Comenta 👇 e manda pra quem estala tudo!
+#curiosidades #fatos #corpohumano #estalardedos #2fatos
+
+TÍTULO YOUTUBE
+Por que os DEDOS ESTALAM? 🖐️💥 #shorts
+
+COMENTÁRIO PARA FIXAR
+Você estala os dedos? 🖐️ SIM ou 🙅 NÃO? Comenta 👇
