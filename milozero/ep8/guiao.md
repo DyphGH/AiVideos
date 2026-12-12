@@ -23,3 +23,8 @@ Ordem: MILO 1 → NOAH 1 → NOAH 2 → MILO 2 → JADE → MILO 3.
 Noah (balão "1") encostado à parede, luz a piscar → "ZERO ZONE" gigante. Escadas para a cave, porta de metal com um "0" enorme que se abre com os seguidores a entrar como partículas.
 Porta abre → luz cinzenta, silhuetas cinzentas ao fundo (muitas, com balões "0") → a Jade à frente, cinzenta. Final: "GO IN or STAY OUT?" (comentem) + "EP. 9 · TOMORROW".
 Fãs: balões "@… would follow Noah" a seguir o Noah (precisa dos @ dos comentários do ep. 7).
+
+## Fãs (comentários do ep. 7, prints do Daniel 12/12)
+- "I would follow Noah" → são os seguidores do Noah que ABREM a porta (balões a voar do telemóvel do Noah para o "0" da porta): @freeoflustt, @mr.chiproll, @bebesaur08, @yeah_i_call_myself, @gospodinov2920 (vai enviar aos amigos).
+- Pediram shout-out → aparecem de lanterna nas escadas da cave: @the840646, @j3r3miah_2crafty, @ph.bsk.com__, @jesus_2ballerforu, @coop_ersport8 ("I'm still here").
+Ep. 7 (22 h, prints): 1.950 views, 1.376 contas, 37 gostos, 11 comentários (IG: "mais comentários que os recentes"), 5 reposts, 0 guardados, 5 seguidores, skip 39,2 %, 10 s de 21 s.
