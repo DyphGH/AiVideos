@@ -1,3 +1,16 @@
+# >>> VERSÃO 2 (mais avanço, 12/12 21:50) — usar esta <<<
+O Milo ENTRA na Zero Zone neste episódio (não fica para amanhã). Lá dentro não há rede → os seguidores dele começam a cair. A Jade está lá, viva. Há CENTENAS de apagados. Cliffhanger: um deles tem a cara do Milo.
+
+MILO (Snap): [whispers] Erased people don't disappear… they go to the Zero Zone. And tonight… I went in.
+JADE (Amy): [shocked] Milo?! You can't be here — there's no signal down here!
+MILO: [panicked] She was right. My followers… started DROPPING.
+NOAH (voz jovem): [urgent] The door locks at midnight. RUN!
+MILO: [shocked] But Jade wasn't alone… there were HUNDREDS of us. [whispers] And one of them… had MY face.
+MILO: [urgent] Follow — or I'm stuck down here forever.
+
+Ordem: MILO 1 → JADE → MILO 2 → NOAH → MILO 3 → MILO 4. ~22 s.
+Ecrã: 0–2 s porta "0" a abrir + "ZERO ZONE"; lá dentro tudo cinzento, a Jade a cores a correr para ele; contador do Milo 3,7K a descer a vermelho; relógio 23:58; multidão cinzenta com balões "0" (fãs dos comentários entre eles); ao fundo um "Milo" cinzento de olhos vazios vira-se → zoom → "FOLLOW OR HE'S STUCK" + EP. 9 · TOMORROW.
+
 # Milo "Zero" — Episódio 8 (Day 8/30 · 22 DAYS) — guião
 
 Pedido do Daniel (12/12): mais suspense e a história a AVANÇAR (estava parada no Noah).
