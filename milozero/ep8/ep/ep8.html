@@ -43,7 +43,7 @@ const src=await (await fetch('art/milo-art.js')).text();
 const code=src.replace('export {buildMilo};','window.MZA={person,MILO,SKYE,JADE,hud,defs,fbubble,fmtK,cbubble,clockBoard,eraser,phone,rays,bigText,confetti,shavings,setGT:v=>{MZ_GT=v}};');
 await import(URL.createObjectURL(new Blob([code],{type:'text/javascript'})));
 const A=window.MZA;
-const J=async f=>await (await fetch(f)).json();const WORDS={milo:await J('milo8-words.json'),jade:await J('jade8-words.json'),noah:await J('noah8-words.json')};
+const J=async f=>await (await fetch(f)).json();const WORDS={milo:await J('milo8-words.json'),jade:await J('jade8-words.json'),noah:await J('noah8-words.json'),goal:await J('milo8-goal-words.json')};
 const P=new URLSearchParams(location.search);
 const FOLL=+(P.get('f')||2000);           // seguidores reais à hora de publicar
 const $=id=>document.getElementById(id);
@@ -54,8 +54,8 @@ const rnd=i=>{const x=Math.sin(i*91.7)*43758.5;return x-Math.floor(x);};
 
 // ===== montagem do áudio (segundos no vídeo) =====
 // milo.wav: [0,9.649]→+0 ; [9.867,18.801]→+5.603 ; [19.034,28.62]→+9.396
-const SDUR=24.06;
-const SEG=[{v:'milo',a:0.08,b:6.15,off:0.02},{v:'jade',a:0.08,b:3.85,off:6.29},{v:'milo',a:6.38,b:9.35,off:3.96},{v:'noah',a:0.0,b:1.85,off:13.51},{v:'milo',a:9.45,b:16.75,off:6.11}];const MODE='ep6';window.SEG=SEG;
+const SDUR=30.83;
+const SEG=[{v:'milo',a:0.08,b:6.15,off:0.02},{v:'jade',a:0.08,b:3.85,off:6.29},{v:'milo',a:6.38,b:9.35,off:3.96},{v:'noah',a:0.0,b:1.85,off:13.51},{v:'milo',a:9.45,b:14.52,off:6.11},{v:'goal',a:0.1,b:6.4,off:20.78},{v:'milo',a:14.55,b:16.75,off:12.88}];const MODE='ep6';window.SEG=SEG;
 window.DUR=SDUR;
 
 // ===== iluminação 2D premium =====
@@ -90,9 +90,9 @@ ${LIT('litGreen','270','#3dffa0','#5fd0ff',1.1)}
 
 // ===== MOVIMENTO =====
 const EMPH=[],BANG=[];
-SEG.forEach(sg=>WORDS[sg.v].forEach(L=>L.words.forEach(w=>{if(w.t<sg.a-0.05||w.t>sg.b)return;const te=w.t+sg.off;if(w.e)EMPH.push(te);if(sg.v==='milo'&&/[!]/.test(w.w))BANG.push(te);})));
-const SHAKES=[[2.55,16],[6.15,22],[12.3,14],[14.8,20],[19.5,24]];const GLITCH=[[0.05,.3],[6.15,.4],[12.3,.3],[19.5,.5]];const CUTS=[6.25,13.4,15.45];
-const SHOTS=[[0,6.25,1.0,1.16,0,0,0,0],[6.25,13.4,1.04,1.0,-12,12,-.5,.5],[13.4,15.45,1.0,1.1,0,0,0,0],[15.45,19.4,1.0,1.04,10,-10,0,0],[19.4,21,1.04,1.2,0,0,0,0],[21,99,1.02,1.0,0,0,0,0]];
+SEG.forEach(sg=>WORDS[sg.v].forEach(L=>L.words.forEach(w=>{if(w.t<sg.a-0.05||w.t>sg.b)return;const te=w.t+sg.off;if(w.e)EMPH.push(te);if((sg.v==='milo'||sg.v==='goal')&&/[!]/.test(w.w))BANG.push(te);})));
+const SHAKES=[[2.55,16],[6.15,22],[12.3,14],[14.8,20],[19.5,24],[23.1,16],[26.4,20]];const GLITCH=[[0.05,.3],[6.15,.4],[12.3,.3],[19.5,.5]];const CUTS=[6.25,13.4,15.45,20.8,27.35];
+const SHOTS=[[0,6.25,1.0,1.16,0,0,0,0],[6.25,13.4,1.04,1.0,-12,12,-.5,.5],[13.4,15.45,1.0,1.1,0,0,0,0],[15.45,19.4,1.0,1.04,10,-10,0,0],[19.4,20.8,1.04,1.2,0,0,0,0],[20.8,27.35,1.0,1.12,0,0,0,0],[27.35,99,1.02,1.0,0,0,0,0]];
 function camAt(t){
  const sh=SHOTS.find(q=>t>=q[0]&&t<q[1])||SHOTS[SHOTS.length-1];const k=ease(clamp((t-sh[0])/(sh[1]-sh[0])));
  let z=sh[2]+(sh[3]-sh[2])*k,x=sh[4]+(sh[5]-sh[4])*k,y=0,r=sh[6]+(sh[7]-sh[6])*k,blur=0,glitch=0;
@@ -119,7 +119,7 @@ function speedLines(t,amt){if(amt<=0)return '';let g='';for(let i=0;i<26;i++){co
 // personagem com sombra, reflexo, luz e balão de seguidores (sempre corpo inteiro)
 
 // ===== movimento extra das personagens (entradas, respiração, gestos na ênfase, tremer, inclinar) =====
-const SCN=[0,6.25,13.4,15.45,21];
+const SCN=[0,6.25,13.4,15.45,20.8,27.35];
 function actor(o,t,label,opts={}){
  o={...o};const isMilo=o.skin===A.MILO.skin&&o.hair!=='long',isNoah=o.skin==='#d9a37a',isJade=o.skin===A.JADE.skin&&o.top===A.JADE.top;
  const s0=SCN.filter(x=>x<=t).pop()||0,since=t-s0,ph=o.x*.013;
@@ -281,7 +281,7 @@ window.renderAt=function(t){
   w+=A.clockBoard(540,420,'23:59',true,.7);
   w+=actor({...NOAH,legs:true,x:540,y:1720,s:.44,expr:'shock',still:false,armUp:true},t,'5',{bub:.6});
   if(t>14.75)slam('RUN!',t,14.78,15.5,660,200,'#f6c744',-6);
- } else if(t<21){ // ===== CENTENAS DE APAGADOS + O OUTRO MILO
+ } else if(t<20.8){ // ===== CENTENAS DE APAGADOS + O OUTRO MILO
   foll=3727-520-Math.floor((t-15.45)*40);
   const ck=clamp((t-15.6)/1.2);
   // multidão cinzenta em filas
@@ -295,17 +295,24 @@ window.renderAt=function(t){
   w+=actor({...A.MILO,legs:true,x:200,y:1780,s:.38,expr:t>19.45?'shock':'talk',still:false},t,fmt(foll),{});
   if(t>17.0&&t<18.5)slam('HUNDREDS',t,17.05,18.5,500,170,'#c9c9d6',-3);
   if(t>19.45){FX+=`<circle cx="545" cy="${1260-1520*.17+524*.17}" r="${120+40*Math.sin(t*9)}" fill="none" stroke="#ff2a3a" stroke-width="8" opacity=".8"/>`;slam0&&(FX+=slam0('MY FACE?!',t,19.5,21,560,150,'#ff2a3a',-4));}
+ } else if(t<27.35){ // ===== O OUTRO MILO: o objetivo
+  foll=3727;
+  const ok=ease(clamp((t-20.85)/.6));
+  w+=actor0({...A.MILO,legs:true,x:540,y:1740+(1-ok)*80,s:.34+ok*.16,expr:t>21.0?'smug':'neutral',still:true},t,'0',{gray:true,bub:.7})+hollow(540,1740+(1-ok)*80,.34+ok*.16,t);
+  if(t>23.1){const k=clamp((t-23.1)/.3);w+=`<g transform="translate(540 500) scale(${k<1?backOut(k):1+.02*Math.sin(t*6)})"><text x="0" y="0" font-family="A" font-size="150" text-anchor="middle" fill="#3dffa0" stroke="#141019" stroke-width="14" paint-order="stroke fill">5,000</text><text x="0" y="100" font-family="A" font-size="84" text-anchor="middle" fill="#fff" stroke="#141019" stroke-width="10" paint-order="stroke fill">IN 7 DAYS</text></g>`;
+   const pk=clamp((t-23.6)/1.0),fr=3727/5000*pk;w+=`<g transform="translate(540 720)"><rect x="-400" y="-34" width="800" height="68" rx="34" fill="#141019" stroke="#fff" stroke-width="5"/><rect x="-394" y="-28" width="${788*fr}" height="56" rx="28" fill="#3dffa0"/><text x="0" y="14" font-family="A" font-size="40" text-anchor="middle" fill="#fff" stroke="#141019" stroke-width="5" paint-order="stroke fill">${fmt(Math.floor(3727*pk))} / 5,000</text></g>`;}
  } else { // ===== CTA
-  foll=3727-740;
-  w+=actor({...A.MILO,legs:true,x:540,y:1730,s:.46,expr:'shock',still:false},t,fmt(foll),{});
+  foll=3727;
+  w+=actor({...A.MILO,legs:true,x:540,y:1730,s:.46,expr:'shock',still:false},t,fmt(3727),{});
   w+=actor0({...A.MILO,legs:true,x:880,y:1600,s:.2,expr:'neutral',still:true},t,'0',{gray:true,bub:.3})+hollow(880,1600,.2,t);
-  w+=pill("FOLLOW OR HE'S STUCK",420,t,20.8,'#3dffa0',66,840);
-  if(t>22.9)w+=pill('EP. 9 · TOMORROW',600,t,22.9,'#f6c744',76,620);
+  w+=pill("FOLLOW SO HE DOESN'T REPLACE ME",420,t,27.45,'#3dffa0',54,900);
+  w+=`<g transform="translate(540 560)"><rect x="-400" y="-30" width="800" height="60" rx="30" fill="#141019" stroke="#fff" stroke-width="5"/><rect x="-394" y="-24" width="${788*3727/5000}" height="48" rx="24" fill="#3dffa0"/><text x="0" y="13" font-family="A" font-size="36" text-anchor="middle" fill="#fff" stroke="#141019" stroke-width="5" paint-order="stroke fill">3,727 / 5,000 · 7 DAYS</text></g>`;
+  if(t>29.6)w+=pill('EP. 9 · TOMORROW',700,t,29.6,'#f6c744',76,620);
  }
  $('back').innerHTML=BKG;$('world').innerHTML=w;
  ui+=A.hud(8,22,foll,t,-1);
  $('ui').innerHTML=ui;$('title').innerHTML='';
- const C=capAt(t);$('cap').innerHTML=C&&t<22.9?C.html:'';if(C)$('cap').style.fontSize=C.size+'px';
+ const C=capAt(t);$('cap').innerHTML=C&&t<29.6?C.html:'';if(C)$('cap').style.fontSize=C.size+'px';
  if(!(t>5.8&&t<6.25))$('flash').style.opacity=t<.15?(.15-t)/.15:(t>=6.25&&t<6.55?1-(t-6.25)/.3:0);
  $('black').style.opacity=0;$('tint').style.opacity=0;$('fx').innerHTML=DEFS+FX;
  $('gt').setAttribute('seed',Math.floor(t*24));
