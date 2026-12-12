@@ -1,0 +1,55 @@
+{
+ "fps": 30,
+ "attempts": [
+  {
+   "level": 1,
+   "speed": 0.4,
+   "start": 0,
+   "release": 18,
+   "impact": 45,
+   "hold": 31,
+   "rw": 8,
+   "obj": "icecream",
+   "word": "CHILLY",
+   "end": 84
+  },
+  {
+   "level": 2,
+   "speed": 0.6,
+   "start": 84,
+   "release": 101,
+   "impact": 119,
+   "hold": 31,
+   "rw": 8,
+   "obj": "pickles",
+   "word": "DILL",
+   "end": 158
+  },
+  {
+   "level": 3,
+   "speed": 0.8,
+   "start": 158,
+   "release": 180,
+   "impact": 193,
+   "hold": 31,
+   "rw": 8,
+   "obj": "toast",
+   "word": "TOASTY",
+   "end": 232
+  },
+  {
+   "level": 4,
+   "speed": 1.0,
+   "start": 232,
+   "release": 251,
+   "impact": 262,
+   "hold": 30,
+   "rw": 8,
+   "obj": "gummy",
+   "word": "WIGGLE",
+   "end": 300
+  }
+ ],
+ "total": 300,
+ "offset": 266
+}
