@@ -33,6 +33,10 @@ canvas{position:absolute;inset:0}
 #secret .a{font-family:Mono;font-size:32px;color:#a8ffc8;letter-spacing:4px}
 #secret .c{font-family:Inter;font-weight:800;font-size:50px;color:#fff;margin-top:6px}
 #secret .c b{color:var(--g)}
+#series{position:absolute;top:84px;left:50%;transform:translateX(-50%);display:none;padding:10px 34px 8px;border-radius:14px;background:#ff2d55;color:#fff;font-family:Anton;font-size:48px;letter-spacing:3px;white-space:nowrap;border:4px solid #111;box-shadow:0 6px 0 rgba(0,0,0,.4),0 0 40px rgba(255,45,85,.5)}
+#lvbig{position:absolute;left:0;right:0;top:1232px;text-align:center;font-family:Anton;font-size:64px;letter-spacing:3px;color:#fff;text-shadow:0 4px 18px rgba(0,0,0,.95);display:none}
+#lvbig.imp{color:#ff3b3b;text-shadow:0 0 30px rgba(255,59,59,.8),0 4px 18px rgba(0,0,0,.95)}
+#missed{position:absolute;left:90px;right:90px;top:1232px;text-align:center;font-family:Anton;font-size:66px;letter-spacing:2px;color:#ffd23f;text-shadow:0 4px 18px rgba(0,0,0,.95);display:none}
 #rw{position:absolute;left:70px;top:420px;font-family:Mono;font-size:44px;color:#fff;letter-spacing:3px;opacity:0;text-shadow:0 0 20px rgba(0,0,0,.8)}
 </style></head>
 <body>
@@ -40,6 +44,7 @@ canvas{position:absolute;inset:0}
 <div id="ui">
   <div id="tag"></div><div id="onepct">ONLY <b>1%</b> CAN DO IT</div>
   <div class="title"><h1>PAUSE AT <b>0ms</b></h1><h2 id="h2">BEFORE IT POPS</h2></div>
+  <div id="series"></div><div id="lvbig"></div><div id="missed">MISSED IT? WATCH AGAIN &#128257;</div>
   <div id="rw">&#9664;&#9664; REWIND</div>
   <div id="secret"><div class="card"><div class="a">0 ms &middot; PERFECT</div><div class="c">Comment <b id="word"></b> to prove it</div></div></div>
   <div class="hud" id="hud">
@@ -65,6 +70,7 @@ await Promise.all(['400 80px Anton','800 27px Inter','700 30px Mono'].map(f=>doc
 const SC=(await import('/config.js')).default(K);
 const $=id=>document.getElementById(id);
 $('tag').textContent=SC.tag||'';$('ask').innerHTML=SC.ask||'';if(SC.h2)$('h2').textContent=SC.h2;if(SC.askStyle)Object.assign($('ask').style,SC.askStyle);
+if(SC.series){$('series').textContent=SC.series;$('series').style.display='block';$('onepct').style.display='none';}
 window.renderAt=async(f0)=>{const fps=TL.fps;const f=(f0+TL.offset)%TL.total;const A=TL.attempts;const ai=A.findIndex(x=>f>=x.start&&f<x.end);const a=A[ai];const nx=A[(ai+1)%A.length];
   const k=f-a.contact;let st;
   // fases: approach (u 0→1), contact (k==0: congelado no toque), after (k>0: rebenta), rewind (volta atrás e troca para a próxima)
@@ -80,6 +86,14 @@ window.renderAt=async(f0)=>{const fps=TL.fps;const f=(f0+TL.offset)%TL.total;con
   $('res').textContent=res;$('res').style.color=col;$('val').textContent=(ms>0?'+':'')+ms+' ms';$('val').style.color=col;
   $('mk').style.left=(50+Math.max(-1,Math.min(1,ms/1000))*50)+'%';$('hud').classList.toggle('perfect',ms===0);
   $('secret').style.display=k===0?'flex':'none';$('word').textContent=SC.attempts[ai].word;
+  // Tensão (semana de teste 13–19/12, opt-in com SC.tension): rótulo do nível com o tempo real de aproximação, IMPOSSIBLE no último,
+  // tremor no último nível à volta do toque (o frame do 0ms fica parado), "MISSED IT?" nos últimos 0,5 s antes do loop.
+  if(SC.tension){const last=ai===A.length-1;const secs=((a.contact-a.start)/fps).toFixed(1);
+    $('lvbig').textContent=last?`LEVEL ${a.level} · IMPOSSIBLE`:`LEVEL ${a.level} · ${secs}s`;$('lvbig').classList.toggle('imp',last);
+    const miss=f0>=TL.total-15&&k!==0;$('missed').style.display=miss?'block':'none';$('lvbig').style.display=miss?'none':'block';
+    $('lv').textContent=last?`LEVEL ${a.level} · IMPOSSIBLE`:`LEVEL ${a.level} / ${A.length}`;
+    let tr='';if(last&&k!==0&&k>=-8&&k<=10){const amp=(k<0?(9+k)/9:1-(k-1)/10)*14;tr=`translate(${(Math.sin(f*2.3)*amp).toFixed(1)}px,${(Math.cos(f*3.1)*amp).toFixed(1)}px) scale(1.03)`;}
+    cv.style.transform=tr;}
   $('rw').style.opacity=(st.phase==='rewind'||st.phase==='next')?(0.55+0.45*Math.abs(Math.sin(f*0.9))):0;};
 window.hideUI=()=>{$('ui').style.display='none';};
 await document.fonts.ready;window.ready=true;

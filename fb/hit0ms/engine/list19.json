@@ -1,0 +1,5 @@
+[
+ {"n":"66-fit-pan","mode":"fit","obj":"pan","seed":121326,"at":11,"t1":"WHICH PIECE FITS?","t2":"ONLY ONE FITS THE HOLE PERFECTLY","acc":"#ffd43b","bg1":"#0a1a3a","bg2":"#1f4fa0","panel":"#fffaf0","ink":"#1a1a1a"},
+ {"n":"67-letters-fruit","mode":"letters","t1":"GUESS THE WORD","t2":"KIDS GET THIS IN 5 SECONDS... DO YOU?","q1":"A FRUIT WITH","q2":"6 LETTERS","show":["","R","","N","","E"],"ans":"ORANGE","acc":"#ffa94d","bg1":"#2a0a00","bg2":"#a8430a","panel":"#fff7ec","ink":"#1a1a1a"},
+ {"n":"68-hidden-faces","mode":"hidden","faces":7,"seed":91213,"t1":"HOW MANY FACES DO YOU SEE?","t2":"I FOUND 4... CAN YOU FIND MORE?","acc":"#ff8787","bg1":"#2a0612","bg2":"#8a1a3c","panel":"#fff3e0","ink":"#1a1a1a"}
+]
