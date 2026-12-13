@@ -1,0 +1,81 @@
+{
+ "fps": 30,
+ "attempts": [
+  {
+   "level": 76,
+   "speed": 0.91,
+   "start": 0,
+   "contact": 13,
+   "hold": 24,
+   "rw": 10,
+   "end": 47
+  },
+  {
+   "level": 77,
+   "speed": 0.93,
+   "start": 47,
+   "contact": 60,
+   "hold": 24,
+   "rw": 10,
+   "end": 94
+  },
+  {
+   "level": 78,
+   "speed": 0.95,
+   "start": 94,
+   "contact": 107,
+   "hold": 24,
+   "rw": 10,
+   "end": 141
+  },
+  {
+   "level": 79,
+   "speed": 0.98,
+   "start": 141,
+   "contact": 153,
+   "hold": 24,
+   "rw": 10,
+   "end": 187
+  },
+  {
+   "level": 80,
+   "speed": 1.0,
+   "start": 187,
+   "contact": 199,
+   "hold": 60,
+   "rw": 10,
+   "letter": "I",
+   "imp": true,
+   "end": 269
+  }
+ ],
+ "total": 269,
+ "offset": 0,
+ "loop": false,
+ "levels": 100,
+ "longo": {
+  "found": 7,
+  "total": 10,
+  "phrase": "SQUISHKING"
+ },
+ "overlays": [],
+ "banners": [
+  {
+   "from": 0,
+   "to": 24,
+   "html": "NOW IT'S A<br>COCOA BOMB \ud83d\udca3"
+  },
+  {
+   "from": 141,
+   "to": 161,
+   "html": "NEXT LEVEL HIDES<br>LETTER 8 \ud83d\udd0d"
+  },
+  {
+   "from": 200,
+   "to": 259,
+   "html": "WORLD 9: THE POP \ud83c\udf88<br>NOBODY IS THIS FAST"
+  }
+ ],
+ "w": 1920,
+ "h": 1080
+}

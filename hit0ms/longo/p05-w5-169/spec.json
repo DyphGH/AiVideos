@@ -1,0 +1,9 @@
+{"pre":45,"phrase":"SQUISHKING","found":4,
+ "overlays":[{"from":0,"to":45,"dim":true,"html":"<div class='pill'>WORLD 5 / 10</div><div class='big'>THE <b>THROW</b></div><div class='mid'>LEVELS 41–50 · PAUSE BEFORE IT HITS THE FACE 🥧</div>"}],
+ "levels":[{"level":41,"secs":1.1},{"level":42,"secs":1.02},{"level":43,"secs":0.95},{"level":44,"secs":0.88},{"level":45,"secs":0.82},
+           {"level":46,"secs":0.76},{"level":47,"secs":0.7},{"level":48,"secs":0.65},{"level":49,"secs":0.6},{"level":50,"secs":0.55,"hold":60,"letter":"S","imp":true}],
+ "banners":[{"level":42,"html":"HALFWAY THERE?<br>NOT EVEN CLOSE 😈","dur":30},
+            {"level":44,"html":"WHO DESERVED<br>THE PIE? 🥧","dur":28},
+            {"level":47,"html":"ONLY 10%<br>GET HERE 😳","dur":22},
+            {"level":49,"html":"NEXT LEVEL HIDES<br>LETTER 5 🔍","dur":20},
+            {"level":50,"when":"after","html":"HALFWAY! 50/100 🏁<br>WORLD 6: THE HAMMER 🔨","dur":59}]}

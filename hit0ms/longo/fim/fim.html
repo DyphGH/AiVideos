@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(anton-latin-400-normal.woff2)}@font-face{font-family:Inter;font-weight:800;src:url(inter-latin-800-normal.woff2)}@font-face{font-family:Mono;font-weight:700;src:url(jetbrains-mono-latin-700-normal.woff2)}
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:radial-gradient(circle at 50% 40%,#2a1450,#0c0618 70%)}
+.c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff}
+.pill{font-family:Mono;font-size:38px;letter-spacing:8px;background:#ffd23f;color:#111;padding:10px 34px;border-radius:99px}
+h1{font-family:Anton;font-weight:400;font-size:150px;margin:24px 0 0;line-height:1;text-shadow:0 10px 40px rgba(0,0,0,.8)}h1 b{font-weight:400;color:#2bff7a}
+h2{font-family:Inter;font-weight:800;font-size:58px;margin:26px 0 0;color:#ffd23f}
+.fmt{margin-top:38px;font-family:Mono;font-size:76px;letter-spacing:6px;background:rgba(255,255,255,.08);border:5px dashed #2bff7a;border-radius:26px;padding:16px 46px}
+.h{margin-top:40px;font-family:Inter;font-weight:800;font-size:40px;color:#2bff7a}.h span{color:#fff;font-size:30px;margin-left:16px}
+i{position:absolute;width:18px;height:30px;border-radius:4px;opacity:.85}
+</style></head><body><div id="cf"></div><div class="c">
+<div class="pill">YOU REACHED THE END</div>
+<h1>WHAT LEVEL DID YOU <b>REACH?</b></h1>
+<h2>COMMENT YOUR LEVEL + THE SECRET PHRASE 👇</h2>
+<div class="fmt">LV __ · ______ ____</div>
+<div class="h">@hit0ms<span>FOLLOW FOR DAILY CHALLENGES</span></div></div>
+<script>let s=7;const r=()=>{s=(s*16807)%2147483647;return (s-1)/2147483646;};const cols=['#ff2d55','#ffd23f','#2bff7a','#2ad4ff','#a873ec'];
+for(let k=0;k<160;k++){const X=r()*1920,Y=r()*1080;if(Math.abs(X-960)<780&&Math.abs(Y-540)<300)continue;const e=document.createElement('i');e.style.left=X+'px';e.style.top=Y+'px';e.style.background=cols[k%5];e.style.transform=`rotate(${r()*360}deg)`;document.getElementById('cf').appendChild(e);}</script></body></html>

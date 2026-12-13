@@ -1,0 +1,18 @@
+{
+ "pre": 0,
+ "phrase": "SQUISHKING",
+ "found": 9,
+ "levels": [
+  {
+   "level": 93,
+   "secs": 0.378,
+   "hold": 24
+  },
+  {
+   "level": 94,
+   "secs": 0.367,
+   "hold": 24
+  }
+ ],
+ "banners": []
+}

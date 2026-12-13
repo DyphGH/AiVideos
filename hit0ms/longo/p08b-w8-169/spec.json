@@ -1,0 +1,54 @@
+{
+ "pre": 0,
+ "phrase": "SQUISHKING",
+ "found": 7,
+ "levels": [
+  {
+   "level": 76,
+   "secs": 0.44,
+   "hold": 24
+  },
+  {
+   "level": 77,
+   "secs": 0.43,
+   "hold": 24
+  },
+  {
+   "level": 78,
+   "secs": 0.42,
+   "hold": 24
+  },
+  {
+   "level": 79,
+   "secs": 0.41,
+   "hold": 24
+  },
+  {
+   "level": 80,
+   "secs": 0.4,
+   "hold": 60,
+   "letter": "I",
+   "imp": true
+  }
+ ],
+ "banners": [
+  {
+   "level": 76,
+   "html": "NOW IT'S A<br>COCOA BOMB \ud83d\udca3",
+   "dur": 24,
+   "when": "start"
+  },
+  {
+   "level": 79,
+   "html": "NEXT LEVEL HIDES<br>LETTER 8 \ud83d\udd0d",
+   "dur": 20,
+   "when": "start"
+  },
+  {
+   "level": 80,
+   "html": "WORLD 9: THE POP \ud83c\udf88<br>NOBODY IS THIS FAST",
+   "dur": 59,
+   "when": "after"
+  }
+ ]
+}

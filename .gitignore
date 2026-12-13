@@ -44,3 +44,6 @@ hit0ms/longo/*/test_*.jpg
 hit0ms/longo/*/clean_*.png
 hit0ms/longo/_montar/
 hit0ms/longo/render.done
+hit0ms/longo/render.progress
+hit0ms/longo/fim/video_fim.mkv
+hit0ms/longo/fim/fim.wav

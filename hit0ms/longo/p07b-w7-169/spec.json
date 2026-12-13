@@ -1,0 +1,54 @@
+{
+ "pre": 0,
+ "phrase": "SQUISHKING",
+ "found": 6,
+ "levels": [
+  {
+   "level": 66,
+   "secs": 0.49,
+   "hold": 24
+  },
+  {
+   "level": 67,
+   "secs": 0.475,
+   "hold": 24
+  },
+  {
+   "level": 68,
+   "secs": 0.46,
+   "hold": 24
+  },
+  {
+   "level": 69,
+   "secs": 0.445,
+   "hold": 24
+  },
+  {
+   "level": 70,
+   "secs": 0.43,
+   "hold": 60,
+   "letter": "K",
+   "imp": true
+  }
+ ],
+ "banners": [
+  {
+   "level": 66,
+   "html": "NOW IT'S<br>CR\u00c8ME BR\u00dbL\u00c9E \ud83c\udf6e",
+   "dur": 24,
+   "when": "start"
+  },
+  {
+   "level": 69,
+   "html": "NEXT LEVEL HIDES<br>LETTER 7 \ud83d\udd0d",
+   "dur": 20,
+   "when": "start"
+  },
+  {
+   "level": 70,
+   "html": "WORLD 8: THE MELT \ud83c\udf6b<br>ONLY 3% GET HERE",
+   "dur": 59,
+   "when": "after"
+  }
+ ]
+}

@@ -1,0 +1,81 @@
+{
+ "fps": 30,
+ "attempts": [
+  {
+   "level": 56,
+   "speed": 0.87,
+   "start": 0,
+   "contact": 16,
+   "hold": 24,
+   "rw": 10,
+   "end": 50
+  },
+  {
+   "level": 57,
+   "speed": 0.9,
+   "start": 50,
+   "contact": 65,
+   "hold": 24,
+   "rw": 10,
+   "end": 99
+  },
+  {
+   "level": 58,
+   "speed": 0.93,
+   "start": 99,
+   "contact": 114,
+   "hold": 24,
+   "rw": 10,
+   "end": 148
+  },
+  {
+   "level": 59,
+   "speed": 0.96,
+   "start": 148,
+   "contact": 162,
+   "hold": 24,
+   "rw": 10,
+   "end": 196
+  },
+  {
+   "level": 60,
+   "speed": 1.0,
+   "start": 196,
+   "contact": 210,
+   "hold": 60,
+   "rw": 10,
+   "letter": "H",
+   "imp": true,
+   "end": 280
+  }
+ ],
+ "total": 280,
+ "offset": 0,
+ "loop": false,
+ "levels": 100,
+ "longo": {
+  "found": 5,
+  "total": 10,
+  "phrase": "SQUISHKING"
+ },
+ "overlays": [],
+ "banners": [
+  {
+   "from": 0,
+   "to": 24,
+   "html": "NOW IT'S GLASS \u2744\ufe0f<br>DON'T BLINK"
+  },
+  {
+   "from": 148,
+   "to": 168,
+   "html": "NEXT LEVEL HIDES<br>LETTER 6 \ud83d\udd0d"
+  },
+  {
+   "from": 211,
+   "to": 270,
+   "html": "WORLD 7: THE SPOON \ud83e\udd44<br>CRACK IT\u2026"
+  }
+ ],
+ "w": 1920,
+ "h": 1080
+}

@@ -1,0 +1,81 @@
+{
+ "fps": 30,
+ "attempts": [
+  {
+   "level": 51,
+   "speed": 0.87,
+   "start": 45,
+   "contact": 64,
+   "hold": 24,
+   "rw": 10,
+   "end": 98
+  },
+  {
+   "level": 52,
+   "speed": 0.9,
+   "start": 98,
+   "contact": 116,
+   "hold": 24,
+   "rw": 10,
+   "end": 150
+  },
+  {
+   "level": 53,
+   "speed": 0.93,
+   "start": 150,
+   "contact": 167,
+   "hold": 24,
+   "rw": 10,
+   "end": 201
+  },
+  {
+   "level": 54,
+   "speed": 0.96,
+   "start": 201,
+   "contact": 218,
+   "hold": 24,
+   "rw": 10,
+   "end": 252
+  },
+  {
+   "level": 55,
+   "speed": 1.0,
+   "start": 252,
+   "contact": 268,
+   "hold": 24,
+   "rw": 10,
+   "end": 302
+  }
+ ],
+ "total": 302,
+ "offset": 0,
+ "loop": false,
+ "levels": 100,
+ "longo": {
+  "found": 5,
+  "total": 10,
+  "phrase": "SQUISHKING"
+ },
+ "overlays": [
+  {
+   "from": 0,
+   "to": 45,
+   "dim": true,
+   "html": "<div class='pill'>WORLD 6 / 10</div><div class='big'>THE <b>HAMMER</b></div><div class='mid'>LEVELS 51\u201360 \u00b7 SECOND HALF \u00b7 IT GETS FASTER \ud83d\udd28</div>"
+  }
+ ],
+ "banners": [
+  {
+   "from": 98,
+   "to": 122,
+   "html": "HALFWAY CLUB \ud83c\udfc1<br>ONLY 8% ARE HERE"
+  },
+  {
+   "from": 201,
+   "to": 225,
+   "html": "CRIME OR NOT?<br>SMASHING CHOCOLATE \ud83c\udf6b"
+  }
+ ],
+ "w": 1920,
+ "h": 1080
+}

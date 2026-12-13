@@ -1,0 +1,143 @@
+{
+ "fps": 30,
+ "attempts": [
+  {
+   "level": 41,
+   "speed": 0.5,
+   "start": 45,
+   "contact": 78,
+   "hold": 22,
+   "rw": 10,
+   "end": 110
+  },
+  {
+   "level": 42,
+   "speed": 0.54,
+   "start": 110,
+   "contact": 141,
+   "hold": 22,
+   "rw": 10,
+   "end": 173
+  },
+  {
+   "level": 43,
+   "speed": 0.58,
+   "start": 173,
+   "contact": 201,
+   "hold": 22,
+   "rw": 10,
+   "end": 233
+  },
+  {
+   "level": 44,
+   "speed": 0.63,
+   "start": 233,
+   "contact": 259,
+   "hold": 22,
+   "rw": 10,
+   "end": 291
+  },
+  {
+   "level": 45,
+   "speed": 0.67,
+   "start": 291,
+   "contact": 316,
+   "hold": 22,
+   "rw": 10,
+   "end": 348
+  },
+  {
+   "level": 46,
+   "speed": 0.72,
+   "start": 348,
+   "contact": 371,
+   "hold": 22,
+   "rw": 10,
+   "end": 403
+  },
+  {
+   "level": 47,
+   "speed": 0.79,
+   "start": 403,
+   "contact": 424,
+   "hold": 22,
+   "rw": 10,
+   "end": 456
+  },
+  {
+   "level": 48,
+   "speed": 0.85,
+   "start": 456,
+   "contact": 476,
+   "hold": 22,
+   "rw": 10,
+   "end": 508
+  },
+  {
+   "level": 49,
+   "speed": 0.92,
+   "start": 508,
+   "contact": 526,
+   "hold": 22,
+   "rw": 10,
+   "end": 558
+  },
+  {
+   "level": 50,
+   "speed": 1.0,
+   "start": 558,
+   "contact": 574,
+   "hold": 60,
+   "rw": 10,
+   "letter": "S",
+   "imp": true,
+   "end": 644
+  }
+ ],
+ "total": 644,
+ "offset": 0,
+ "loop": false,
+ "levels": 100,
+ "longo": {
+  "found": 4,
+  "total": 10,
+  "phrase": "SQUISHKING"
+ },
+ "overlays": [
+  {
+   "from": 0,
+   "to": 45,
+   "dim": true,
+   "html": "<div class='pill'>WORLD 5 / 10</div><div class='big'>THE <b>THROW</b></div><div class='mid'>LEVELS 41\u201350 \u00b7 PAUSE BEFORE IT HITS THE FACE \ud83e\udd67</div>"
+  }
+ ],
+ "banners": [
+  {
+   "from": 110,
+   "to": 140,
+   "html": "HALFWAY THERE?<br>NOT EVEN CLOSE \ud83d\ude08"
+  },
+  {
+   "from": 233,
+   "to": 261,
+   "html": "WHO DESERVED<br>THE PIE? \ud83e\udd67"
+  },
+  {
+   "from": 403,
+   "to": 425,
+   "html": "ONLY 10%<br>GET HERE \ud83d\ude33"
+  },
+  {
+   "from": 508,
+   "to": 528,
+   "html": "NEXT LEVEL HIDES<br>LETTER 5 \ud83d\udd0d"
+  },
+  {
+   "from": 575,
+   "to": 634,
+   "html": "HALFWAY! 50/100 \ud83c\udfc1<br>WORLD 6: THE HAMMER \ud83d\udd28"
+  }
+ ],
+ "w": 1920,
+ "h": 1080
+}

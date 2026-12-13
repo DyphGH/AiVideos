@@ -1,0 +1,54 @@
+{
+ "pre": 45,
+ "phrase": "SQUISHKING",
+ "found": 8,
+ "levels": [
+  {
+   "level": 81,
+   "secs": 0.45,
+   "hold": 24
+  },
+  {
+   "level": 82,
+   "secs": 0.438,
+   "hold": 24
+  },
+  {
+   "level": 83,
+   "secs": 0.425,
+   "hold": 24
+  },
+  {
+   "level": 84,
+   "secs": 0.413,
+   "hold": 24
+  },
+  {
+   "level": 85,
+   "secs": 0.4,
+   "hold": 24
+  }
+ ],
+ "banners": [
+  {
+   "level": 82,
+   "html": "8 LETTERS\u2026<br>2 TO GO \ud83d\udd25",
+   "dur": 24,
+   "when": "start"
+  },
+  {
+   "level": 84,
+   "html": "ONLY 1%<br>GET HERE \ud83d\ude33",
+   "dur": 24,
+   "when": "start"
+  }
+ ],
+ "overlays": [
+  {
+   "from": 0,
+   "to": 45,
+   "dim": true,
+   "html": "<div class='pill'>WORLD 9 / 10</div><div class='big'>THE <b>POP</b></div><div class='mid'>LEVELS 81\u201390 \u00b7 PAUSE BEFORE IT POPS \ud83c\udf88</div>"
+  }
+ ]
+}

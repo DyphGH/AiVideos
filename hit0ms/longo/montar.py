@@ -10,6 +10,7 @@ run=lambda c:subprocess.run(c,check=True)
 tmp='_montar';os.makedirs(tmp,exist_ok=True)
 parts=[]
 for i,d in enumerate(segs):
+    if d.endswith('.mkv'):parts.append(os.path.abspath(d));continue   # segmento já pronto (ex.: ecrã final fim/video_fim.mkv)
     run(['python3',f'{d}/audio.py',d]);run(['python3',os.path.join(os.path.dirname(os.path.abspath(__file__)),'ui_sfx.py'),d])
     p=f'{tmp}/p{i}.mp4';run(['ffmpeg','-v','error','-y','-i',f'{d}/video_tmp.mp4','-i',f'{d}/audio.wav','-i',f'{d}/ui.wav',
         '-filter_complex','[1:a]aresample=48000[s];[2:a]aresample=48000,volume=0.8[u];[s][u]amix=inputs=2:normalize=0:duration=first[a]',
@@ -25,7 +26,7 @@ else:
     for k,(m,t0) in enumerate(mus):
         t0=float(t0);t1=float(mus[k+1][1]) if k+1<len(mus) else dur
         ins+=['-stream_loop','-1','-i',m]
-        fl.append(f"[{k+1}:a]aresample=48000,atrim=0:{t1-t0+2},afade=t=in:d={0.3 if k==0 else 2},afade=t=out:st={max(0,t1-t0)}:d=2,adelay={int(t0*1000)}|{int(t0*1000)},volume=0.2[m{k}]")
+        fl.append(f"[{k+1}:a]aresample=48000,atrim=0:{t1-t0+2},afade=t=in:d={0.3 if k==0 else 2},afade=t=out:st={max(0,t1-t0-(3 if k+1==len(mus) else 0))}:d={3 if k+1==len(mus) else 2},adelay={int(t0*1000)}|{int(t0*1000)},volume=0.2[m{k}]")
     fl.append(''.join(f'[m{k}]' for k in range(len(mus)))+f"amix=inputs={len(mus)}:normalize=0[mus]")
     fl.append("[0:a]asplit=2[sfx][sc]")
     fl.append("[mus][sc]sidechaincompress=threshold=0.05:ratio=6:attack=5:release=250[duck]")

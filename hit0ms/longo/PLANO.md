@@ -11,18 +11,19 @@ Junção das ideias 1 (100 níveis) + 3 (palavra/frase secreta). Alvo: 8–10 mi
 - **Frase secreta (10 letras, 1 por mundo, no frame do 0ms do nível "boss" = nível 10 de cada mundo):** `SQUISHKING` → "SQUISH KING". Contador "LETTERS S ? ? ? …" sempre no ecrã.
 
 ## 10 mundos (cada um com mecânica e cenário diferentes)
-| Mundo | Níveis | Mecânica | Cenário | Letra | Motor |
-|---|---|---|---|---|---|
-| 1 THE FORK | 1–10 | Garfo → mochi | Cozinha, prato | S | aprox (feito: p01-w1) |
-| 2 THE DROP | 11–20 | Comida a cair e partir | Chão de azulejos | Q | queda3d |
-| 3 THE KNIFE | 21–30 | Faca a cortar (melancia, bolo, sabonete) | Tábua de madeira | U | aprox (v04 faca) |
-| 4 THE PRESS | 31–40 | Prensa hidráulica (squish) | Oficina, metal | I | novo |
-| 5 THE THROW | 41–50 | Torta na cara / balão de água | Festa, quintal | S | novo |
-| 6 THE HAMMER | 51–60 | Martelo: chocolate, ovo, copo | Bancada | H | aprox (v06/v10) |
-| 7 THE FALL | 61–70 | Ovo do 10.º andar (vista de cima) | Rua | K | queda3d |
-| 8 THE WHEEL | 71–80 | Roda/carro por cima | Estrada | I | novo |
-| 9 THE GLASS | 81–90 | Vidro e gelo em slow-mo | Fundo preto, luz forte | N | aprox |
-| 10 THE BOSS | 91–100 | Tudo misturado e aleatório, IMPOSSIBLE | Muda a cada nível | G | todos |
+| Mundo | Níveis | Cena | Letra | Pasta |
+|---|---|---|---|---|
+| 1 THE FORK | 1–10 | Garfo → mochi | S | p01-w1-169 |
+| 2 THE DROP | 11–20 | Comida a cair (cookie, donut, Dubai, boba) | Q | p02-w2-169 |
+| 3 THE KNIFE | 21–30 | Faca → melancia (21–25) / bolo espelhado (26–30) | U | p03a/p03b |
+| 4 THE PRESS | 31–40 | Prensa hidráulica (tomate, gelatina, lata, ovo dourado) — cena nova | I | p04-w4-169 |
+| 5 THE THROW | 41–50 | Tarte/balão de água/tinta contra a cara "PIE ME!" — cena nova | S | p05-w5-169 |
+| 6 THE HAMMER | 51–60 | Martelo → esfera de chocolate (v10) / globo de neve (v06) | H | p06a/p06b |
+| 7 THE SPOON | 61–70 | Colher → ovo (v05) / crème brûlée (v07) | K | p07a/p07b |
+| 8 THE MELT | 71–80 | Colher → lava cake (v09) / cocoa bomb (v14) | I | p08a/p08b |
+| 9 THE POP | 81–90 | Agulha → balão (v02) / pedra → vaso (v03) | N | p09a/p09b |
+| 10 THE BOSS | 91–100 | 5 cenas × 2 níveis: tomate, gelado, pudim, gema, ovo quente | G | p10a–p10e |
+(Mudança de 13/12: em vez de criar roda/vidro/queda de altura do zero, os mundos 6–10 reaproveitam cenas aprox que já existiam — `build_rest.py`.)
 
 Velocidade: cada mundo começa um pouco mais rápido do que o anterior começou (mundo 1: 2,4 s → 1,1 s; mundo 10: 0,6 s → 0,3 s).
 
@@ -66,5 +67,6 @@ Velocidade: cada mundo começa um pouco mais rápido do que o anterior começou 
 - [x] Mundo 3 "THE KNIFE" em 2 partes: p03a (faca → melancia, v04, níveis 21–25) + p03b (faca → bolo espelhado, v15, níveis 26–30, letra U) + short s03-letra3 — 13/12
 - [x] Efeitos sonoros da interface (`ui_sfx.py`, misturados pelo montar.py): whoosh+impacto nos cartões, pop nos banners, arpejo na letra encontrada, blip por nível, rumble antes do IMPOSSIBLE — 13/12
 - [x] Mundo 4 "THE PRESS" (p04-w4-169, cena nova: prensa hidráulica; tomate/gelatina/lata, boss ovo dourado com a letra I; som próprio no audio.py) + short s04-letra4 — 13/12
-- [ ] Mundos 5–10, mini-pausas, ecrã final, montagem completa
+- [x] Mundo 5 "THE THROW" (cena nova) + short s05 — 13/12
+- [x] Mundos 6–10 (build_rest.py) + shorts s06–s10, ecrã final (fim/), montagem completa com música 1 (mundos 1–5) e música 2 (mundos 6–10) — 13/12
 - Nota: o mundo 1 foi renderizado antes das faixas escuras laterais do engine169 — refazer o render na montagem final para ficar igual.

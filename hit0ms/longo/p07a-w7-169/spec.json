@@ -1,0 +1,54 @@
+{
+ "pre": 45,
+ "phrase": "SQUISHKING",
+ "found": 6,
+ "levels": [
+  {
+   "level": 61,
+   "secs": 0.56,
+   "hold": 24
+  },
+  {
+   "level": 62,
+   "secs": 0.545,
+   "hold": 24
+  },
+  {
+   "level": 63,
+   "secs": 0.53,
+   "hold": 24
+  },
+  {
+   "level": 64,
+   "secs": 0.515,
+   "hold": 24
+  },
+  {
+   "level": 65,
+   "secs": 0.5,
+   "hold": 24
+  }
+ ],
+ "banners": [
+  {
+   "level": 62,
+   "html": "6 LETTERS FOUND\u2026<br>CAN YOU READ IT YET? \ud83e\udd14",
+   "dur": 24,
+   "when": "start"
+  },
+  {
+   "level": 64,
+   "html": "REMEMBER<br>YOUR LEVEL \ud83d\udc40",
+   "dur": 24,
+   "when": "start"
+  }
+ ],
+ "overlays": [
+  {
+   "from": 0,
+   "to": 45,
+   "dim": true,
+   "html": "<div class='pill'>WORLD 7 / 10</div><div class='big'>THE <b>SPOON</b></div><div class='mid'>LEVELS 61\u201370 \u00b7 PAUSE BEFORE IT CRACKS \ud83e\udd44</div>"
+  }
+ ]
+}

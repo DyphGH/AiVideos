@@ -1,0 +1,81 @@
+{
+ "fps": 30,
+ "attempts": [
+  {
+   "level": 66,
+   "speed": 0.88,
+   "start": 0,
+   "contact": 15,
+   "hold": 24,
+   "rw": 10,
+   "end": 49
+  },
+  {
+   "level": 67,
+   "speed": 0.91,
+   "start": 49,
+   "contact": 63,
+   "hold": 24,
+   "rw": 10,
+   "end": 97
+  },
+  {
+   "level": 68,
+   "speed": 0.93,
+   "start": 97,
+   "contact": 111,
+   "hold": 24,
+   "rw": 10,
+   "end": 145
+  },
+  {
+   "level": 69,
+   "speed": 0.97,
+   "start": 145,
+   "contact": 158,
+   "hold": 24,
+   "rw": 10,
+   "end": 192
+  },
+  {
+   "level": 70,
+   "speed": 1.0,
+   "start": 192,
+   "contact": 205,
+   "hold": 60,
+   "rw": 10,
+   "letter": "K",
+   "imp": true,
+   "end": 275
+  }
+ ],
+ "total": 275,
+ "offset": 0,
+ "loop": false,
+ "levels": 100,
+ "longo": {
+  "found": 6,
+  "total": 10,
+  "phrase": "SQUISHKING"
+ },
+ "overlays": [],
+ "banners": [
+  {
+   "from": 0,
+   "to": 24,
+   "html": "NOW IT'S<br>CR\u00c8ME BR\u00dbL\u00c9E \ud83c\udf6e"
+  },
+  {
+   "from": 145,
+   "to": 165,
+   "html": "NEXT LEVEL HIDES<br>LETTER 7 \ud83d\udd0d"
+  },
+  {
+   "from": 206,
+   "to": 265,
+   "html": "WORLD 8: THE MELT \ud83c\udf6b<br>ONLY 3% GET HERE"
+  }
+ ],
+ "w": 1920,
+ "h": 1080
+}
