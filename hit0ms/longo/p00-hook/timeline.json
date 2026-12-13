@@ -1,0 +1,52 @@
+{
+ "fps": 30,
+ "attempts": [
+  {
+   "level": 98,
+   "speed": 0.64,
+   "start": 0,
+   "contact": 16,
+   "hold": 12,
+   "rw": 10,
+   "imp": true,
+   "end": 38
+  },
+  {
+   "level": 99,
+   "speed": 0.78,
+   "start": 38,
+   "contact": 52,
+   "hold": 12,
+   "rw": 10,
+   "imp": true,
+   "end": 74
+  },
+  {
+   "level": 100,
+   "speed": 1.0,
+   "start": 74,
+   "contact": 84,
+   "hold": 16,
+   "rw": 10,
+   "imp": true,
+   "end": 110
+  }
+ ],
+ "total": 110,
+ "offset": 0,
+ "loop": false,
+ "levels": 100,
+ "longo": {
+  "found": 0,
+  "total": 10,
+  "phrase": "SQUISHKING"
+ },
+ "overlays": [],
+ "banners": [
+  {
+   "from": 0,
+   "to": 200,
+   "html": "ONLY 1 IN 1,000<br>REACHES LEVEL 100 \ud83d\ude33"
+  }
+ ]
+}

@@ -1,0 +1,142 @@
+{
+ "fps": 30,
+ "attempts": [
+  {
+   "level": 1,
+   "speed": 0.46,
+   "start": 105,
+   "contact": 177,
+   "hold": 22,
+   "rw": 10,
+   "end": 209
+  },
+  {
+   "level": 2,
+   "speed": 0.5,
+   "start": 209,
+   "contact": 275,
+   "hold": 22,
+   "rw": 10,
+   "end": 307
+  },
+  {
+   "level": 3,
+   "speed": 0.55,
+   "start": 307,
+   "contact": 367,
+   "hold": 22,
+   "rw": 10,
+   "end": 399
+  },
+  {
+   "level": 4,
+   "speed": 0.59,
+   "start": 399,
+   "contact": 455,
+   "hold": 22,
+   "rw": 10,
+   "end": 487
+  },
+  {
+   "level": 5,
+   "speed": 0.65,
+   "start": 487,
+   "contact": 538,
+   "hold": 22,
+   "rw": 10,
+   "end": 570
+  },
+  {
+   "level": 6,
+   "speed": 0.71,
+   "start": 570,
+   "contact": 616,
+   "hold": 22,
+   "rw": 10,
+   "end": 648
+  },
+  {
+   "level": 7,
+   "speed": 0.79,
+   "start": 648,
+   "contact": 690,
+   "hold": 22,
+   "rw": 10,
+   "end": 722
+  },
+  {
+   "level": 8,
+   "speed": 0.85,
+   "start": 722,
+   "contact": 761,
+   "hold": 22,
+   "rw": 10,
+   "end": 793
+  },
+  {
+   "level": 9,
+   "speed": 0.92,
+   "start": 793,
+   "contact": 829,
+   "hold": 22,
+   "rw": 10,
+   "end": 861
+  },
+  {
+   "level": 10,
+   "speed": 1.0,
+   "start": 861,
+   "contact": 894,
+   "hold": 60,
+   "rw": 10,
+   "letter": "S",
+   "imp": true,
+   "end": 964
+  }
+ ],
+ "total": 964,
+ "offset": 0,
+ "loop": false,
+ "levels": 100,
+ "longo": {
+  "found": 0,
+  "total": 10,
+  "phrase": "SQUISHKING"
+ },
+ "overlays": [
+  {
+   "from": 0,
+   "to": 60,
+   "dim": true,
+   "html": "<div class='pill'>100 LEVELS</div><div class='big'>10 SECRET <b>LETTERS</b><br>ARE HIDDEN<br>IN THIS VIDEO</div><div class='mid'>FIND THEM ALL \ud83d\udc40</div>"
+  },
+  {
+   "from": 60,
+   "to": 105,
+   "dim": true,
+   "html": "<div class='pill'>WORLD 1 / 10</div><div class='big'>THE <b>FORK</b></div><div class='mid'>LEVELS 1\u201310 \u00b7 PAUSE AT 0ms \ud83c\udf74</div>"
+  }
+ ],
+ "banners": [
+  {
+   "from": 307,
+   "to": 357,
+   "html": "REMEMBER YOUR LEVEL \ud83d\udc40"
+  },
+  {
+   "from": 570,
+   "to": 620,
+   "html": "IF YOU'RE STILL HERE<br>YOU'RE TOP 50% \ud83d\udd25"
+  },
+  {
+   "from": 793,
+   "to": 843,
+   "html": "NEXT LEVEL HIDES<br>A SECRET LETTER \ud83d\udd0d"
+  },
+  {
+   "from": 895,
+   "to": 954,
+   "html": "WORLD 2: THE DROP \ud83d\udca5<br>NOBODY PASSES LEVEL 20\u2026"
+  }
+ ]
+}
