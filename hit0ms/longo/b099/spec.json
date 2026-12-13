@@ -1,0 +1,20 @@
+{
+ "pre": 0,
+ "phrase": "SQUISHKING",
+ "found": 9,
+ "levels": [
+  {
+   "level": 99,
+   "secs": 0.32,
+   "hold": 24,
+   "imp": true
+  }
+ ],
+ "banners": [
+  {
+   "level": 99,
+   "html": "LAST LETTER<br>IS NEXT \ud83d\udd0d",
+   "dur": 7
+  }
+ ]
+}

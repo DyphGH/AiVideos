@@ -1,0 +1,143 @@
+{
+ "fps": 30,
+ "attempts": [
+  {
+   "level": 81,
+   "speed": 0.63,
+   "start": 45,
+   "contact": 67,
+   "hold": 34,
+   "rw": 10,
+   "end": 111
+  },
+  {
+   "level": 82,
+   "speed": 0.66,
+   "start": 111,
+   "contact": 132,
+   "hold": 34,
+   "rw": 10,
+   "end": 176
+  },
+  {
+   "level": 83,
+   "speed": 0.69,
+   "start": 176,
+   "contact": 196,
+   "hold": 34,
+   "rw": 10,
+   "end": 240
+  },
+  {
+   "level": 84,
+   "speed": 0.72,
+   "start": 240,
+   "contact": 260,
+   "hold": 34,
+   "rw": 10,
+   "end": 304
+  },
+  {
+   "level": 85,
+   "speed": 0.76,
+   "start": 304,
+   "contact": 323,
+   "hold": 34,
+   "rw": 10,
+   "end": 367
+  },
+  {
+   "level": 86,
+   "speed": 0.8,
+   "start": 367,
+   "contact": 385,
+   "hold": 34,
+   "rw": 10,
+   "end": 429
+  },
+  {
+   "level": 87,
+   "speed": 0.84,
+   "start": 429,
+   "contact": 446,
+   "hold": 34,
+   "rw": 10,
+   "end": 490
+  },
+  {
+   "level": 88,
+   "speed": 0.89,
+   "start": 490,
+   "contact": 506,
+   "hold": 34,
+   "rw": 10,
+   "end": 550
+  },
+  {
+   "level": 89,
+   "speed": 0.94,
+   "start": 550,
+   "contact": 565,
+   "hold": 34,
+   "rw": 10,
+   "end": 609
+  },
+  {
+   "level": 90,
+   "speed": 1.0,
+   "start": 609,
+   "contact": 623,
+   "hold": 64,
+   "rw": 10,
+   "letter": "N",
+   "imp": true,
+   "end": 697
+  }
+ ],
+ "total": 697,
+ "offset": 0,
+ "loop": false,
+ "levels": 100,
+ "longo": {
+  "found": 8,
+  "total": 10,
+  "phrase": "SQUISHKING"
+ },
+ "overlays": [
+  {
+   "from": 0,
+   "to": 45,
+   "dim": true,
+   "html": "<div class='pill'>WORLD 9 / 10</div><div class='big'>THE <b>GLASS</b></div><div class='mid'>LEVELS 81\u201390 \u00b7 SLOW MOTION \u00b7 PAUSE BEFORE THE BALL TOUCHES \ud83d\udc8e</div>"
+  }
+ ],
+ "banners": [
+  {
+   "from": 111,
+   "to": 129,
+   "html": "8 LETTERS\u2026<br>2 TO GO \ud83d\udd25"
+  },
+  {
+   "from": 240,
+   "to": 256,
+   "html": "ONLY 1%<br>GET HERE \ud83d\ude33"
+  },
+  {
+   "from": 429,
+   "to": 444,
+   "html": "WINE, ICE<br>OR BOTTLE? \ud83c\udf77"
+  },
+  {
+   "from": 550,
+   "to": 564,
+   "html": "NEXT LEVEL HIDES<br>LETTER 9 \ud83d\udd0d"
+  },
+  {
+   "from": 624,
+   "to": 683,
+   "html": "FINAL WORLD \ud83d\udc80<br>THE BOSS"
+  }
+ ],
+ "w": 1920,
+ "h": 1080
+}

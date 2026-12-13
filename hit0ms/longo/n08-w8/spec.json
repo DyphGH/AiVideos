@@ -1,0 +1,95 @@
+{
+ "pre": 45,
+ "phrase": "SQUISHKING",
+ "found": 7,
+ "overlays": [
+  {
+   "from": 0,
+   "to": 45,
+   "dim": true,
+   "html": "<div class='pill'>WORLD 8 / 10</div><div class='big'>THE <b>WHEEL</b></div><div class='mid'>LEVELS 71\u201380 \u00b7 PAUSE BEFORE THE TYRE TOUCHES IT \ud83d\ude99</div>"
+  }
+ ],
+ "levels": [
+  {
+   "level": 71,
+   "secs": 0.9,
+   "hold": 26
+  },
+  {
+   "level": 72,
+   "secs": 0.85,
+   "hold": 26
+  },
+  {
+   "level": 73,
+   "secs": 0.8,
+   "hold": 26
+  },
+  {
+   "level": 74,
+   "secs": 0.76,
+   "hold": 26
+  },
+  {
+   "level": 75,
+   "secs": 0.72,
+   "hold": 26
+  },
+  {
+   "level": 76,
+   "secs": 0.68,
+   "hold": 26
+  },
+  {
+   "level": 77,
+   "secs": 0.64,
+   "hold": 26
+  },
+  {
+   "level": 78,
+   "secs": 0.6,
+   "hold": 26
+  },
+  {
+   "level": 79,
+   "secs": 0.56,
+   "hold": 26
+  },
+  {
+   "level": 80,
+   "secs": 0.52,
+   "hold": 60,
+   "letter": "I",
+   "imp": true
+  }
+ ],
+ "banners": [
+  {
+   "level": 72,
+   "html": "ONLY 3%<br>GET HERE \ud83d\ude33",
+   "dur": 20
+  },
+  {
+   "level": 74,
+   "html": "WHICH ONE WOULD<br>YOU SAVE? \ud83c\udf49\ud83e\udd6b",
+   "dur": 18
+  },
+  {
+   "level": 77,
+   "html": "7 LETTERS\u2026<br>3 TO GO \ud83d\udd25",
+   "dur": 16
+  },
+  {
+   "level": 79,
+   "html": "NEXT LEVEL HIDES<br>LETTER 8 \ud83d\udd0d",
+   "dur": 15
+  },
+  {
+   "level": 80,
+   "when": "after",
+   "html": "WORLD 9: THE GLASS \ud83d\udc8e<br>SLOW MOTION\u2026",
+   "dur": 59
+  }
+ ]
+}

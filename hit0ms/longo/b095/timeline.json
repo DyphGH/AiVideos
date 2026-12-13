@@ -1,0 +1,34 @@
+{
+ "fps": 30,
+ "attempts": [
+  {
+   "level": 95,
+   "speed": 1.0,
+   "start": 0,
+   "contact": 12,
+   "hold": 24,
+   "rw": 10,
+   "imp": true,
+   "end": 46
+  }
+ ],
+ "total": 46,
+ "offset": 0,
+ "loop": false,
+ "levels": 100,
+ "longo": {
+  "found": 9,
+  "total": 10,
+  "phrase": "SQUISHKING"
+ },
+ "overlays": [],
+ "banners": [
+  {
+   "from": 0,
+   "to": 10,
+   "html": "5 LEVELS LEFT\u2026<br>DON'T BLINK \ud83d\udd25"
+  }
+ ],
+ "w": 1920,
+ "h": 1080
+}

@@ -1,0 +1,20 @@
+{
+ "pre": 0,
+ "phrase": "SQUISHKING",
+ "found": 9,
+ "levels": [
+  {
+   "level": 95,
+   "secs": 0.4,
+   "hold": 24,
+   "imp": true
+  }
+ ],
+ "banners": [
+  {
+   "level": 95,
+   "html": "5 LEVELS LEFT\u2026<br>DON'T BLINK \ud83d\udd25",
+   "dur": 10
+  }
+ ]
+}

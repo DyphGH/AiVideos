@@ -11,22 +11,21 @@ Can you pause at EXACTLY 0ms? 🤯 100 levels, 10 worlds, and every level is fas
 🔍 10 SECRET LETTERS are hidden in this video — they only appear at 0ms. Find them all and they spell a secret phrase.
 👇 Comment your LEVEL + the SECRET PHRASE (example: LV 64 · ______ ____)
 
-0:00 Level 100 (preview)
-<tempo> World 1 – The Fork
-<tempo> World 2 – The Drop
-<tempo> World 3 – The Knife
-<tempo> World 4 – The Press
-<tempo> World 5 – The Throw
-<tempo> World 6 – The Hammer
-<tempo> World 7 – The Spoon
-<tempo> World 8 – The Melt
-<tempo> World 9 – The Pop
-<tempo> World 10 – The Boss
+0:00 World 1 – The Fork
+0:35 World 2 – The Drop
+1:00 World 3 – The Knife
+1:25 World 4 – The Press
+1:47 World 5 – The Throw
+2:09 World 6 – The Hammer
+2:30 World 7 – The Fall
+2:52 World 8 – The Wheel
+3:13 World 9 – The Glass
+3:37 World 10 – The Boss
 
 Follow @hit0ms for daily 0ms challenges!
 #pausechallenge #reactiontime #0ms #satisfying #100levels
 ```
-(os tempos dos capítulos estão em `capitulos.txt`, gerado na montagem)
+(capítulos de `capitulos.txt`, gerado na montagem de 13/12 — 4:02)
 
 - Público: não é para crianças (madeForKids false). Conteúdo alterado/sintético: sim (3D/IA).
 - Comentário fixado: "Comment your LEVEL + the SECRET PHRASE 👇 First 10 correct answers get pinned 🏆"

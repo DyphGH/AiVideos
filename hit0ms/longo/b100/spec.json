@@ -1,0 +1,22 @@
+{
+ "pre": 0,
+ "phrase": "SQUISHKING",
+ "found": 9,
+ "levels": [
+  {
+   "level": 100,
+   "secs": 0.3,
+   "hold": 70,
+   "imp": true,
+   "letter": "G"
+  }
+ ],
+ "banners": [
+  {
+   "level": 100,
+   "when": "after",
+   "html": "YOU MADE IT! \ud83c\udfc6<br>LEVEL 100",
+   "dur": 69
+  }
+ ]
+}

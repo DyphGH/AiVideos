@@ -47,3 +47,5 @@ hit0ms/longo/render.done
 hit0ms/longo/render.progress
 hit0ms/longo/fim/video_fim.mkv
 hit0ms/longo/fim/fim.wav
+hit0ms/longo/*/__pycache__/
+hit0ms/longo/render.progress2

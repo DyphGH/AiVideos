@@ -1,0 +1,41 @@
+{
+ "fps": 30,
+ "attempts": [
+  {
+   "level": 91,
+   "speed": 1.0,
+   "start": 60,
+   "contact": 75,
+   "hold": 24,
+   "rw": 10,
+   "imp": true,
+   "end": 109
+  }
+ ],
+ "total": 109,
+ "offset": 0,
+ "loop": false,
+ "levels": 100,
+ "longo": {
+  "found": 9,
+  "total": 10,
+  "phrase": "SQUISHKING"
+ },
+ "overlays": [
+  {
+   "from": 0,
+   "to": 60,
+   "dim": true,
+   "html": "<div class='pill'>WORLD 10 / 10</div><div class='big'>THE <b>BOSS</b></div><div class='mid'>LEVELS 91\u2013100 \u00b7 EVERY LEVEL A DIFFERENT WORLD \ud83d\udc80</div>"
+  }
+ ],
+ "banners": [
+  {
+   "from": 60,
+   "to": 73,
+   "html": "EVERY LEVEL A<br>DIFFERENT WORLD \ud83d\udc80"
+  }
+ ],
+ "w": 1920,
+ "h": 1080
+}

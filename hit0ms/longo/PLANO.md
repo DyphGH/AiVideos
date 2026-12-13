@@ -18,12 +18,12 @@ Junção das ideias 1 (100 níveis) + 3 (palavra/frase secreta). Alvo: 8–10 mi
 | 3 THE KNIFE | 21–30 | Faca → melancia (21–25) / bolo espelhado (26–30) | U | p03a/p03b |
 | 4 THE PRESS | 31–40 | Prensa hidráulica (tomate, gelatina, lata, ovo dourado) — cena nova | I | p04-w4-169 |
 | 5 THE THROW | 41–50 | Tarte/balão de água/tinta contra a cara "PIE ME!" — cena nova | S | p05-w5-169 |
-| 6 THE HAMMER | 51–60 | Martelo → esfera de chocolate (v10) / globo de neve (v06) | H | p06a/p06b |
-| 7 THE SPOON | 61–70 | Colher → ovo (v05) / crème brûlée (v07) | K | p07a/p07b |
-| 8 THE MELT | 71–80 | Colher → lava cake (v09) / cocoa bomb (v14) | I | p08a/p08b |
-| 9 THE POP | 81–90 | Agulha → balão (v02) / pedra → vaso (v03) | N | p09a/p09b |
-| 10 THE BOSS | 91–100 | 5 cenas × 2 níveis: tomate, gelado, pudim, gema, ovo quente | G | p10a–p10e |
-(Mudança de 13/12: em vez de criar roda/vidro/queda de altura do zero, os mundos 6–10 reaproveitam cenas aprox que já existiam — `build_rest.py`.)
+| 6 THE HAMMER | 51–60 | Martelo numa bancada de oficina: tablete de chocolate, ovo, copo de vidro; boss ovo de chocolate em folha dourada; twist FAKE-OUT nos níveis 56–57 — cena nova | H | n06-w6 |
+| 7 THE FALL | 61–70 | Queda do 10.º andar para a rua (câmara de cima, a sombra fecha-se): ovo, balão de água, melancia; boss ovo de avestruz — cena nova | K | n07-w7 |
+| 8 THE WHEEL | 71–80 | Roda de monster truck a passar por cima na estrada: melancia, ketchup, lata; boss abóbora dourada — cena nova | I | n08-w8 |
+| 9 THE GLASS | 81–90 | Bola de aço sobre copo de vinho, cubo de gelo, garrafa; boss diamante; fundo preto, luz forte, SLOW-MO ×4 — cena nova | N | n09-w9 |
+| 10 THE BOSS | 91–100 | Cada nível um mundo diferente (garfo, queda, faca, tinta, martelo, rua, prensa, roda, vidro) e o 100 = prensa + ovo dourado | G | b091–b100 |
+(13/12, pedido do Daniel: os mundos 6–10 foram refeitos como combinado — `comum/kit.js` + `comum/sfxlib.py`, `build_boss.py`. Shorts das letras 6–10: t06–t10, sem o contador de letras.)
 
 Velocidade: cada mundo começa um pouco mais rápido do que o anterior começou (mundo 1: 2,4 s → 1,1 s; mundo 10: 0,6 s → 0,3 s).
 

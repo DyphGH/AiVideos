@@ -1,0 +1,35 @@
+{
+ "fps": 30,
+ "attempts": [
+  {
+   "level": 100,
+   "speed": 1.0,
+   "start": 0,
+   "contact": 9,
+   "hold": 70,
+   "rw": 10,
+   "letter": "G",
+   "imp": true,
+   "end": 89
+  }
+ ],
+ "total": 89,
+ "offset": 0,
+ "loop": false,
+ "levels": 100,
+ "longo": {
+  "found": 9,
+  "total": 10,
+  "phrase": "SQUISHKING"
+ },
+ "overlays": [],
+ "banners": [
+  {
+   "from": 10,
+   "to": 79,
+   "html": "YOU MADE IT! \ud83c\udfc6<br>LEVEL 100"
+  }
+ ],
+ "w": 1920,
+ "h": 1080
+}

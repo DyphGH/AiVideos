@@ -1,0 +1,28 @@
+{
+ "pre": 60,
+ "phrase": "SQUISHKING",
+ "found": 9,
+ "levels": [
+  {
+   "level": 91,
+   "secs": 0.5,
+   "hold": 24,
+   "imp": true
+  }
+ ],
+ "banners": [
+  {
+   "level": 91,
+   "html": "EVERY LEVEL A<br>DIFFERENT WORLD \ud83d\udc80",
+   "dur": 13
+  }
+ ],
+ "overlays": [
+  {
+   "from": 0,
+   "to": 60,
+   "dim": true,
+   "html": "<div class='pill'>WORLD 10 / 10</div><div class='big'>THE <b>BOSS</b></div><div class='mid'>LEVELS 91\u2013100 \u00b7 EVERY LEVEL A DIFFERENT WORLD \ud83d\udc80</div>"
+  }
+ ]
+}

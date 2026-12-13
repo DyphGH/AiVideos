@@ -1,0 +1,95 @@
+{
+ "pre": 45,
+ "phrase": "SQUISHKING",
+ "found": 8,
+ "overlays": [
+  {
+   "from": 0,
+   "to": 45,
+   "dim": true,
+   "html": "<div class='pill'>WORLD 9 / 10</div><div class='big'>THE <b>GLASS</b></div><div class='mid'>LEVELS 81\u201390 \u00b7 SLOW MOTION \u00b7 PAUSE BEFORE THE BALL TOUCHES \ud83d\udc8e</div>"
+  }
+ ],
+ "levels": [
+  {
+   "level": 81,
+   "secs": 0.75,
+   "hold": 34
+  },
+  {
+   "level": 82,
+   "secs": 0.71,
+   "hold": 34
+  },
+  {
+   "level": 83,
+   "secs": 0.68,
+   "hold": 34
+  },
+  {
+   "level": 84,
+   "secs": 0.65,
+   "hold": 34
+  },
+  {
+   "level": 85,
+   "secs": 0.62,
+   "hold": 34
+  },
+  {
+   "level": 86,
+   "secs": 0.59,
+   "hold": 34
+  },
+  {
+   "level": 87,
+   "secs": 0.56,
+   "hold": 34
+  },
+  {
+   "level": 88,
+   "secs": 0.53,
+   "hold": 34
+  },
+  {
+   "level": 89,
+   "secs": 0.5,
+   "hold": 34
+  },
+  {
+   "level": 90,
+   "secs": 0.47,
+   "hold": 64,
+   "letter": "N",
+   "imp": true
+  }
+ ],
+ "banners": [
+  {
+   "level": 82,
+   "html": "8 LETTERS\u2026<br>2 TO GO \ud83d\udd25",
+   "dur": 18
+  },
+  {
+   "level": 84,
+   "html": "ONLY 1%<br>GET HERE \ud83d\ude33",
+   "dur": 16
+  },
+  {
+   "level": 87,
+   "html": "WINE, ICE<br>OR BOTTLE? \ud83c\udf77",
+   "dur": 15
+  },
+  {
+   "level": 89,
+   "html": "NEXT LEVEL HIDES<br>LETTER 9 \ud83d\udd0d",
+   "dur": 14
+  },
+  {
+   "level": 90,
+   "when": "after",
+   "html": "FINAL WORLD \ud83d\udc80<br>THE BOSS",
+   "dur": 59
+  }
+ ]
+}

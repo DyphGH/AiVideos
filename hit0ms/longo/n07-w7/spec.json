@@ -1,0 +1,95 @@
+{
+ "pre": 45,
+ "phrase": "SQUISHKING",
+ "found": 6,
+ "overlays": [
+  {
+   "from": 0,
+   "to": 45,
+   "dim": true,
+   "html": "<div class='pill'>WORLD 7 / 10</div><div class='big'>THE <b>FALL</b></div><div class='mid'>LEVELS 61\u201370 \u00b7 10 FLOORS DOWN \u00b7 PAUSE BEFORE IT LANDS \ud83c\udfe2</div>"
+  }
+ ],
+ "levels": [
+  {
+   "level": 61,
+   "secs": 0.95,
+   "hold": 24
+  },
+  {
+   "level": 62,
+   "secs": 0.9,
+   "hold": 24
+  },
+  {
+   "level": 63,
+   "secs": 0.86,
+   "hold": 24
+  },
+  {
+   "level": 64,
+   "secs": 0.82,
+   "hold": 24
+  },
+  {
+   "level": 65,
+   "secs": 0.78,
+   "hold": 24
+  },
+  {
+   "level": 66,
+   "secs": 0.74,
+   "hold": 24
+  },
+  {
+   "level": 67,
+   "secs": 0.7,
+   "hold": 24
+  },
+  {
+   "level": 68,
+   "secs": 0.66,
+   "hold": 24
+  },
+  {
+   "level": 69,
+   "secs": 0.62,
+   "hold": 24
+  },
+  {
+   "level": 70,
+   "secs": 0.58,
+   "hold": 60,
+   "letter": "K",
+   "imp": true
+  }
+ ],
+ "banners": [
+  {
+   "level": 62,
+   "html": "WATCH THE<br>SHADOW \ud83d\udc40",
+   "dur": 22
+  },
+  {
+   "level": 64,
+   "html": "6 LETTERS\u2026<br>CAN YOU READ IT YET? \ud83e\udd14",
+   "dur": 20
+  },
+  {
+   "level": 67,
+   "html": "ONLY 3%<br>GET HERE \ud83d\ude33",
+   "dur": 18
+  },
+  {
+   "level": 69,
+   "html": "NEXT LEVEL HIDES<br>LETTER 7 \ud83d\udd0d",
+   "dur": 16
+  },
+  {
+   "level": 70,
+   "when": "after",
+   "html": "WORLD 8: THE WHEEL \ud83d\ude99<br>NOTHING SURVIVES",
+   "dur": 59
+  }
+ ]
+}

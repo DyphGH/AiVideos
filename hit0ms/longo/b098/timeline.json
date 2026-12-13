@@ -1,0 +1,28 @@
+{
+ "fps": 30,
+ "attempts": [
+  {
+   "level": 98,
+   "speed": 1.0,
+   "start": 0,
+   "contact": 10,
+   "hold": 24,
+   "rw": 10,
+   "imp": true,
+   "end": 44
+  }
+ ],
+ "total": 44,
+ "offset": 0,
+ "loop": false,
+ "levels": 100,
+ "longo": {
+  "found": 9,
+  "total": 10,
+  "phrase": "SQUISHKING"
+ },
+ "overlays": [],
+ "banners": [],
+ "w": 1920,
+ "h": 1080
+}

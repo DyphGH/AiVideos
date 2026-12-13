@@ -1,0 +1,143 @@
+{
+ "fps": 30,
+ "attempts": [
+  {
+   "level": 61,
+   "speed": 0.61,
+   "start": 45,
+   "contact": 73,
+   "hold": 24,
+   "rw": 10,
+   "end": 107
+  },
+  {
+   "level": 62,
+   "speed": 0.64,
+   "start": 107,
+   "contact": 134,
+   "hold": 24,
+   "rw": 10,
+   "end": 168
+  },
+  {
+   "level": 63,
+   "speed": 0.67,
+   "start": 168,
+   "contact": 194,
+   "hold": 24,
+   "rw": 10,
+   "end": 228
+  },
+  {
+   "level": 64,
+   "speed": 0.71,
+   "start": 228,
+   "contact": 253,
+   "hold": 24,
+   "rw": 10,
+   "end": 287
+  },
+  {
+   "level": 65,
+   "speed": 0.74,
+   "start": 287,
+   "contact": 310,
+   "hold": 24,
+   "rw": 10,
+   "end": 344
+  },
+  {
+   "level": 66,
+   "speed": 0.78,
+   "start": 344,
+   "contact": 366,
+   "hold": 24,
+   "rw": 10,
+   "end": 400
+  },
+  {
+   "level": 67,
+   "speed": 0.83,
+   "start": 400,
+   "contact": 421,
+   "hold": 24,
+   "rw": 10,
+   "end": 455
+  },
+  {
+   "level": 68,
+   "speed": 0.88,
+   "start": 455,
+   "contact": 475,
+   "hold": 24,
+   "rw": 10,
+   "end": 509
+  },
+  {
+   "level": 69,
+   "speed": 0.94,
+   "start": 509,
+   "contact": 528,
+   "hold": 24,
+   "rw": 10,
+   "end": 562
+  },
+  {
+   "level": 70,
+   "speed": 1.0,
+   "start": 562,
+   "contact": 579,
+   "hold": 60,
+   "rw": 10,
+   "letter": "K",
+   "imp": true,
+   "end": 649
+  }
+ ],
+ "total": 649,
+ "offset": 0,
+ "loop": false,
+ "levels": 100,
+ "longo": {
+  "found": 6,
+  "total": 10,
+  "phrase": "SQUISHKING"
+ },
+ "overlays": [
+  {
+   "from": 0,
+   "to": 45,
+   "dim": true,
+   "html": "<div class='pill'>WORLD 7 / 10</div><div class='big'>THE <b>FALL</b></div><div class='mid'>LEVELS 61\u201370 \u00b7 10 FLOORS DOWN \u00b7 PAUSE BEFORE IT LANDS \ud83c\udfe2</div>"
+  }
+ ],
+ "banners": [
+  {
+   "from": 107,
+   "to": 129,
+   "html": "WATCH THE<br>SHADOW \ud83d\udc40"
+  },
+  {
+   "from": 228,
+   "to": 248,
+   "html": "6 LETTERS\u2026<br>CAN YOU READ IT YET? \ud83e\udd14"
+  },
+  {
+   "from": 400,
+   "to": 418,
+   "html": "ONLY 3%<br>GET HERE \ud83d\ude33"
+  },
+  {
+   "from": 509,
+   "to": 525,
+   "html": "NEXT LEVEL HIDES<br>LETTER 7 \ud83d\udd0d"
+  },
+  {
+   "from": 580,
+   "to": 639,
+   "html": "WORLD 8: THE WHEEL \ud83d\ude99<br>NOTHING SURVIVES"
+  }
+ ],
+ "w": 1920,
+ "h": 1080
+}

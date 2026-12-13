@@ -1,0 +1,143 @@
+{
+ "fps": 30,
+ "attempts": [
+  {
+   "level": 71,
+   "speed": 0.58,
+   "start": 45,
+   "contact": 72,
+   "hold": 26,
+   "rw": 10,
+   "end": 108
+  },
+  {
+   "level": 72,
+   "speed": 0.61,
+   "start": 108,
+   "contact": 134,
+   "hold": 26,
+   "rw": 10,
+   "end": 170
+  },
+  {
+   "level": 73,
+   "speed": 0.65,
+   "start": 170,
+   "contact": 194,
+   "hold": 26,
+   "rw": 10,
+   "end": 230
+  },
+  {
+   "level": 74,
+   "speed": 0.68,
+   "start": 230,
+   "contact": 253,
+   "hold": 26,
+   "rw": 10,
+   "end": 289
+  },
+  {
+   "level": 75,
+   "speed": 0.72,
+   "start": 289,
+   "contact": 311,
+   "hold": 26,
+   "rw": 10,
+   "end": 347
+  },
+  {
+   "level": 76,
+   "speed": 0.76,
+   "start": 347,
+   "contact": 367,
+   "hold": 26,
+   "rw": 10,
+   "end": 403
+  },
+  {
+   "level": 77,
+   "speed": 0.81,
+   "start": 403,
+   "contact": 422,
+   "hold": 26,
+   "rw": 10,
+   "end": 458
+  },
+  {
+   "level": 78,
+   "speed": 0.87,
+   "start": 458,
+   "contact": 476,
+   "hold": 26,
+   "rw": 10,
+   "end": 512
+  },
+  {
+   "level": 79,
+   "speed": 0.93,
+   "start": 512,
+   "contact": 529,
+   "hold": 26,
+   "rw": 10,
+   "end": 565
+  },
+  {
+   "level": 80,
+   "speed": 1.0,
+   "start": 565,
+   "contact": 581,
+   "hold": 60,
+   "rw": 10,
+   "letter": "I",
+   "imp": true,
+   "end": 651
+  }
+ ],
+ "total": 651,
+ "offset": 0,
+ "loop": false,
+ "levels": 100,
+ "longo": {
+  "found": 7,
+  "total": 10,
+  "phrase": "SQUISHKING"
+ },
+ "overlays": [
+  {
+   "from": 0,
+   "to": 45,
+   "dim": true,
+   "html": "<div class='pill'>WORLD 8 / 10</div><div class='big'>THE <b>WHEEL</b></div><div class='mid'>LEVELS 71\u201380 \u00b7 PAUSE BEFORE THE TYRE TOUCHES IT \ud83d\ude99</div>"
+  }
+ ],
+ "banners": [
+  {
+   "from": 108,
+   "to": 128,
+   "html": "ONLY 3%<br>GET HERE \ud83d\ude33"
+  },
+  {
+   "from": 230,
+   "to": 248,
+   "html": "WHICH ONE WOULD<br>YOU SAVE? \ud83c\udf49\ud83e\udd6b"
+  },
+  {
+   "from": 403,
+   "to": 419,
+   "html": "7 LETTERS\u2026<br>3 TO GO \ud83d\udd25"
+  },
+  {
+   "from": 512,
+   "to": 527,
+   "html": "NEXT LEVEL HIDES<br>LETTER 8 \ud83d\udd0d"
+  },
+  {
+   "from": 582,
+   "to": 641,
+   "html": "WORLD 9: THE GLASS \ud83d\udc8e<br>SLOW MOTION\u2026"
+  }
+ ],
+ "w": 1920,
+ "h": 1080
+}

@@ -1,0 +1,95 @@
+{
+ "pre": 45,
+ "phrase": "SQUISHKING",
+ "found": 5,
+ "overlays": [
+  {
+   "from": 0,
+   "to": 45,
+   "dim": true,
+   "html": "<div class='pill'>WORLD 6 / 10</div><div class='big'>THE <b>HAMMER</b></div><div class='mid'>LEVELS 51\u201360 \u00b7 SECOND HALF \u00b7 PAUSE BEFORE IT HITS \ud83d\udd28</div>"
+  }
+ ],
+ "levels": [
+  {
+   "level": 51,
+   "secs": 0.75,
+   "hold": 24
+  },
+  {
+   "level": 52,
+   "secs": 0.72,
+   "hold": 24
+  },
+  {
+   "level": 53,
+   "secs": 0.69,
+   "hold": 24
+  },
+  {
+   "level": 54,
+   "secs": 0.66,
+   "hold": 24
+  },
+  {
+   "level": 55,
+   "secs": 0.63,
+   "hold": 24
+  },
+  {
+   "level": 56,
+   "secs": 1.1,
+   "hold": 24
+  },
+  {
+   "level": 57,
+   "secs": 1.05,
+   "hold": 24
+  },
+  {
+   "level": 58,
+   "secs": 0.58,
+   "hold": 24
+  },
+  {
+   "level": 59,
+   "secs": 0.55,
+   "hold": 24
+  },
+  {
+   "level": 60,
+   "secs": 0.52,
+   "hold": 60,
+   "letter": "H",
+   "imp": true
+  }
+ ],
+ "banners": [
+  {
+   "level": 52,
+   "html": "HALFWAY CLUB \ud83c\udfc1<br>ONLY 8% ARE HERE",
+   "dur": 22
+  },
+  {
+   "level": 54,
+   "html": "CHOCOLATE, EGG<br>OR GLASS? \ud83e\udd14",
+   "dur": 20
+  },
+  {
+   "level": 56,
+   "html": "FAKE-OUT! \ud83d\ude08<br>IT STOPS FIRST",
+   "dur": 32
+  },
+  {
+   "level": 59,
+   "html": "NEXT LEVEL HIDES<br>LETTER 6 \ud83d\udd0d",
+   "dur": 16
+  },
+  {
+   "level": 60,
+   "when": "after",
+   "html": "WORLD 7: THE FALL \ud83c\udfe2<br>10 FLOORS DOWN\u2026",
+   "dur": 59
+  }
+ ]
+}

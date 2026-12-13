@@ -1,0 +1,143 @@
+{
+ "fps": 30,
+ "attempts": [
+  {
+   "level": 51,
+   "speed": 0.69,
+   "start": 45,
+   "contact": 67,
+   "hold": 24,
+   "rw": 10,
+   "end": 101
+  },
+  {
+   "level": 52,
+   "speed": 0.72,
+   "start": 101,
+   "contact": 123,
+   "hold": 24,
+   "rw": 10,
+   "end": 157
+  },
+  {
+   "level": 53,
+   "speed": 0.75,
+   "start": 157,
+   "contact": 178,
+   "hold": 24,
+   "rw": 10,
+   "end": 212
+  },
+  {
+   "level": 54,
+   "speed": 0.79,
+   "start": 212,
+   "contact": 232,
+   "hold": 24,
+   "rw": 10,
+   "end": 266
+  },
+  {
+   "level": 55,
+   "speed": 0.83,
+   "start": 266,
+   "contact": 285,
+   "hold": 24,
+   "rw": 10,
+   "end": 319
+  },
+  {
+   "level": 56,
+   "speed": 0.47,
+   "start": 319,
+   "contact": 352,
+   "hold": 24,
+   "rw": 10,
+   "end": 386
+  },
+  {
+   "level": 57,
+   "speed": 0.5,
+   "start": 386,
+   "contact": 418,
+   "hold": 24,
+   "rw": 10,
+   "end": 452
+  },
+  {
+   "level": 58,
+   "speed": 0.9,
+   "start": 452,
+   "contact": 469,
+   "hold": 24,
+   "rw": 10,
+   "end": 503
+  },
+  {
+   "level": 59,
+   "speed": 0.95,
+   "start": 503,
+   "contact": 519,
+   "hold": 24,
+   "rw": 10,
+   "end": 553
+  },
+  {
+   "level": 60,
+   "speed": 1.0,
+   "start": 553,
+   "contact": 569,
+   "hold": 60,
+   "rw": 10,
+   "letter": "H",
+   "imp": true,
+   "end": 639
+  }
+ ],
+ "total": 639,
+ "offset": 0,
+ "loop": false,
+ "levels": 100,
+ "longo": {
+  "found": 5,
+  "total": 10,
+  "phrase": "SQUISHKING"
+ },
+ "overlays": [
+  {
+   "from": 0,
+   "to": 45,
+   "dim": true,
+   "html": "<div class='pill'>WORLD 6 / 10</div><div class='big'>THE <b>HAMMER</b></div><div class='mid'>LEVELS 51\u201360 \u00b7 SECOND HALF \u00b7 PAUSE BEFORE IT HITS \ud83d\udd28</div>"
+  }
+ ],
+ "banners": [
+  {
+   "from": 101,
+   "to": 123,
+   "html": "HALFWAY CLUB \ud83c\udfc1<br>ONLY 8% ARE HERE"
+  },
+  {
+   "from": 212,
+   "to": 232,
+   "html": "CHOCOLATE, EGG<br>OR GLASS? \ud83e\udd14"
+  },
+  {
+   "from": 319,
+   "to": 351,
+   "html": "FAKE-OUT! \ud83d\ude08<br>IT STOPS FIRST"
+  },
+  {
+   "from": 503,
+   "to": 519,
+   "html": "NEXT LEVEL HIDES<br>LETTER 6 \ud83d\udd0d"
+  },
+  {
+   "from": 570,
+   "to": 629,
+   "html": "WORLD 7: THE FALL \ud83c\udfe2<br>10 FLOORS DOWN\u2026"
+  }
+ ],
+ "w": 1920,
+ "h": 1080
+}

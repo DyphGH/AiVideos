@@ -103,7 +103,7 @@ window.renderAt=async(f0)=>{const fps=TL.fps;const f=(f0+TL.offset)%TL.total;con
   if(TL.longo){const L=TL.longo;const boss=!!a.letter;
     $('secret').querySelector('.c').innerHTML=boss?`SECRET LETTER <b>${a.letter}</b> FOUND!`:'PERFECT TIMING ✅';
     $('secret').querySelector('.a').textContent=boss?`0 ms · LETTER ${L.found+1} / ${L.total}`:'0 ms';
-    const got=L.found+(boss&&k>=0?1:0);$('letters').style.display='block';
+    const got=L.found+(boss&&k>=0?1:0);$('letters').style.display=TL.hideLetters?'none':'block';
     $('letters').innerHTML='LETTERS '+Array.from({length:L.total},(_,q)=>q<got?`<b class="on">${L.phrase[q]}</b>`:'<b>?</b>').join('');
     const ov=(TL.overlays||[]).find(o=>f>=o.from&&f<o.to);$('ov').style.display=ov?'flex':'none';if(ov){$('ov').innerHTML=ov.html;$('ov').classList.toggle('dim',!!ov.dim);}
     const bn=(TL.banners||[]).find(o=>f>=o.from&&f<o.to);$('ban').style.display=bn&&k!==0?'block':'none';if(bn&&k!==0)$('lvbig').style.display='none';if(bn)$('ban').innerHTML=bn.html;
