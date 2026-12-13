@@ -70,3 +70,6 @@ Velocidade: cada mundo começa um pouco mais rápido do que o anterior começou 
 - [x] Mundo 5 "THE THROW" (cena nova) + short s05 — 13/12
 - [x] Mundos 6–10 (build_rest.py) + shorts s06–s10, ecrã final (fim/), montagem completa com música 1 (mundos 1–5) e música 2 (mundos 6–10) — 13/12
 - Nota: o mundo 1 foi renderizado antes das faixas escuras laterais do engine169 — refazer o render na montagem final para ficar igual.
+
+## Nota (13/12) — shorts das letras
+O contador "LETTERS S Q U …" no fundo dos shorts mostrava as letras anteriores (no short 10 aparecia a frase inteira). Nos MP4 entregues foi tapado com uma faixa "LETTER n OF 10 · FIND THEM ALL" (ffmpeg drawbox/drawtext). Em shorts futuros: pôr `found:0` no timeline do short (ou esconder #letters) para não revelar a frase.
