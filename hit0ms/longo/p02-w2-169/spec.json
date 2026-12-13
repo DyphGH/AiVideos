@@ -1,0 +1,9 @@
+{"pre":45,"phrase":"SQUISHKING","found":1,
+ "overlays":[{"from":0,"to":45,"dim":true,"html":"<div class='pill'>WORLD 2 / 10</div><div class='big'>THE <b>DROP</b></div><div class='mid'>LEVELS 11–20 · PAUSE BEFORE IT HITS THE FLOOR 💥</div>"}],
+ "levels":[{"level":11,"secs":1.6},{"level":12,"secs":1.5},{"level":13,"secs":1.4},{"level":14,"secs":1.3},{"level":15,"secs":1.2},
+           {"level":16,"secs":1.1},{"level":17,"secs":1.0},{"level":18,"secs":0.92},{"level":19,"secs":0.85},{"level":20,"secs":0.75,"hold":60,"letter":"Q","imp":true}],
+ "banners":[{"level":12,"html":"YOU FOUND 1 LETTER…<br>9 TO GO 👀","dur":45},
+            {"level":15,"html":"STILL HERE?<br>YOU'RE TOP 40% 🔥","dur":40},
+            {"level":17,"html":"ONLY 30% PASS<br>LEVEL 20… 😳","dur":35},
+            {"level":19,"html":"NEXT LEVEL HIDES<br>LETTER 2 🔍","dur":30},
+            {"level":20,"when":"after","html":"WORLD 3: THE KNIFE 🔪<br>COMING UP…","dur":59}]}

@@ -1,0 +1,143 @@
+{
+ "fps": 30,
+ "attempts": [
+  {
+   "level": 11,
+   "speed": 0.47,
+   "start": 45,
+   "contact": 93,
+   "hold": 22,
+   "rw": 10,
+   "end": 125
+  },
+  {
+   "level": 12,
+   "speed": 0.5,
+   "start": 125,
+   "contact": 170,
+   "hold": 22,
+   "rw": 10,
+   "end": 202
+  },
+  {
+   "level": 13,
+   "speed": 0.54,
+   "start": 202,
+   "contact": 244,
+   "hold": 22,
+   "rw": 10,
+   "end": 276
+  },
+  {
+   "level": 14,
+   "speed": 0.58,
+   "start": 276,
+   "contact": 315,
+   "hold": 22,
+   "rw": 10,
+   "end": 347
+  },
+  {
+   "level": 15,
+   "speed": 0.63,
+   "start": 347,
+   "contact": 383,
+   "hold": 22,
+   "rw": 10,
+   "end": 415
+  },
+  {
+   "level": 16,
+   "speed": 0.68,
+   "start": 415,
+   "contact": 448,
+   "hold": 22,
+   "rw": 10,
+   "end": 480
+  },
+  {
+   "level": 17,
+   "speed": 0.75,
+   "start": 480,
+   "contact": 510,
+   "hold": 22,
+   "rw": 10,
+   "end": 542
+  },
+  {
+   "level": 18,
+   "speed": 0.82,
+   "start": 542,
+   "contact": 570,
+   "hold": 22,
+   "rw": 10,
+   "end": 602
+  },
+  {
+   "level": 19,
+   "speed": 0.88,
+   "start": 602,
+   "contact": 628,
+   "hold": 22,
+   "rw": 10,
+   "end": 660
+  },
+  {
+   "level": 20,
+   "speed": 1.0,
+   "start": 660,
+   "contact": 682,
+   "hold": 60,
+   "rw": 10,
+   "letter": "Q",
+   "imp": true,
+   "end": 752
+  }
+ ],
+ "total": 752,
+ "offset": 0,
+ "loop": false,
+ "levels": 100,
+ "longo": {
+  "found": 1,
+  "total": 10,
+  "phrase": "SQUISHKING"
+ },
+ "overlays": [
+  {
+   "from": 0,
+   "to": 45,
+   "dim": true,
+   "html": "<div class='pill'>WORLD 2 / 10</div><div class='big'>THE <b>DROP</b></div><div class='mid'>LEVELS 11\u201320 \u00b7 PAUSE BEFORE IT HITS THE FLOOR \ud83d\udca5</div>"
+  }
+ ],
+ "banners": [
+  {
+   "from": 125,
+   "to": 170,
+   "html": "YOU FOUND 1 LETTER\u2026<br>9 TO GO \ud83d\udc40"
+  },
+  {
+   "from": 347,
+   "to": 387,
+   "html": "STILL HERE?<br>YOU'RE TOP 40% \ud83d\udd25"
+  },
+  {
+   "from": 480,
+   "to": 515,
+   "html": "ONLY 30% PASS<br>LEVEL 20\u2026 \ud83d\ude33"
+  },
+  {
+   "from": 602,
+   "to": 632,
+   "html": "NEXT LEVEL HIDES<br>LETTER 2 \ud83d\udd0d"
+  },
+  {
+   "from": 683,
+   "to": 742,
+   "html": "WORLD 3: THE KNIFE \ud83d\udd2a<br>COMING UP\u2026"
+  }
+ ],
+ "w": 1920,
+ "h": 1080
+}

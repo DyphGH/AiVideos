@@ -65,6 +65,10 @@ canvas{position:absolute;inset:0}
 #letters{left:auto!important;right:50px!important;width:560px;top:785px!important;font-size:34px!important;line-height:1.6}
 #rw{left:50px!important;top:960px!important}
 #missed{display:none!important}
+#ui::before{content:'';position:absolute;left:0;top:0;bottom:0;width:640px;background:linear-gradient(90deg,rgba(0,0,0,.55),rgba(0,0,0,.35) 70%,rgba(0,0,0,0))}
+#ui::after{content:'';position:absolute;right:0;top:0;bottom:0;width:680px;background:linear-gradient(270deg,rgba(0,0,0,.5),rgba(0,0,0,.3) 70%,rgba(0,0,0,0))}
+#ui>*{z-index:1}
+#ui{background:linear-gradient(0deg,rgba(0,0,0,.5),rgba(0,0,0,0) 16%)}
 #ov .big{font-size:130px!important}
 </style></head>
 <body>

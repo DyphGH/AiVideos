@@ -61,4 +61,7 @@ Velocidade: cada mundo começa um pouco mais rápido do que o anterior começou 
 
 ## Estado
 - [x] Hook (p00-hook) + mundo 1 "THE FORK" (p01-w1) — protótipo de 13/12 (~36 s)
-- [ ] Mundos 2–10, mini-pausas, ecrã final, montagem completa
+- [x] Versão 16:9 com música (p00-hook-169, p01-w1-169) — 13/12
+- [x] Mundo 2 "THE DROP" (p02-w2-169: config do queda3d com 10 níveis via FOOD/FI, letra Q no nível 20) + short vertical "SECRET LETTER 2 / 10" (s02-letra2, 10 s, níveis 17–20) — 13/12
+- [ ] Mundos 3–10, mini-pausas, ecrã final, montagem completa
+- Nota: o mundo 1 foi renderizado antes das faixas escuras laterais do engine169 — refazer o render na montagem final para ficar igual.
