@@ -39,3 +39,8 @@ Can you find secret letter N of 10? 🔍 It only shows at 0ms 👀
 Full 100-level video on our channel 👉
 #pausechallenge #reactiontime #0ms #satisfying
 ```
+
+## Agendado no Metricool (13/12, pedido do Daniel)
+- Vídeo longo: YouTube 13/12 às 23:30 (Lisboa), título "I Bet You Can't Even Reach Level 2 😳 (Pause At 0ms – 100 Levels)", miniatura `capas/hit0ms-100levels-thumb-v2.jpg`, comentário fixado.
+- Shorts das letras 2–10: só YouTube, um por dia às 21:30, de 14/12 (letra 2) a 22/12 (letra 10).
+- "Vídeo relacionado" dos shorts → vídeo longo: o Metricool/API não tem esse campo; tem de ser posto à mão no YouTube Studio (Conteúdo → Shorts → short → Vídeo relacionado), ou no telemóvel ao editar o short.
