@@ -36,6 +36,22 @@ Velocidade: cada mundo começa um pouco mais rápido do que o anterior começou 
 - Mini-pausas de opinião a cada 2–3 mundos (3–4 s): "CRIME OR NOT?", "WOULD YOU EAT IT?".
 - Fim: "WHAT LEVEL DID YOU REACH? WHAT'S THE SECRET PHRASE?" + ecrã com o formato `LV __ · ______ ____`.
 
+## Formato e música (pedido do Daniel a 13/12)
+- **Final em horizontal 16:9 (1920x1080)**: `engine169.html` (escolhido automaticamente pelo render.js quando o timeline.json tem `"w":1920,"h":1080`). Coluna esquerda = série, "PAUSE AT 0ms", nível, banners; centro = cena; coluna direita = HUD, pergunta, letras. No config: `LAND=W>H` muda a câmara e o @hit0ms. Pastas `*-169`.
+- **Música cativante (2 faixas, geradas no Higgsfield / ElevenLabs Music v2.5, instrumentais, 3 min cada):**
+  1. Arcade 128 BPM — mundos 1–5 (job 5a14b0bc-6c4d-4f45-a924-dcc9ba2fe199)
+  2. Boss 140 BPM — mundos 6–10 (job b6531ac0-8f0f-4c75-8f8b-02945fe5494e)
+  Ficam em `hit0ms/longo/musica/` (o Daniel manda os MP3; o servidor do Higgsfield não é acessível daqui). Em loop se o bloco for mais longo.
+- **Montagem:** `python3 montar.py <saida.mp4> p00-hook-169 p01-w1-169 … --music musica/1.mp3@0 musica/2.mp3@<início do mundo 6>` → concatena, música ~14 dB abaixo dos efeitos com ducking nos toques, -14 LUFS.
+
+## Reaproveitar para shorts (9:16, 10 s)
+- Não se corta o 16:9 (o HUD está nas laterais): cada mundo é um config.js que também renderiza em vertical — mesma cena, outro timeline/motor.
+- Por mundo saem 2–3 shorts:
+  1. **Short normal** (motor aprox/queda3d, 4 níveis, 10 s, regras da ESTILO-FB): escolhem-se 4 dos 10 níveis do mundo.
+  2. **Short "LETTER n / 10"**: o nível boss com a letra secreta + "1 OF 10 SECRET LETTERS · FULL 100-LEVEL VIDEO ON OUR CHANNEL 👉" (YouTube: ligar o short ao vídeo longo como "vídeo relacionado").
+  3. **Short "LEVEL 100 · IMPOSSIBLE"** (o hook em vertical): "ONLY 1 IN 1,000 REACHES IT · CAN YOU?".
+- Os 10 mundos dão 20–30 shorts: 1 por dia antes e depois da estreia do longo, a empurrar para ele.
+
 ## Como está feito (hit0ms/longo/)
 - `engine.html`: cópia do motor aprox com `TL.longo` (níveis "LEVEL n / 100", carta "SECRET LETTER X FOUND!", contador de letras), `overlays` (cartões escurecidos: hook, mundos), `banners` (re-hooks), sem loop (`offset 0`), `imp` por nível (IMPOSSIBLE + tremor).
 - `mktl_longo.py <pasta> <pasta>/spec.json`: gera o timeline a partir do spec (pre-roll para cartões, níveis com segundos/hold/letra, banners por nível).

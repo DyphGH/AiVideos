@@ -113,7 +113,7 @@ window.renderAt=async(f0)=>{const fps=TL.fps;const f=(f0+TL.offset)%TL.total;con
   if(SC.tension){const last=TL.longo?!!a.imp:ai===A.length-1;const secs=((a.contact-a.start)/fps).toFixed(1);
     $('lvbig').textContent=last?`LEVEL ${a.level} · IMPOSSIBLE`:`LEVEL ${a.level} · ${secs}s`;$('lvbig').classList.toggle('imp',last);
     const miss=!TL.longo&&f0>=TL.total-15&&k!==0;$('missed').style.display=miss?'block':'none';$('lvbig').style.display=(miss||(TL.longo&&$('ban').style.display==='block'))?'none':'block';
-    $('lv').textContent=last?`LEVEL ${a.level} · IMPOSSIBLE`:`LEVEL ${a.level} / ${A.length}`;
+    $('lv').textContent=last?`LEVEL ${a.level} · IMPOSSIBLE`:`LEVEL ${a.level} / ${TL.levels||A.length}`;
     let tr='';if(last&&k!==0&&k>=-8&&k<=10){const amp=(k<0?(9+k)/9:1-(k-1)/10)*14;tr=`translate(${(Math.sin(f*2.3)*amp).toFixed(1)}px,${(Math.cos(f*3.1)*amp).toFixed(1)}px) scale(1.03)`;}
     cv.style.transform=tr;}
   $('rw').style.opacity=(st.phase==='rewind'||st.phase==='next')?(0.55+0.45*Math.abs(Math.sin(f*0.9))):0;};
