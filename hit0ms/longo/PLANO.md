@@ -65,5 +65,6 @@ Velocidade: cada mundo começa um pouco mais rápido do que o anterior começou 
 - [x] Mundo 2 "THE DROP" (p02-w2-169: config do queda3d com 10 níveis via FOOD/FI, letra Q no nível 20) + short vertical "SECRET LETTER 2 / 10" (s02-letra2, 10 s, níveis 17–20) — 13/12
 - [x] Mundo 3 "THE KNIFE" em 2 partes: p03a (faca → melancia, v04, níveis 21–25) + p03b (faca → bolo espelhado, v15, níveis 26–30, letra U) + short s03-letra3 — 13/12
 - [x] Efeitos sonoros da interface (`ui_sfx.py`, misturados pelo montar.py): whoosh+impacto nos cartões, pop nos banners, arpejo na letra encontrada, blip por nível, rumble antes do IMPOSSIBLE — 13/12
-- [ ] Mundos 4–10, mini-pausas, ecrã final, montagem completa
+- [x] Mundo 4 "THE PRESS" (p04-w4-169, cena nova: prensa hidráulica; tomate/gelatina/lata, boss ovo dourado com a letra I; som próprio no audio.py) + short s04-letra4 — 13/12
+- [ ] Mundos 5–10, mini-pausas, ecrã final, montagem completa
 - Nota: o mundo 1 foi renderizado antes das faixas escuras laterais do engine169 — refazer o render na montagem final para ficar igual.

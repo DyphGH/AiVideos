@@ -1,0 +1,143 @@
+{
+ "fps": 30,
+ "attempts": [
+  {
+   "level": 31,
+   "speed": 0.46,
+   "start": 45,
+   "contact": 84,
+   "hold": 22,
+   "rw": 10,
+   "end": 116
+  },
+  {
+   "level": 32,
+   "speed": 0.5,
+   "start": 116,
+   "contact": 152,
+   "hold": 22,
+   "rw": 10,
+   "end": 184
+  },
+  {
+   "level": 33,
+   "speed": 0.55,
+   "start": 184,
+   "contact": 217,
+   "hold": 22,
+   "rw": 10,
+   "end": 249
+  },
+  {
+   "level": 34,
+   "speed": 0.59,
+   "start": 249,
+   "contact": 280,
+   "hold": 22,
+   "rw": 10,
+   "end": 312
+  },
+  {
+   "level": 35,
+   "speed": 0.63,
+   "start": 312,
+   "contact": 340,
+   "hold": 22,
+   "rw": 10,
+   "end": 372
+  },
+  {
+   "level": 36,
+   "speed": 0.68,
+   "start": 372,
+   "contact": 398,
+   "hold": 22,
+   "rw": 10,
+   "end": 430
+  },
+  {
+   "level": 37,
+   "speed": 0.75,
+   "start": 430,
+   "contact": 454,
+   "hold": 22,
+   "rw": 10,
+   "end": 486
+  },
+  {
+   "level": 38,
+   "speed": 0.81,
+   "start": 486,
+   "contact": 508,
+   "hold": 22,
+   "rw": 10,
+   "end": 540
+  },
+  {
+   "level": 39,
+   "speed": 0.88,
+   "start": 540,
+   "contact": 560,
+   "hold": 22,
+   "rw": 10,
+   "end": 592
+  },
+  {
+   "level": 40,
+   "speed": 1.0,
+   "start": 592,
+   "contact": 610,
+   "hold": 60,
+   "rw": 10,
+   "letter": "I",
+   "imp": true,
+   "end": 680
+  }
+ ],
+ "total": 680,
+ "offset": 0,
+ "loop": false,
+ "levels": 100,
+ "longo": {
+  "found": 3,
+  "total": 10,
+  "phrase": "SQUISHKING"
+ },
+ "overlays": [
+  {
+   "from": 0,
+   "to": 45,
+   "dim": true,
+   "html": "<div class='pill'>WORLD 4 / 10</div><div class='big'>THE <b>PRESS</b></div><div class='mid'>LEVELS 31\u201340 \u00b7 PAUSE BEFORE IT CRUSHES \ud83c\udfed</div>"
+  }
+ ],
+ "banners": [
+  {
+   "from": 116,
+   "to": 152,
+   "html": "3 LETTERS DOWN\u2026<br>7 TO GO \ud83d\udc40"
+  },
+  {
+   "from": 249,
+   "to": 281,
+   "html": "WHICH ONE HURTS<br>THE MOST? \ud83d\ude2c"
+  },
+  {
+   "from": 430,
+   "to": 456,
+   "html": "ONLY 15%<br>GET HERE \ud83d\ude33"
+  },
+  {
+   "from": 540,
+   "to": 562,
+   "html": "NEXT LEVEL HIDES<br>LETTER 4 \ud83d\udd0d"
+  },
+  {
+   "from": 611,
+   "to": 670,
+   "html": "WORLD 5: THE THROW \ud83e\udd67<br>GET READY\u2026"
+  }
+ ],
+ "w": 1920,
+ "h": 1080
+}

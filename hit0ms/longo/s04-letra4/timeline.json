@@ -1,0 +1,53 @@
+{
+ "fps": 30,
+ "attempts": [
+  {
+   "level": 37,
+   "speed": 0.6,
+   "start": 0,
+   "contact": 30,
+   "hold": 41,
+   "rw": 10,
+   "end": 81
+  },
+  {
+   "level": 38,
+   "speed": 0.71,
+   "start": 81,
+   "contact": 107,
+   "hold": 41,
+   "rw": 10,
+   "end": 158
+  },
+  {
+   "level": 39,
+   "speed": 0.83,
+   "start": 158,
+   "contact": 180,
+   "hold": 41,
+   "rw": 10,
+   "end": 231
+  },
+  {
+   "level": 40,
+   "speed": 1.0,
+   "start": 231,
+   "contact": 249,
+   "hold": 41,
+   "rw": 10,
+   "end": 300,
+   "letter": "I",
+   "imp": true
+  }
+ ],
+ "total": 300,
+ "offset": 0,
+ "levels": 100,
+ "longo": {
+  "found": 3,
+  "total": 10,
+  "phrase": "SQUISHKING"
+ },
+ "overlays": [],
+ "banners": []
+}

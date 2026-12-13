@@ -1,0 +1,9 @@
+{"pre":45,"phrase":"SQUISHKING","found":3,
+ "overlays":[{"from":0,"to":45,"dim":true,"html":"<div class='pill'>WORLD 4 / 10</div><div class='big'>THE <b>PRESS</b></div><div class='mid'>LEVELS 31–40 · PAUSE BEFORE IT CRUSHES 🏭</div>"}],
+ "levels":[{"level":31,"secs":1.3},{"level":32,"secs":1.2},{"level":33,"secs":1.1},{"level":34,"secs":1.02},{"level":35,"secs":0.95},
+           {"level":36,"secs":0.88},{"level":37,"secs":0.8},{"level":38,"secs":0.74},{"level":39,"secs":0.68},{"level":40,"secs":0.6,"hold":60,"letter":"I","imp":true}],
+ "banners":[{"level":32,"html":"3 LETTERS DOWN…<br>7 TO GO 👀","dur":36},
+            {"level":34,"html":"WHICH ONE HURTS<br>THE MOST? 😬","dur":32},
+            {"level":37,"html":"ONLY 15%<br>GET HERE 😳","dur":26},
+            {"level":39,"html":"NEXT LEVEL HIDES<br>LETTER 4 🔍","dur":22},
+            {"level":40,"when":"after","html":"WORLD 5: THE THROW 🥧<br>GET READY…","dur":59}]}
