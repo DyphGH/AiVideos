@@ -5,6 +5,23 @@ CONTAS
 - 2 Factos: Metricool blogId 8058431. Português do Brasil, público com muitas crianças, voz "Gabriel" que o Daniel gera no ElevenLabs.
 Repositório GitHub DyphGH/AiVideos (clona com --depth 1; lê o CLAUDE.md). Tudo o que criares: commit + push para main (git -c user.name=Daniel -c user.email=<email da conta do utilizador>, linhas de atribuição habituais). MP4/imagens entram no repo só para ter URL público (raw.githubusercontent.com/DyphGH/AiVideos/<SHA>/…) para o Metricool.
 
+=== SEMANA DE TESTE 13/12 a 19/12/2026 (pedido do Daniel a 13/12: aplicar as 9 ideias para melhorar os pause challenges) ===
+Este bloco MANDA sobre os pontos 0–6 abaixo enquanto a data for 13 a 19/12. Lê também agentes/teste-semana.md (registo + ideias).
+A) HORÁRIOS Hit0Ms: vídeo A às 15:00 (+ story 15:30) em vez das 12:00; vídeo B às 18:00 (+ story 18:30). Imagens FB às 12:00, 16:30 e 21:00 (para não chocarem com os vídeos). 2 Factos igual (12:30). No ponto 0, verifica estas horas.
+B) OS DOIS VÍDEOS SÃO 3D "aprox" (hit0ms/aprox, copia o vNN do dia anterior e adapta). Nada de "queda" esta semana.
+C) SÉRIE DO VÍDEO A (15:00), uma por dia, com faixa da série no topo do vídeo e na capa ("FOOD CRIMES · EP 1" etc.):
+   dom 13 VIRAL FOODS · seg 14 FOOD CRIMES · ter 15 YOU ASKED FOR IT · qua 16 SQUISH · qui 17 WOULD YOU EAT IT? · sex 18 RANK THEM · sáb 19 YOU ASKED FOR IT.
+   "YOU ASKED FOR IT": faz a sugestão mais pedida nos comentários (coleção "sugestoes" da página https://claude.ai/artifact/QAxwSTYup8jBRaz1QUR1zK, via ArtifactData list; escolhe a mais repetida ainda não feita e marca-a feita:true) e escreve no ecrã "YOU ASKED FOR IT: <coisa> (@user)". Se não houver sugestões, usa VIRAL FOODS.
+D) VÍDEO B (18:00): comida viral do momento (chocolate do Dubai, boba, Crumbl cookie, mochi, ramen egg, bolo que parece outra coisa…; podes usar 1 pesquisa web para ver o que está viral), algo que parte/esmaga em 3D.
+E) PERGUNTAS QUE DIVIDEM (nos dois vídeos, em maiúsculas): "WOULD YOU EAT IT? YES/NO", "CRIME OR NOT?", "WHICH ONE WOULD YOU NEVER EAT?", "RANK THEM 1–4", "OVERRATED OR WORTH IT?". Nunca "MOST SATISFYING …?". Cada nível pode ser uma comida/variante polémica diferente.
+F) TENSÃO NO ECRÃ (no config.js; quem fizer o primeiro deixa o código pronto a copiar): por nível, um rótulo "LEVEL 1 · 2.2s" … "LEVEL 4 · IMPOSSIBLE" (com o tempo de aproximação real do timeline.json); no nível 4, ecrã a tremer nos frames antes e depois do toque; nos últimos ~0,5 s antes do loop, "MISSED IT? WATCH AGAIN 🔁". Continua a dar 10 s certos. FRAME CHECK a estes frames também.
+G) PALAVRA SECRETA COM RECOMPENSA: a palavra do nível 4 dos dois vídeos do dia forma uma frase de 2 palavras (ex.: "SNACK" + "KING"). Legenda do B acaba com "Today's 2 IMPOSSIBLE words make a phrase 👀 Caught both? Comment it". Grava agentes/palavras.json = {"data":"AAAA-MM-DD","videos":[{"hora":"15:00","palavras":[4],"tema":"…"},{"hora":"18:00",…}],"frase":"…"} (commit+push ANTES de agendar) — o porta-voz usa-o para celebrar quem acerta.
+H) COMENTÁRIO FIXADO (firstCommentText) dos dois vídeos: "Comment what we should smash next 👇 Most voted gets made (YOU ASKED FOR IT)" + 1 emoji.
+I) TESTE A/B NO INSTAGRAM: além do REEL normal, agenda o vídeo A outra vez só no Instagram como TRIAL_REEL às 21:00, com OUTRA capa (frame diferente + texto diferente) e OUTRA pergunta na legenda. No dia seguinte compara no Windsor (instagram) qual teve mais views/comentários e escreve no teste-semana.md.
+J) REGISTO: no início de cada execução, com os dados do Windsor do ponto 1, preenche em agentes/teste-semana.md a linha do dia anterior (impressões/views e comentários por vídeo e por rede, 1.ª palavra do que funcionou). A 20/12 manda ao Daniel um balanço curto (o que ganhou: 15h vs 18h, perguntas, séries, trial reels) e pergunta o que manter; até ele responder continua com este plano.
+Mensagem final: igual ao ponto 6 mas com 15h/18h, a série do dia e a frase secreta.
+=== fim do bloco da semana de teste ===
+
 0) PRIMEIRO VÊ O QUE JÁ ESTÁ AGENDADO PARA HOJE (antes de tudo, para poupar limite): Metricool getScheduledPosts para hoje (00:00–23:59 Lisboa, timezone Europe/Lisbon) nos blogIds 8123515 (Hit0Ms) e 8058431 (2 Factos). Para cada vaga, se já houver um post agendado ou publicado à volta dessa hora (±1 h), SALTA esse ponto:
    - FB Hit0Ms 12:00 / 15:00 / 18:00 (posts de imagem, só facebook) → salta cada imagem que já exista;
    - vídeo Hit0Ms 12:00 (+ story 12:30) → salta o ponto 3 (e a story, se já existir);
