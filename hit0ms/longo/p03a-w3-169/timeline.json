@@ -1,0 +1,81 @@
+{
+ "fps": 30,
+ "attempts": [
+  {
+   "level": 21,
+   "speed": 0.73,
+   "start": 45,
+   "contact": 90,
+   "hold": 22,
+   "rw": 10,
+   "end": 122
+  },
+  {
+   "level": 22,
+   "speed": 0.79,
+   "start": 122,
+   "contact": 164,
+   "hold": 22,
+   "rw": 10,
+   "end": 196
+  },
+  {
+   "level": 23,
+   "speed": 0.85,
+   "start": 196,
+   "contact": 235,
+   "hold": 22,
+   "rw": 10,
+   "end": 267
+  },
+  {
+   "level": 24,
+   "speed": 0.92,
+   "start": 267,
+   "contact": 303,
+   "hold": 22,
+   "rw": 10,
+   "end": 335
+  },
+  {
+   "level": 25,
+   "speed": 1.0,
+   "start": 335,
+   "contact": 368,
+   "hold": 22,
+   "rw": 10,
+   "end": 400
+  }
+ ],
+ "total": 400,
+ "offset": 0,
+ "loop": false,
+ "levels": 100,
+ "longo": {
+  "found": 2,
+  "total": 10,
+  "phrase": "SQUISHKING"
+ },
+ "overlays": [
+  {
+   "from": 0,
+   "to": 45,
+   "dim": true,
+   "html": "<div class='pill'>WORLD 3 / 10</div><div class='big'>THE <b>KNIFE</b></div><div class='mid'>LEVELS 21\u201330 \u00b7 PAUSE BEFORE THE BLADE TOUCHES \ud83d\udd2a</div>"
+  }
+ ],
+ "banners": [
+  {
+   "from": 122,
+   "to": 162,
+   "html": "2 LETTERS FOUND\u2026<br>8 TO GO \ud83d\udc40"
+  },
+  {
+   "from": 267,
+   "to": 302,
+   "html": "REMEMBER<br>YOUR LEVEL \ud83d\udc40"
+  }
+ ],
+ "w": 1920,
+ "h": 1080
+}

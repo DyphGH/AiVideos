@@ -1,0 +1,6 @@
+{"pre":0,"phrase":"SQUISHKING","found":2,
+ "levels":[{"level":26,"secs":1.0},{"level":27,"secs":0.92},{"level":28,"secs":0.85},{"level":29,"secs":0.78},{"level":30,"secs":0.7,"hold":60,"letter":"U","imp":true}],
+ "banners":[{"level":26,"html":"NOW IT'S A<br>MIRROR CAKE 🎂","dur":30},
+            {"level":27,"html":"ONLY 25%<br>GET HERE 😳","dur":28},
+            {"level":29,"html":"NEXT LEVEL HIDES<br>LETTER 3 🔍","dur":24},
+            {"level":30,"when":"after","html":"WORLD 4: THE PRESS 🏭<br>NOTHING SURVIVES…","dur":59}]}

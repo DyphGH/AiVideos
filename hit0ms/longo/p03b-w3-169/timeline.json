@@ -1,0 +1,86 @@
+{
+ "fps": 30,
+ "attempts": [
+  {
+   "level": 26,
+   "speed": 0.7,
+   "start": 0,
+   "contact": 30,
+   "hold": 22,
+   "rw": 10,
+   "end": 62
+  },
+  {
+   "level": 27,
+   "speed": 0.76,
+   "start": 62,
+   "contact": 90,
+   "hold": 22,
+   "rw": 10,
+   "end": 122
+  },
+  {
+   "level": 28,
+   "speed": 0.82,
+   "start": 122,
+   "contact": 148,
+   "hold": 22,
+   "rw": 10,
+   "end": 180
+  },
+  {
+   "level": 29,
+   "speed": 0.9,
+   "start": 180,
+   "contact": 203,
+   "hold": 22,
+   "rw": 10,
+   "end": 235
+  },
+  {
+   "level": 30,
+   "speed": 1.0,
+   "start": 235,
+   "contact": 256,
+   "hold": 60,
+   "rw": 10,
+   "letter": "U",
+   "imp": true,
+   "end": 326
+  }
+ ],
+ "total": 326,
+ "offset": 0,
+ "loop": false,
+ "levels": 100,
+ "longo": {
+  "found": 2,
+  "total": 10,
+  "phrase": "SQUISHKING"
+ },
+ "overlays": [],
+ "banners": [
+  {
+   "from": 0,
+   "to": 30,
+   "html": "NOW IT'S A<br>MIRROR CAKE \ud83c\udf82"
+  },
+  {
+   "from": 62,
+   "to": 90,
+   "html": "ONLY 25%<br>GET HERE \ud83d\ude33"
+  },
+  {
+   "from": 180,
+   "to": 204,
+   "html": "NEXT LEVEL HIDES<br>LETTER 3 \ud83d\udd0d"
+  },
+  {
+   "from": 257,
+   "to": 316,
+   "html": "WORLD 4: THE PRESS \ud83c\udfed<br>NOTHING SURVIVES\u2026"
+  }
+ ],
+ "w": 1920,
+ "h": 1080
+}

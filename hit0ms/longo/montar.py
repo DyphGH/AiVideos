@@ -10,8 +10,10 @@ run=lambda c:subprocess.run(c,check=True)
 tmp='_montar';os.makedirs(tmp,exist_ok=True)
 parts=[]
 for i,d in enumerate(segs):
-    run(['python3',f'{d}/audio.py',d])
-    p=f'{tmp}/p{i}.mp4';run(['ffmpeg','-v','error','-y','-i',f'{d}/video_tmp.mp4','-i',f'{d}/audio.wav','-shortest','-c:v','copy','-c:a','pcm_s16le','-ar','48000',p.replace('.mp4','.mkv')])
+    run(['python3',f'{d}/audio.py',d]);run(['python3',os.path.join(os.path.dirname(os.path.abspath(__file__)),'ui_sfx.py'),d])
+    p=f'{tmp}/p{i}.mp4';run(['ffmpeg','-v','error','-y','-i',f'{d}/video_tmp.mp4','-i',f'{d}/audio.wav','-i',f'{d}/ui.wav',
+        '-filter_complex','[1:a]aresample=48000[s];[2:a]aresample=48000,volume=0.8[u];[s][u]amix=inputs=2:normalize=0:duration=first[a]',
+        '-map','0:v','-map','[a]','-shortest','-c:v','copy','-c:a','pcm_s16le',p.replace('.mp4','.mkv')])
     parts.append(p.replace('.mp4','.mkv'))
 open(f'{tmp}/list.txt','w').write(''.join(f"file '{os.path.abspath(p)}'\n" for p in parts))
 run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',f'{tmp}/list.txt','-c','copy',f'{tmp}/all.mkv'])

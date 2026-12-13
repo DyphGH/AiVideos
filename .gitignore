@@ -34,3 +34,13 @@ hit0ms/queda3d/v*/video_tmp.mp4
 hit0ms/queda3d/v*/test_*
 hit0ms/queda3d/v*/clean_*
 hit0ms/queda3d/v*/render.log
+
+# vídeo longo (temporários de render/áudio)
+hit0ms/longo/*/video_tmp.mp4
+hit0ms/longo/*/audio.wav
+hit0ms/longo/*/ui.wav
+hit0ms/longo/*/render.log
+hit0ms/longo/*/test_*.jpg
+hit0ms/longo/*/clean_*.png
+hit0ms/longo/_montar/
+hit0ms/longo/render.done
