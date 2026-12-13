@@ -4,7 +4,7 @@ Pedido do Daniel a 13/12: aplicar durante 1 semana as 9 ideias para melhorar os 
 
 ## As 9 ideias
 1. Horário: vídeo A às 15:00 (em vez das 12:00; 12h Lisboa = 7h Nova Iorque). B continua às 18:00 (controlo).
-2. Mais 3D: os dois vídeos são "aprox" 3D.
+2. Mais 3D: vídeo A = 3D aprox (sem queda); vídeo B = 3D com ação, alternando QUEDA 3D (13, 15, 17, 19) e RADICAL (14 torta na cara, 16 skate, 18 paraquedas) — pedido do Daniel a 13/12.
 3. Perguntas que dividem (WOULD YOU EAT IT?, CRIME OR NOT?, RANK THEM…), nunca "MOST SATISFYING".
 4. Comidas virais do momento (vídeo B).
 5. Recompensa da palavra secreta: nível 4 "IMPOSSIBLE", frase com as 2 palavras do nível 4 do dia, porta-voz celebra quem acerta (agentes/palavras.json).
