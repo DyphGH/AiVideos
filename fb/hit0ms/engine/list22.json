@@ -1,0 +1,5 @@
+[
+ {"n":"75-fit-spoon","mode":"fit","obj":"spoon","seed":161226,"at":13,"t1":"WHICH PIECE FITS?","t2":"ONLY ONE FITS THE HOLE PERFECTLY","acc":"#b197fc","bg1":"#160a2e","bg2":"#5f3dc4","panel":"#fffaf0","ink":"#1a1a1a"},
+ {"n":"76-letters-object","mode":"letters","t1":"GUESS THE WORD","t2":"KIDS GET THIS IN 5 SECONDS... DO YOU?","q1":"AN OBJECT WITH","q2":"8 LETTERS","show":["U","","B","","E","","","A"],"ans":"UMBRELLA","acc":"#69db7c","bg1":"#06200f","bg2":"#1d7a3e","panel":"#f3fff6","ink":"#1a1a1a"},
+ {"n":"77-hidden-faces","mode":"hidden","faces":5,"seed":161255,"t1":"HOW MANY FACES DO YOU SEE?","t2":"I FOUND 2... CAN YOU FIND MORE?","acc":"#ff8787","bg1":"#24080c","bg2":"#7a1f2a","panel":"#fff3e0","ink":"#1a1a1a"}
+]

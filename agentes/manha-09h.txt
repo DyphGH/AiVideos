@@ -25,6 +25,7 @@ J) REGISTO: no início de cada execução, com os dados do Windsor do ponto 1, p
 Mensagem final: igual ao ponto 6 mas com 15h/18h, a série do dia e a frase secreta.
 === fim do bloco da semana de teste ===
 
+0a) Se existir agentes/palavras-<AAAA-MM-DD de hoje>.json (dias preparados com antecedência), copia-o para agentes/palavras.json e faz commit+push ANTES de tudo (o porta-voz lê o palavras.json). Isto faz-se mesmo quando o resto já está agendado.
 0) PRIMEIRO VÊ O QUE JÁ ESTÁ AGENDADO PARA HOJE (antes de tudo, para poupar limite): Metricool getScheduledPosts para hoje (00:00–23:59 Lisboa, timezone Europe/Lisbon) nos blogIds 8123515 (Hit0Ms) e 8058431 (2 Factos). Para cada vaga, se já houver um post agendado ou publicado à volta dessa hora (±1 h), SALTA esse ponto:
    - FB Hit0Ms 12:00 / 15:00 / 18:00 (posts de imagem, só facebook) → salta cada imagem que já exista;
    - vídeo Hit0Ms 12:00 (+ story 12:30) → salta o ponto 3 (e a story, se já existir);
