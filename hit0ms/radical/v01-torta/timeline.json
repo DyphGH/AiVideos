@@ -1,0 +1,43 @@
+{
+ "fps": 30,
+ "attempts": [
+  {
+   "level": 1,
+   "speed": 0.35,
+   "start": 0,
+   "contact": 60,
+   "hold": 26,
+   "rw": 10,
+   "end": 96
+  },
+  {
+   "level": 2,
+   "speed": 0.47,
+   "start": 96,
+   "contact": 141,
+   "hold": 26,
+   "rw": 10,
+   "end": 177
+  },
+  {
+   "level": 3,
+   "speed": 0.7,
+   "start": 177,
+   "contact": 207,
+   "hold": 26,
+   "rw": 10,
+   "end": 243
+  },
+  {
+   "level": 4,
+   "speed": 1.0,
+   "start": 243,
+   "contact": 264,
+   "hold": 26,
+   "rw": 10,
+   "end": 300
+  }
+ ],
+ "total": 300,
+ "offset": 270
+}

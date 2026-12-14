@@ -1,0 +1,5 @@
+[
+ {"n":"69-fit-spoon","mode":"fit","obj":"spoon","seed":141226,"at":4,"t1":"WHICH PIECE FITS?","t2":"ONLY ONE FITS THE HOLE PERFECTLY","acc":"#69db7c","bg1":"#06200f","bg2":"#1d7a3e","panel":"#fffaf0","ink":"#1a1a1a"},
+ {"n":"70-letters-animal","mode":"letters","t1":"GUESS THE WORD","t2":"KIDS GET THIS IN 5 SECONDS... DO YOU?","q1":"AN ANIMAL WITH","q2":"7 LETTERS","show":["G","","R","","F","",""],"ans":"GIRAFFE","acc":"#74c0fc","bg1":"#03182e","bg2":"#1864ab","panel":"#f3f9ff","ink":"#1a1a1a"},
+ {"n":"71-hidden-faces","mode":"hidden","faces":6,"seed":141299,"t1":"HOW MANY FACES DO YOU SEE?","t2":"I FOUND 3... CAN YOU FIND MORE?","acc":"#ffd43b","bg1":"#2a1a00","bg2":"#a86a0a","panel":"#fff3e0","ink":"#1a1a1a"}
+]
