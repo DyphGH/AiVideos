@@ -1,5 +1,7 @@
 # Hit0Ms · motor "RADICAL" (pause at 0ms no momento exato da ação real)
 
+> ⚠️ Pedido do Daniel a 14/12/2026: NÃO gerar mais vídeos com o Higgsfield. Este motor fica só como registo do v01 (torta na cara). Os próximos RADICAL fazem-se em three.js (bonecos low-poly) ou, se não ficar bom, QUEDA 3D.
+
 Clipes curtos gerados no Higgsfield (pessoas inventadas, family friendly) + o HUD da Hit0Ms (mesmo engine.html/mktl.py/audio.py do queda3d).
 4 níveis = 4 clipes diferentes, cada vez mais rápidos; pausa no frame exato do momento (ex.: antes de a torta bater na cara).
 
