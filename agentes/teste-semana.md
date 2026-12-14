@@ -19,5 +19,7 @@ Antes (média 5–11/12, Facebook): 3D 18h ≈ 46–91k impressões; queda 12h �
 | Dia | Vídeo | Hora | Série / pergunta | FB impr. | IG views | TT views | Coment. | Trial reel (views) | Nota |
 |---|---|---|---|---|---|---|---|---|---|
 | 12/12 | — | — | (antes do teste) | ? | ? | ? | ? | — | Windsor bloqueado a 13/12 (plano Free: 11 contas ligadas, só 1 incluída) — sem dados |
-| 13/12 | A aprox mochi (CHALLENGE #66) | 15:00 | VIRAL FOODS EP 1 · OVERRATED OR WORTH IT? | | | | | trial 21:00 (capa "WOULD YOU EAT IT?") | palavras A: SOFT CHEWY PILLOW SWEET |
+| 13/12 | A aprox mochi (CHALLENGE #66) | 15:00 | VIRAL FOODS EP 1 · OVERRATED OR WORTH IT? | ? | ? | ? | ? | trial 21:00 (capa "WOULD YOU EAT IT?") ? | palavras A: SOFT CHEWY PILLOW SWEET · sem dados a 14/12: Windsor continua bloqueado (Free plan, 11 contas) |
 | 13/12 | B queda 3D (cookie/donut/Dubai/boba, #65) | 18:00 | VIRAL FOODS · DROP TEST · RANK THEM 1–4 | | | | | — | palavras B: OOPS SPLAT CRUNCH CHAOS · frase SWEET CHAOS |
+| 14/12 | A aprox gelatinas FOOD CRIMES (#67) | 15:00 | FOOD CRIMES EP 1 · CRIME OR NOT? | | | | | trial 21:00 (capa "PICKLE JELLY?!", pergunta WOULD YOU EAT IT?) | palavras A: GUILTY CRIME WEIRD SAUCE |
+| 14/12 | B RADICAL torta na cara (#68, 4 clipes Higgsfield grok lite, 24 créditos) | 18:00 | WHO DESERVED THE PIE? 1–4 | | | | | — | palavras B: GOTCHA CREAM MESSY BOSS · frase SAUCE BOSS · MP4 alojado no Higgsfield (não no repo: contentor não chega ao CDN) |
