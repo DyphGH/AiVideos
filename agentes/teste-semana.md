@@ -27,3 +27,5 @@ Antes (média 5–11/12, Facebook): 3D 18h ≈ 46–91k impressões; queda 12h �
 | 15/12 | B queda 3D red velvet/matcha/Dubai branco/taro (#70) | 18:00 | DROP TEST 2 · WOULD YOU STILL EAT IT? | | | | | — | palavras B: OOPS CRUMB GREEN TOOTH · frase SWEET TOOTH |
 | 16/12 | A aprox pudins (#71, agendado a 14/12) | 15:00 | SQUISH EP 1 · WHICH WOULD YOU NEVER EAT? | | | | | trial 21:00 (capa "UBE PUDDING?!", CRIME OR NOT?) | palavras A: JIGGLE MATCHA WOBBLE SNACK |
 | 16/12 | B queda 3D SNACK ATTACK (#72) — dia RADICAL/skate, mas sem Higgsfield (pedido do Daniel) | 18:00 | WHICH DROP HURTS THE MOST? | | | | | — | palavras B: SPLAT MESSY CRASH ATTACK · frase SNACK ATTACK |
+
+Nota 15/12: sem dados de 14/12 (nem dos dias anteriores) — o Windsor continua bloqueado (plano Free: 11 contas ligadas, só 1 incluída).

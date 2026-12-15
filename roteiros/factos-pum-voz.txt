@@ -1,0 +1,34 @@
+2 FATOS (BR) — Por que a gente solta PUM? (15/12/2026)  (~20 s)
+Texto no topo desde o frame 0: "32 PUNS POR DIA?! 💨"
+
+FONTES
+- Investigadores da Universidade de Maryland criaram uma "cueca inteligente" com sensor: em média 32 puns por dia, cerca do dobro dos 14 (±6) da literatura médica; de 4 a 59 conforme a pessoa. É um estudo inicial, por isso o guião diz "num teste" e "em média". — UMD Today (https://today.umd.edu/umd-scientists-create-smart-underwear-to-measure-human-flatulence)
+- O gás vem do ar que engolimos (a mastigar, falar, beber) e da digestão da comida; é normal. — Cleveland Clinic (https://health.clevelandclinic.org/why-do-farts-smell). Os micróbios do intestino é que produzem o hidrogénio do pum. — UMD Today (link acima)
+- 99% do gás não tem cheiro; o 1% que cheira mal tem sulfeto de hidrogénio, com cheiro a ovo podre. — Science Norway (https://www.sciencenorway.no/bacteria-digestive-tract-food-and-nutrition/why-do-farts-stink/2366392)
+
+VOZ DO GABRIEL
+[mischievously] Trinta e dois puns por dia! Essa é a média das pessoas num teste de verdade.
+[amazed] Cientistas criaram uma cueca inteligente… só pra contar!
+[curious] E de onde vem? Do ar que você engole… e das bactérias da sua barriga!
+[whispers] Mas olha: noventa e nove por cento desse gás não tem cheiro nenhum.
+[laughs] A culpa é do um por cento… que cheira a ovo podre!
+[playful] Comenta: quem é o campeão do pum na sua casa?
+
+NOTAS
+- Frame 0: contador a disparar até 32 com nuvenzinhas verdes a sair de um sofá, personagem com cara de culpado.
+- "cueca inteligente": cueca de desenho animado com sensor a piscar e contador "PUM Nº 32".
+- "ar… bactérias": barriga transparente, bolhas a descer e bactérias fofinhas a fazer bolhas.
+- "99%": 99 nuvens brancas a sorrir e 1 verde com um ovo podre.
+- Fim: pódio com a taça "CAMPEÃO DO PUM" 🏆, acaba logo com a voz. Legendas com align3.py.
+
+LEGENDA
+32 PUNS por dia?! 💨😱 Foi a média num teste com uma cueca inteligente 🩲🤖
+E 99% desse gás não cheira a nada… a culpa é do 1% 🥚🤢
+Comenta: quem é o campeão do pum na sua casa? 🏆👇 E manda pra ele!
+#curiosidades #fatos #corpohumano #ciencia #2fatos
+
+TÍTULO YOUTUBE
+32 PUNS por dia?! 💨😱 #shorts
+
+COMENTÁRIO PARA FIXAR
+Quem é o CAMPEÃO DO PUM na sua casa? 🏆💨 Marca aqui 👇
