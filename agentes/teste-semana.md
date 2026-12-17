@@ -32,3 +32,5 @@ Antes (média 5–11/12, Facebook): 3D 18h ≈ 46–91k impressões; queda 12h �
 
 Nota 15/12: sem dados de 14/12 (nem dos dias anteriores) — o Windsor continua bloqueado (plano Free: 11 contas ligadas, só 1 incluída).
 Nota 17/12: sem dados de 15 e 16/12 (Windsor continua bloqueado, plano Free com 11 contas ligadas). Os 2 vídeos do dia 16 foram publicados em todas as redes; o palavras.json não chegou a ser trocado para SNACK ATTACK no dia 16 (não há commit desse dia).
+
+Nota 17/12 (Daniel): teste terminado mais cedo por repetição; o Instagram sinalizou um Trial Reel como semelhante. Trial do dia 17 passado a rascunho. A partir de 18/12 vale agentes/plano-variado.md.

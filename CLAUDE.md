@@ -19,3 +19,4 @@
 - **Hit0Ms: SEMPRE 10 s certos e no estilo dos que bombaram no Facebook — ler `hit0ms/ESTILO-FB.md` antes de cada vídeo.**
 - Hit0Ms tem dois formatos: "queda" (`hit0ms/engine/vNN`) e "aprox" 3D (`hit0ms/aprox`, ver README).
 - Legendas da 2 Factos: sempre sincronizadas com a voz via `factos-canvas/align3.py`. Nunca dividir a linha em partes iguais.
+- **Hit0Ms: não repetir (pedido do Daniel a 17/12/2026).** Mecânicas, objetos, imagens e Trial Reels seguem `agentes/plano-variado.md`, que manda sobre as horas e formatos acima.
