@@ -27,5 +27,8 @@ Antes (média 5–11/12, Facebook): 3D 18h ≈ 46–91k impressões; queda 12h �
 | 15/12 | B queda 3D red velvet/matcha/Dubai branco/taro (#70) | 18:00 | DROP TEST 2 · WOULD YOU STILL EAT IT? | | | | | — | palavras B: OOPS CRUMB GREEN TOOTH · frase SWEET TOOTH |
 | 16/12 | A aprox pudins (#71, agendado a 14/12) | 15:00 | SQUISH EP 1 · WHICH WOULD YOU NEVER EAT? | | | | | trial 21:00 (capa "UBE PUDDING?!", CRIME OR NOT?) | palavras A: JIGGLE MATCHA WOBBLE SNACK |
 | 16/12 | B queda 3D SNACK ATTACK (#72) — dia RADICAL/skate, mas sem Higgsfield (pedido do Daniel) | 18:00 | WHICH DROP HURTS THE MOST? | | | | | — | palavras B: SPLAT MESSY CRASH ATTACK · frase SNACK ATTACK |
+| 17/12 | A aprox ovos estranhos (#73) | 15:00 | WOULD YOU EAT IT? EP 1 · WOULD YOU EAT IT? YES / NO | | | | | trial 21:00 (capa "PINK EGG?!", WHICH ONE WOULD YOU NEVER EAT?) | palavras A: STINKY SPOOKY ANCIENT BRAIN |
+| 17/12 | B queda 3D gelados (#74) | 18:00 | FROZEN DROP TEST · WHICH ONE WOULD YOU SAVE? 1–4 | | | | | — | palavras B: ICY MELTED SCOOP FREEZE · frase BRAIN FREEZE |
 
 Nota 15/12: sem dados de 14/12 (nem dos dias anteriores) — o Windsor continua bloqueado (plano Free: 11 contas ligadas, só 1 incluída).
+Nota 17/12: sem dados de 15 e 16/12 (Windsor continua bloqueado, plano Free com 11 contas ligadas). Os 2 vídeos do dia 16 foram publicados em todas as redes; o palavras.json não chegou a ser trocado para SNACK ATTACK no dia 16 (não há commit desse dia).

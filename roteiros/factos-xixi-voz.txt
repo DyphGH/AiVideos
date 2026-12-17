@@ -1,0 +1,33 @@
+2 FATOS (BR) — Por que o XIXI é amarelo? (17/12/2026)  (~20 s)
+Texto no topo desde o frame 0: "SEU XIXI VEM DO… SANGUE?! 😱"
+
+FONTES
+- O amarelo vem da urobilina: os glóbulos vermelhos velhos desfazem-se e libertam bilirrubina (laranja); os micróbios do intestino transformam-na (enzima bilirrubina redutase) em urobilinogénio, que se degrada em urobilina, a responsável pela cor amarela. A pergunta "escapou aos cientistas durante mais de um século"; anunciado a 03/01/2024. — UMD Today (https://today.umd.edu/colorful-mystery-solved-scientists-discover-enzyme-that-makes-urine-yellow)
+- A maioria dos mamíferos maiores do que ratos (acima de ~3 kg) demora cerca de 21 segundos a fazer xixi; a bexiga de um elefante leva quase 18 litros. É um estudo pequeno (28 vídeos do YouTube + 16 animais no zoo de Atlanta), por isso o guião diz "quase todos" e "mais ou menos". — Live Science (https://www.livescience.com/46625-most-mammals-take-21-seconds-to-pee.html)
+
+VOZ DO GABRIEL
+[mischievously] O amarelo do seu xixi… vem do seu sangue!
+[curious] Calma! Quando as células vermelhas ficam velhinhas, elas se desfazem… e as bactérias da sua barriga transformam o resto em amarelo!
+[amazed] E os cientistas só descobriram como em dois mil e vinte e quatro!
+[excited] Agora o mais doido: um elefante e um cachorro grande fazem xixi no mesmo tempo… mais ou menos vinte e um segundos!
+[playful] Conta o seu hoje… e comenta quantos segundos deu!
+
+NOTAS
+- Frame 0: gota amarela com cara de susto a olhar para uma gota vermelha igual a ela, texto já no ecrã.
+- "células velhinhas": glóbulos vermelhos com bengala e bigode a desfazerem-se em pozinho laranja.
+- "bactérias da barriga": bactérias pintoras com rolo e tinta amarela.
+- "2024": carimbo "MISTÉRIO RESOLVIDO" depois de 100+ anos de calendário a voar.
+- "21 segundos": elefante e cão lado a lado atrás de arbustos, com o mesmo cronómetro a chegar a 21 (só se vê o jato em desenho, discreto).
+- Acaba logo com a voz, com o cronómetro a voltar a 0 (loop). Legendas com align3.py.
+
+LEGENDA
+O amarelo do seu xixi vem do SANGUE?! 😱🩸 E a ciência só desvendou isso em 2024!
+Elefante 🐘 e cachorro 🐕: os dois levam uns 21 segundos…
+Comenta: quantos segundos deu o seu? ⏱️👇 E manda pra quem demora um século no banheiro!
+#curiosidades #fatos #corpohumano #ciencia #2fatos
+
+TÍTULO YOUTUBE
+Seu XIXI vem do SANGUE?! 😱🩸 #shorts
+
+COMENTÁRIO PARA FIXAR
+Quantos segundos deu o seu? ⏱️ O elefante faz em uns 21! 🐘👇

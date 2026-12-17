@@ -1,0 +1,5 @@
+[
+ {"n":"78-fit-pan","mode":"fit","obj":"pan","seed":171226,"at":6,"t1":"WHICH PIECE FITS?","t2":"ONLY ONE FITS THE HOLE PERFECTLY","acc":"#74c0fc","bg1":"#03182e","bg2":"#1864ab","panel":"#fffaf0","ink":"#1a1a1a"},
+ {"n":"79-letters-country","mode":"letters","t1":"GUESS THE WORD","t2":"KIDS GET THIS IN 5 SECONDS... DO YOU?","q1":"A COUNTRY WITH","q2":"6 LETTERS","show":["C","","N","","D",""],"ans":"CANADA","acc":"#ff8787","bg1":"#24080c","bg2":"#7a1f2a","panel":"#fff5f5","ink":"#1a1a1a"},
+ {"n":"80-hidden-faces","mode":"hidden","faces":7,"seed":171288,"t1":"HOW MANY FACES DO YOU SEE?","t2":"I FOUND 4... CAN YOU FIND MORE?","acc":"#69db7c","bg1":"#06200f","bg2":"#1d7a3e","panel":"#fff3e0","ink":"#1a1a1a"}
+]
