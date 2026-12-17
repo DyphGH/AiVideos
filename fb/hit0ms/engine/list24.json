@@ -1,0 +1,4 @@
+[
+ {"n":"81-differences-beach","mode":"diff","scene":"beach","diffs":["ray","cloud","gull","sail","coco","umb","star","claw","sfish"],"t1":"HOW MANY DIFFERENCES?","t2":"TOP PICTURE vs BOTTOM PICTURE","acc":"#ffd43b","bg1":"#0b2a4a","bg2":"#0a6a86"},
+ {"n":"82-budget-movie-night","mode":"budget","money":10,"rows":[{"p":4,"items":["pizza","nachos","hotdog"]},{"p":3,"items":["popcorn","icecream","donut"]},{"p":2,"items":["fries","cookies","soda"]},{"p":1,"items":["gummies","pretzel","lollipop"]}],"tag":["#c2255c","#7048e8","#1c7ed6","#0c8599"],"t1":"YOU ONLY HAVE $10","t2":"BUILD YOUR MOVIE NIGHT SNACKS","acc":"#ffd43b","bg1":"#1d0b33","bg2":"#6a1b6e","panel":"#fffaf0","ink":"#221433"}
+]

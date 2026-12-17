@@ -45,9 +45,9 @@ Sugestões dos comentários ("sugestoes"): podem trocar os objetos do dia, nunca
 | 4 | EMOJI WORD: 2 emojis = 1 palavra (desenhados por nós) | novo |
 | 5 | WHICH CUP FILLS FIRST? canos, alguns tapados | novo |
 | 6 | WHICH IS THE HEAVIEST? 3 balanças, 4 objetos | novo |
-| 7 | SPOT THE DIFFERENCES: 2 imagens, N diferenças | novo |
+| 7 | SPOT THE DIFFERENCES: 2 imagens, N diferenças | existe (fb9.html `diff`, shot10.js); desenhar cena nova |
 | 8 | WHAT COMES NEXT? sequência de formas e cores | novo |
-| 9 | $10 TO BUILD YOUR… (prato, gelado, pizza): escolher com orçamento | novo |
+| 9 | $10 TO BUILD YOUR… (prato, gelado, pizza): escolher com orçamento | existe (fb9.html `budget`); tema e itens novos |
 | 10 | WHICH PIECE FITS? só com objetos novos (guitarra, porta, barco, casa), nunca colher/frigideira | existe (`fit`) |
 | 11 | GUESS THE WORD: categoria diferente de cada vez (profissão, cor, desporto, parte da casa) | existe (`letters`) |
 | 12 | HIDDEN: trocar bolachas e caras por outra coisa (gatos entre corujas, estrela entre flores…) | existe (`hidden`), novo desenho |
@@ -67,3 +67,4 @@ Um de 3 em 3 ou 4 em 4 dias, em vez de todos os dias: letra 6 a 20/12, 7 a 23/12
 
 ## Ocorrências
 (anotar aqui trocas de mecânica, avisos do Instagram e o que rendeu)
+- 17/12: FB 16:30 e 21:00 trocadas por DIFFERENCES (praia, 9 diferenças) e $10 MOVIE NIGHT, a pedido do Daniel. A 20/12 usar cena e tema diferentes destes.
