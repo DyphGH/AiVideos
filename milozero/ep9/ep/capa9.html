@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"><style>@font-face{font-family:A;src:url(fonts/anton.woff2)}html,body{margin:0;background:#000}svg{display:block}</style></head><body>
+<svg id="s" width="1080" height="1920"></svg>
+<script type="module">
+const src=await (await fetch('art/milo-art.js')).text();
+await import(URL.createObjectURL(new Blob([src.replace('export {buildMilo};','window.MZA={person,MILO,JADE,fbubble,rays,defs};')],{type:'text/javascript'})));
+const A=window.MZA;const T=(x,y,s,c,t,sw=14)=>`<text x="${x}" y="${y}" font-family="A" font-size="${s}" text-anchor="middle" fill="${c}" stroke="#141019" stroke-width="${sw}" paint-order="stroke fill">${t}</text>`;
+let g=A.rays(0,'#1a1340','#2a1f60')+`<defs><filter id="gray"><feColorMatrix type="saturate" values="0"/></filter><clipPath id="c"><rect x="0" y="1180" width="1080" height="800"/></clipPath></defs>`;
+g+=T(540,250,64,'#9aa3c7','EPISODE 9 · DAY 9/30',10);
+g+=T(540,470,150,'#fff','"I GAVE HER');g+=T(540,640,170,'#f6c744','EVERY');g+=T(540,800,150,'#fff','FOLLOWER."');
+const m={...A.MILO,legs:true,x:380,y:1700,s:.42,expr:'sad'},j={...A.JADE,legs:true,x:760,y:1700,s:.4,flip:true,expr:'sad'};
+g+=A.person(m,0)+`<g clip-path="url(#c)" filter="url(#gray)">${A.person(m,0)}</g>`+A.fbubble(380,1700-1520*.42+210*.42,'0',1)+A.person(j,0)+A.fbubble(760,1700-1520*.4+210*.4,'3,727',.9);
+g+=`<rect x="190" y="1760" width="700" height="100" rx="50" fill="#3dffa0" stroke="#141019" stroke-width="8"/>`+T(540,1832,64,'#141019','COMMENT FOR MILO ⬇',0);
+document.getElementById('s').innerHTML=g;await document.fonts.load('40px A');window.ready=true;
+</script></body></html>
