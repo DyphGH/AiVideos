@@ -1,0 +1,5 @@
+[
+ {"n":"83-onego-6-foods","mode":"onego","items":["burger","taco","sushi","spaghetti","drumstick","cupcake"],"t1":"ONE HAS TO GO FOREVER","t2":"WHICH FOOD ARE YOU DELETING?","acc":"#ffd43b","bg1":"#4a0820","bg2":"#c2255c","panel":"#fff4e6","ink":"#2b1020","tag":"#c2255c"},
+ {"n":"84-fruit-math","mode":"math","val":{"apple":10,"banana":4,"strawberry":2},"rows":[["apple","+","apple","+","apple","=","30"],["apple","+","banana","+","banana","=","18"],["banana","−","strawberry","=","2"],["strawberry","+","apple","×","banana","=","?"]],"t1":"FRUIT MATH","t2":"ONLY GENIUSES GET THE LAST LINE RIGHT","acc":"#d8f5a2","bg1":"#0b3d20","bg2":"#2b8a3e","panel":"#fffdf5","ink":"#1d2733","tag":"#e03131","note":"🍎 = 10 · 🍌 = 4 · 🍓 = 2 · MULTIPLY FIRST: 2 + 40 = 42"},
+ {"n":"85-shadow-robot","mode":"shadow","base":{"ears":1,"armL":"up","armR":"down","legs":46},"vars":[{"ears":0},{"armL":"down","armR":"up"},{"ant":2},{},{"armR":"up"},{"legs":66}],"t1":"WHICH SHADOW IS CORRECT?","t2":"ONLY ONE MATCHES THE ROBOT","acc":"#fff3bf","bg1":"#d9480f","bg2":"#ffa94d","panel":"#fff9db","panel2":"#ffffff","ink":"#1d2733"}
+]

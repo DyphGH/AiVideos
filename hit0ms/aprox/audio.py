@@ -14,7 +14,7 @@ vf=lambda f:((f-off)%T)/fps   # frame da timeline → segundos do vídeo
 # batida de fundo (pulso grave + hi-hat) a 120 bpm
 for k in range(int(T/fps*2)):
     t0=k*0.5
-    if KIND in ('brulee','gema','lava','bomb','quente','tomate'):   # tique-taque de relógio (sem música)
+    if KIND in ('brulee','gema','lava','bomb','quente','tomate','liquido'):   # tique-taque de relógio (sem música)
         w=tt(.04);f0=2600 if k%2==0 else 1900;add((bp(noise(.04),f0*0.7,f0*1.4)*0.6+np.sin(2*np.pi*f0*w)*0.4)*np.exp(-w*260),t0,0.3);continue
     w=tt(.18);add(np.sin(2*np.pi*55*w*(1-w))*np.exp(-w*18),t0,0.35)
     add(hp(noise(.03),7000)*np.exp(-tt(.03)*120),t0+0.25,0.06)
@@ -181,6 +181,26 @@ for a in TL['attempts']:
             dd=rng.uniform(.01,.03);w=tt(dd);add(bp(noise(dd),2500,7000)*np.exp(-w*180),p+abs(rng.normal(0.35,0.12)),rng.uniform(.06,.16))
         rw=vf(cf+a['hold']);w=tt(.35);f=np.linspace(2400,300,len(w));add(np.sin(2*np.pi*np.cumsum(f)/SR)*np.sin(np.pi*w/.35)*0.12,rw)   # rewind baixinho
         add(bp(noise(.35),500,4000)*np.sin(np.pi*tt(.35)/.35),rw,0.08)
+        continue
+    if KIND=='liquido':
+        # verter: água a correr (ruído filtrado) + "glug" cuja ressonância sobe à medida que o copo enche
+        w=tt(dur);n=noise(dur);fr=np.linspace(380,2600,len(w))
+        res=np.sin(2*np.pi*np.cumsum(fr)/SR)*(0.5+0.5*np.sin(2*np.pi*w*(7+5*a['level'])))
+        pour=bp(n,300,5000)*0.5+res*bp(noise(dur),200,3000)*0.8
+        add(pour*np.minimum(1,w/0.08)*(0.5+0.5*w/dur),vf(s),0.35)
+        for j in range(int(dur*9)):
+            tj=rng.uniform(0,dur);f0=500+2400*(tj/dur)+rng.uniform(-150,150);d0=rng.uniform(.02,.05);ww=tt(d0)
+            add(np.sin(2*np.pi*np.cumsum(f0*(1+2*ww/d0))/SR)*np.exp(-ww*90),vf(s)+tj,0.12)   # bolhinhas
+        p=vf(cf+1);h=a['hold']/fps
+        w=tt(.6);add(bp(noise(.6),400,6000)*np.exp(-w*5)*np.minimum(1,w/0.01),p,0.9)              # SPLASH a transbordar
+        w=tt(.25);add(np.sin(2*np.pi*np.cumsum(180*np.exp(-w*14)+70)/SR)*np.exp(-w*15),p,0.6)      # "blop" grave
+        w=tt(h);add(bp(noise(h),250,3500)*(0.6+0.4*np.sin(2*np.pi*w*13))*np.minimum(1,w/0.05)*np.exp(-w*1.5),p+0.03,0.45)  # a escorrer
+        for _ in range(16):                                                                         # gotas a cair na madeira
+            f0=rng.uniform(700,1800);d0=rng.uniform(.03,.07);ww=tt(d0)
+            add(np.sin(2*np.pi*np.cumsum(f0*(1+1.5*ww/d0))/SR)*np.exp(-ww*70),p+rng.uniform(0.12,h*0.9),rng.uniform(.12,.3))
+        w=tt(.3);add(bp(noise(.3),150,1500)*np.exp(-w*9),vf(cf+8),0.5)                             # splat na mesa
+        rw=vf(cf+a['hold']);w=tt(.35);f=np.linspace(2400,300,len(w));add(np.sin(2*np.pi*np.cumsum(f)/SR)*np.sin(np.pi*w/.35)*0.12,rw)
+        add(bp(noise(.35),500,4000)*np.sin(np.pi*tt(.35)/.35),rw,0.1)
         continue
     if KIND=='ovo':
         # colher a descer: sopro grave suave que cresce

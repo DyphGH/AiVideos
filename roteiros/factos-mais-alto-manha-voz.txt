@@ -1,0 +1,32 @@
+2 FATOS (BR) — Você é MAIS ALTO de manhã + bebê tem mais ossos que você (18/12/2026)  (~20 s)
+Texto no topo desde o frame 0: "DE MANHÃ VOCÊ É MAIS ALTO?! 📏😱"
+
+FONTES
+- Ao longo do dia, os discos moles entre as vértebras são comprimidos pelo peso do corpo e perdem um pouco de líquido; deitado, à noite, recuperam. Por isso somos cerca de 1 cm mais altos ao acordar do que ao deitar (varia de pessoa para pessoa; o guião diz "mais ou menos um centímetro"). — Indiana Public Media, A Moment of Science (https://indianapublicmedia.org/amomentofscience/tall/) · NZ Herald (https://www.nzherald.co.nz/nz/ithe-big-questioni-people-are-taller-in-the-morning/Z6M4RQSTPCJH6RRTA5XPP4AVI4)
+- Os bebês nascem com cerca de 270 a 300 ossos (muitos ainda em partes de cartilagem); com o crescimento vários se juntam e o adulto fica com 206. — Cleveland Clinic (https://health.clevelandclinic.org/how-many-bones-does-a-baby-have)
+
+VOZ DO GABRIEL
+[mischievously] Agora mesmo… você está mais baixinho do que quando acordou!
+[curious] É que durante o dia, as almofadinhas entre os ossos das suas costas vão sendo apertadas pelo peso do corpo…
+[amazed] E de noite, deitado, elas enchem de novo! Dá mais ou menos um centímetro!
+[excited] E tem mais: quando você era bebê, tinha quase trezentos ossos… e hoje tem só duzentos e seis! Eles foram se juntando!
+[playful] Mede a sua altura amanhã cedo e de noite… e comenta quanto deu!
+
+NOTAS
+- Frame 0: criança a ser medida na parede de manhã (sol a nascer na janela) e à noite (lua) — a marca da noite um bocadinho mais baixa, texto já no ecrã.
+- "almofadinhas": coluna em desenho com discos como almofadas fofas a serem espremidas (mochila, pulos, passos) e a encherem de novo na cama.
+- "um centímetro": régua a piscar entre as duas marcas.
+- "quase trezentos ossos": bebê em raio-X fofo com muitos ossinhos separados que se juntam tipo peças de LEGO genéricas até aparecer o número 206.
+- Acaba logo com a voz e volta à parede de medir (loop). Legendas com align3.py.
+
+LEGENDA
+De manhã você é MAIS ALTO do que à noite! 📏😱 Dá mais ou menos 1 cm!
+E quando era bebê você tinha quase 300 ossos… hoje tem 206 🦴
+Testa amanhã e comenta quanto deu! 👇 Manda pra quem jura que é mais alto do que é 😂
+#curiosidades #fatos #corpohumano #ciencia #2fatos
+
+TÍTULO YOUTUBE
+Você ENCOLHE durante o dia?! 📏😱 #shorts
+
+COMENTÁRIO PARA FIXAR
+Mediu? Quantos centímetros de diferença deu aí? 📏👇

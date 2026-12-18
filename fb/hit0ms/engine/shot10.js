@@ -1,8 +1,8 @@
-// usage: node shot10.js listNN.json OUTDIR   (fb9.html: diff / budget; fontes ao lado, ver .gitignore)
+// usage: node shot10.js listNN.json OUTDIR   (fb9.html: diff / budget / onego / math / shadow; fontes ao lado, ver .gitignore)
 // No modo diff confirma por píxeis que as zonas diferentes entre as 2 cenas = nº de diferenças.
 const {chromium}=require('playwright');const path=require('path');const L=require(path.resolve(process.argv[2]));const OUT=process.argv[3]||'.';
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1350}});p.on('pageerror',e=>console.log('ERRO',e.message));
-for(const it of L)for(const answer of it.mode==='budget'?[false]:[false,true]){await p.goto('about:blank');await p.goto('file://'+__dirname+'/fb9.html#'+encodeURIComponent(JSON.stringify({...it,answer})));await p.waitForFunction('window.done');
+for(const it of L)for(const answer of ['budget','onego'].includes(it.mode)?[false]:[false,true]){await p.goto('about:blank');await p.goto('file://'+__dirname+'/fb9.html#'+encodeURIComponent(JSON.stringify({...it,answer})));await p.waitForFunction('window.done');
  const ck=await p.evaluate(()=>window.check);
  if(it.mode==='diff'&&!answer)ck.zones=await p.evaluate(k=>{const x=document.getElementById('cv').getContext('2d'),A=x.getImageData(60,k.Y[0],k.w,k.h).data,B=x.getImageData(60,k.Y[1],k.w,k.h).data,G=12,W=Math.ceil(k.w/G),H=Math.ceil(k.h/G),m=new Uint16Array(W*H);
   for(let y=0;y<k.h;y++)for(let i=0;i<k.w;i++){const q=(y*k.w+i)*4;const e=26;if((i<e||i>=k.w-e)&&(y<e||y>=k.h-e))continue;if(Math.abs(A[q]-B[q])+Math.abs(A[q+1]-B[q+1])+Math.abs(A[q+2]-B[q+2])>40)m[(y/G|0)*W+(i/G|0)]++;}
