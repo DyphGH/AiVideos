@@ -1,0 +1,33 @@
+2 FATOS (BR) — Estrelinhas quando você esfrega os olhos + o coração bate 100 mil vezes por dia (19/12/2026)  (~20 s)
+Texto no topo desde o frame 0: "POR QUE VOCÊ VÊ ESTRELINHAS?! ✨👀"
+
+FONTES
+- Ao esfregar ou apertar os olhos, a pressão estimula as células da retina, que mandam sinais ao cérebro como se estivessem recebendo luz; o cérebro "vê" pontinhos e cores que não existem (fosfenos). — Cleveland Clinic (https://my.clevelandclinic.org/health/symptoms/24888-phosphenes) · Duke Eye Center (https://dukeeyecenter.duke.edu/news/whats-really-happening-when-we-see-stars-after-rubbing-our-eyes)
+- O coração bate cerca de 100 mil vezes por dia. — Cleveland Clinic (https://health.clevelandclinic.org/facts-about-the-heart) · National Geographic Kids (https://kids.nationalgeographic.com/science/article/the-truth-about-your-heart)
+
+VOZ DO GABRIEL
+[whispers] Fecha os olhos e esfrega bem devagarinho… viu as estrelinhas?
+[curious] Elas não existem! Quando você aperta o olho, as células lá do fundo acham que estão vendo luz…
+[amazed] e mandam um sinal falso pro cérebro! O nome disso é fosfeno!
+[excited] E enquanto você fazia isso, o seu coração bateu de novo… ele bate umas cem mil vezes por dia, sem parar!
+[playful] Que cor eram as suas estrelinhas? Comenta aqui!
+
+NOTAS
+- Frame 0: criança de olhos fechados a esfregar os olhos e estrelinhas coloridas a explodir à volta, texto já no ecrã.
+- "células lá do fundo": olho em corte, fundo (retina) a acender quando um dedo carrega, sinal a correr pelo nervo até ao cérebro com cara de enganado.
+- "fosfeno": a palavra a aparecer em letras de estrelas.
+- "cem mil vezes": coração fofo a bater com contador a subir até 100.000.
+- Avisar no ecrã em pequeno: "esfrega devagar, sem força" (segurança para crianças).
+- Acaba logo com a voz e volta às estrelinhas (loop). Legendas com align3.py.
+
+LEGENDA
+Por que você vê ESTRELINHAS quando esfrega os olhos?! ✨👀 Seu olho engana o cérebro!
+E o seu coração bate umas 100 mil vezes por dia ❤️
+Que cor eram as suas? Comenta! 👇 Manda pra quem vive esfregando o olho 😂
+#curiosidades #fatos #corpohumano #ciencia #2fatos
+
+TÍTULO YOUTUBE
+Por que você vê ESTRELINHAS? ✨👀 #shorts
+
+COMENTÁRIO PARA FIXAR
+Fecha o olho e testa (devagarinho!): que cor apareceu aí? ✨👇

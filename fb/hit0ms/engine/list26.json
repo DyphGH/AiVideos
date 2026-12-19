@@ -1,0 +1,254 @@
+[
+ {
+  "n": "86-emoji-word",
+  "mode": "emoji",
+  "rows": [
+   {
+    "a": "sun",
+    "b": "flower",
+    "ans": "SUNFLOWER"
+   },
+   {
+    "a": "star",
+    "b": "fish",
+    "ans": "STARFISH"
+   },
+   {
+    "a": "cup",
+    "b": "cake",
+    "ans": "CUPCAKE"
+   }
+  ],
+  "t1": "EMOJI WORDS",
+  "t2": "2 PICTURES = 1 WORD · CAN YOU GET ALL 3?",
+  "acc": "#ffec99",
+  "bg1": "#1864ab",
+  "bg2": "#3bc9db",
+  "panel": "#f8f9fa",
+  "ink": "#1d2733",
+  "tag": "#7048e8"
+ },
+ {
+  "n": "87-cup-fills-first",
+  "mode": "pipes",
+  "trunk": [
+   [
+    540,
+    270
+   ],
+   [
+    540,
+    340
+   ]
+  ],
+  "sides": {
+   "L": [
+    [
+     540,
+     340
+    ],
+    [
+     280,
+     340
+    ],
+    [
+     280,
+     440
+    ]
+   ],
+   "R": [
+    [
+     540,
+     340
+    ],
+    [
+     800,
+     340
+    ],
+    [
+     800,
+     440
+    ]
+   ]
+  },
+  "cups": [
+   {
+    "side": "L",
+    "pts": [
+     [
+      280,
+      440
+     ],
+     [
+      110,
+      440
+     ],
+     [
+      110,
+      840
+     ]
+    ],
+    "block": [
+     0,
+     1
+    ]
+   },
+   {
+    "side": "L",
+    "pts": [
+     [
+      280,
+      440
+     ],
+     [
+      280,
+      580
+     ],
+     [
+      400,
+      580
+     ],
+     [
+      400,
+      740
+     ],
+     [
+      290,
+      740
+     ],
+     [
+      290,
+      840
+     ]
+    ]
+   },
+   {
+    "side": "L",
+    "pts": [
+     [
+      280,
+      440
+     ],
+     [
+      280,
+      480
+     ],
+     [
+      460,
+      480
+     ],
+     [
+      460,
+      840
+     ]
+    ],
+    "block": [
+     2,
+     3
+    ]
+   },
+   {
+    "side": "R",
+    "pts": [
+     [
+      800,
+      440
+     ],
+     [
+      800,
+      480
+     ],
+     [
+      620,
+      480
+     ],
+     [
+      620,
+      840
+     ]
+    ],
+    "block": [
+     2,
+     3
+    ]
+   },
+   {
+    "side": "R",
+    "pts": [
+     [
+      800,
+      440
+     ],
+     [
+      800,
+      840
+     ]
+    ],
+    "block": [
+     0,
+     1
+    ]
+   },
+   {
+    "side": "R",
+    "pts": [
+     [
+      800,
+      440
+     ],
+     [
+      970,
+      440
+     ],
+     [
+      970,
+      840
+     ]
+    ],
+    "win": true
+   }
+  ],
+  "t1": "WHICH CUP FILLS FIRST?",
+  "t2": "RED = BLOCKED PIPE · COMMENT THE LETTER",
+  "acc": "#d3f9d8",
+  "bg1": "#087f5b",
+  "bg2": "#38d9a9",
+  "panel": "#fff9db",
+  "ink": "#1d2733"
+ },
+ {
+  "n": "88-heaviest",
+  "mode": "scales",
+  "items": [
+   "soda",
+   "pretzel",
+   "donut",
+   "pizza"
+  ],
+  "cmp": [
+   [
+    "pretzel",
+    "soda",
+    "soda"
+   ],
+   [
+    "donut",
+    "pizza",
+    "donut"
+   ],
+   [
+    "pretzel",
+    "donut",
+    "pretzel"
+   ]
+  ],
+  "t1": "WHICH ONE IS THE HEAVIEST?",
+  "t2": "LOOK AT ALL 3 SCALES BEFORE YOU ANSWER",
+  "acc": "#ffd8a8",
+  "bg1": "#5f3dc4",
+  "bg2": "#da77f2",
+  "panel": "#fff5f5",
+  "metal": "#ced4da",
+  "ink": "#1d2733"
+ }
+]
