@@ -18,7 +18,7 @@ Pedido do Daniel a 17/12/2026: as publicações estavam muito parecidas e o Inst
 | Dia | A 15:00 · mecânica | A · 4 objetos | A · pergunta | B 18:00 · mecânica | B · 4 objetos | B · pergunta | Feito |
 |---|---|---|---|---|---|---|---|
 | sex 18 | PRENSA hidráulica | abacate, pilha de panquecas, cubo de Rubik genérico, ananás | WHICH ONE SURVIVES LONGEST? | TRANSBORDAR (N): parar antes de o copo verter | batido, café, sumo de laranja, refrigerante azul | WHO POURED IT BEST? 1–4 | ok |
-| sáb 19 | FACA | pitaia, sushi gigante, sabonete, queijo | WHAT WOULD YOU CUT NEXT? | ARREMESSO contra um vidro | tomate, balão de tinta, bola de neve, iogurte | WHICH ONE LEAVES THE BIGGEST MESS? | |
+| sáb 19 | FACA | pitaia, sushi gigante, sabonete, queijo | WHAT WOULD YOU CUT NEXT? | ARREMESSO contra um vidro | tomate, balão de tinta, bola de neve, iogurte | WHICH ONE LEAVES THE BIGGEST MESS? | ok |
 | dom 20 | ENCHER (N): parar antes de rebentar | balão, pastilha elástica, boia, pneu de bicicleta | HOW MANY PUMPS LEFT? | RODA a passar por cima | garrafa de água, caixa de ovos, bola de praia, pacote de batatas | WHICH SOUND IS BEST? | |
 | seg 21 | MARTELO | mealheiro, noz, lâmpada, coco | WHAT'S INSIDE? | SALTO (N): apanhar a torrada no ar | torrada, waffle, bagel, pão de forma queimado | BUTTER OR JAM? | |
 | ter 22 | GARFO | almôndega, crepe enrolado, rolo de canela, queijo frito | ONE BITE OR TWO? | DOMINÓ (N): parar antes de a última peça tocar · **TRIAL** | dominós, livros, caixas de cereais, telemóveis | WHERE DOES IT STOP? | |
@@ -69,3 +69,4 @@ Um de 3 em 3 ou 4 em 4 dias, em vez de todos os dias: letra 6 a 20/12, 7 a 23/12
 (anotar aqui trocas de mecânica, avisos do Instagram e o que rendeu)
 - 17/12: FB 16:30 e 21:00 trocadas por DIFFERENCES (praia, 9 diferenças) e $10 MOVIE NIGHT, a pedido do Daniel. A 20/12 usar cena e tema diferentes destes.
 - 18/12: feito como no plano (prensa v23 oficina laranja; transbordar v24 café verde-água). FB: ONE HAS TO GO (6 comidas), FRUIT MATH (42), WHICH SHADOW robô (D) — modos onego/math/shadow novos no fb9.html.
+- 19/12: feito como no plano (faca v25 balcão de sushi branco/magenta; arremesso v26 vidro no quintal ao anoitecer, roxo/azul, com reflexo no vidro para marcar o 0ms). FB: EMOJI WORDS (sunflower/starfish/cupcake), WHICH CUP FILLS FIRST (F), HEAVIEST (soda) — modos emoji/pipes/scales novos no fb9.html. Windsor bloqueado (plano grátis, 11 contas ligadas).
