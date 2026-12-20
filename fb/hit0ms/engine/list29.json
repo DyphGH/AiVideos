@@ -1,0 +1,5 @@
+[
+ {"n":"95-onego-6-foods","mode":"onego","items":["pancakes","broccoli","watermelon","croissant","cheese","corn"],"t1":"ONE HAS TO GO!","t2":"WHICH FOOD WOULD YOU GIVE UP FOREVER?","acc":"#fff3bf","bg1":"#9c1c1c","bg2":"#ff6b6b","panel":"#fffaf0","ink":"#2b1020","tag":"#c92a2a"},
+ {"n":"96-fruit-math","mode":"math","val":{"orange":6,"cherries":3,"grapes":7},"rows":[["orange","+","orange","=","12"],["orange","+","grapes","+","grapes","=","20"],["grapes","−","cherries","=","4"],["orange","+","cherries","×","grapes","=","?"]],"t1":"FRUIT MATH","t2":"MOST PEOPLE GET THE LAST LINE WRONG","acc":"#c5f6fa","bg1":"#0b4f6c","bg2":"#15aabf","panel":"#fffdf5","ink":"#1d2733","tag":"#e8590c","note":"6 + 3 × 7 → MULTIPLY FIRST: 6 + 21 = 27"},
+ {"n":"97-shadow-cactus","mode":"shadow","obj":"cactus","base":{"lY":-20,"rY":-70,"armL":1,"armR":1,"flower":1,"pot":"square"},"vars":[{"flower":0},{},{"lY":-70,"rY":-20},{"pot":"round"},{"armR":0},{"rY":-30}],"t1":"WHICH SHADOW IS CORRECT?","t2":"ONLY ONE MATCHES THE CACTUS","acc":"#ffdeeb","bg1":"#3b0a45","bg2":"#9c36b5","panel":"#fff0f6","panel2":"#ffffff","ink":"#1d2733"}
+]
