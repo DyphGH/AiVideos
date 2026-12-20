@@ -1,0 +1,5 @@
+[
+ {"n":"89-differences-farm","mode":"diff","scene":"farm","diffs":["cloud","bird","vane","win","apple","fence","spot","hay"],"t1":"SPOT THE DIFFERENCES ON THE FARM","t2":"HOW MANY CAN YOU FIND IN 30 SECONDS?","acc":"#ffd43b","bg1":"#0f3d1f","bg2":"#2b8a3e"},
+ {"n":"90-what-comes-next","mode":"next","step":90,"cols":["#ff3b3b","#ffd43b","#4dabf7"],"opts":[[0,1],[3,2],[0,2],[2,2]],"t1":"WHAT COMES NEXT?","t2":"ONLY ONE IS RIGHT: A, B, C OR D","acc":"#69db7c","bg1":"#1a1b4b","bg2":"#3b5bdb","panel":"#e7f5ff"},
+ {"n":"91-budget-lunchbox","mode":"budget","money":10,"rows":[{"p":4,"items":["burger","taco","spaghetti"]},{"p":3,"items":["sushi","drumstick","sandwich"]},{"p":2,"items":["cupcake","juice","carrot"]},{"p":1,"items":["apple","banana","strawberry"]}],"tag":["#e8590c","#2f9e44","#1971c2","#c2255c"],"t1":"YOU HAVE $10","t2":"PACK YOUR DREAM LUNCHBOX","acc":"#fff3bf","bg1":"#5c2a00","bg2":"#e8590c","panel":"#fff9db","ink":"#3b1d0c"}
+]

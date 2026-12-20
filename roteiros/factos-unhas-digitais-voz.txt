@@ -1,0 +1,31 @@
+2 FATOS (BR) — As unhas da mão crescem o dobro das do pé + nem gêmeos idênticos têm a mesma digital (20/12/2026)  (~20 s)
+Texto no topo desde o frame 0: "SUA UNHA DA MÃO É MAIS RÁPIDA?! 💅🦶"
+
+FONTES
+- As unhas das mãos crescem em média ~3,5 mm por mês e as dos pés ~1,6 mm por mês (mais ou menos o dobro). — BioNumbers, Harvard Medical School (https://bionumbers.hms.harvard.edu/bionumber.aspx?id=112380, a partir de Yaemsiri et al., 2010) · StatPearls/NCBI, "Anatomy, Skin, Nail" (https://www.ncbi.nlm.nih.gov/books/NBK513133/)
+- As impressões digitais formam-se ainda na barriga da mãe e nem gêmeos idênticos têm digitais iguais. — Live Science (https://www.livescience.com/do-identical-twins-have-identical-fingerprints.html) · HowStuffWorks (https://science.howstuffworks.com/life/cellular-microscopic/why-even-identical-twins-have-different-fingerprints.htm)
+
+VOZ DO GABRIEL
+[excited] Olha pra sua unha da mão… ela é muito mais rápida que a do pé!
+[curious] As unhas da mão crescem quase o DOBRO… mais ou menos três milímetros e meio por mês!
+[playful] As do pé vão devagarinho… tipo uma tartaruga!
+[amazed] E olha a pontinha do seu dedo: essa digital você ganhou antes de nascer… e nem um gêmeo idêntico tem uma igual!
+[playful] Você corta mais a unha da mão ou do pé? Comenta aqui!
+
+NOTAS
+- Frame 0: mão e pé lado a lado numa "corrida", a unha da mão a crescer à frente, texto já no ecrã.
+- "três milímetros e meio": régua a aparecer ao lado da unha, contador "3,5 mm / mês" vs "1,6 mm / mês".
+- "tartaruga": unha do pé com uma tartaruguinha fofa a puxá-la.
+- "digital": zoom na ponta do dedo, linhas da digital a desenharem-se; depois dois bebés gémeos iguais com digitais diferentes lado a lado (sem caras reais).
+- Acaba logo com a voz e volta à corrida (loop). Legendas com align3.py.
+
+LEGENDA
+Sua unha da mão cresce quase o DOBRO da do pé! 💅🦶 E a sua digital é só sua, nem um gêmeo tem igual 🫆
+Você corta mais a unha da mão ou do pé? Comenta! 👇 Manda pra quem tem irmão gêmeo 😂
+#curiosidades #fatos #corpohumano #ciencia #2fatos
+
+TÍTULO YOUTUBE
+Sua unha da mão é MAIS RÁPIDA que a do pé?! 💅🦶 #shorts
+
+COMENTÁRIO PARA FIXAR
+Olha agora a ponta do seu dedo 👆 Que desenho a sua digital faz: redemoinho, laço ou arco? 👇
