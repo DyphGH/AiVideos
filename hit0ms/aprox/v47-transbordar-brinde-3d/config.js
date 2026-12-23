@@ -54,7 +54,7 @@ function glassGeo(){const H_=A.H,p=[];const r0=A.ro(0);p.push([0.001,0],[r0-0.03
   return new THREE.LatheGeometry(p.map(([x,y])=>new THREE.Vector2(x,y)),160);}
 let glass=null;const cup=new THREE.Group();scene.add(cup);
 // ---------- líquido ----------
-const liqM=new THREE.MeshPhysicalMaterial({vertexColors:true,side:THREE.DoubleSide,roughness:0.2,clearcoat:1,clearcoatRoughness:0.05,sheen:0.3,sheenColor:new THREE.Color(0xffffff),envMapIntensity:1.0});
+const liqM=new THREE.MeshPhysicalMaterial({vertexColors:true,side:THREE.DoubleSide,roughness:0.2,clearcoat:1,clearcoatRoughness:0.05,sheen:0,envMapIntensity:0.45});
 const topM=new THREE.MeshPhysicalMaterial({vertexColors:true,side:THREE.DoubleSide,roughness:0.2,clearcoat:1,clearcoatRoughness:0.04,envMapIntensity:1.0});
 let foamBump;{const cv=document.createElement('canvas');cv.width=512;cv.height=512;const g=cv.getContext('2d');g.fillStyle='#888';g.fillRect(0,0,512,512);
   for(let i=0;i<5000;i++){const r=1+rnd()*rnd()*7,x=rnd()*512,y=rnd()*512;const rg=g.createRadialGradient(x,y,0,x,y,r);rg.addColorStop(0,'#555');rg.addColorStop(0.8,'#ccc');rg.addColorStop(1,'rgba(136,136,136,0)');g.fillStyle=rg;g.beginPath();g.arc(x,y,r,0,2*PI);g.fill();}

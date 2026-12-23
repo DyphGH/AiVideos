@@ -7,7 +7,7 @@ export default (K)=>{const {c,W,H}=K;const PI=Math.PI;
 // H = altura do copo, ro(y) = raio exterior. liq: cores do fundo→topo, top: cor da superfície, spill: cor do que verte.
 const attempts=[
   {word:'COZY',name:'1 · HOT COCOA',lc:'#ffd23f',H:1.72,ro:y=>0.66+0.05*(y/1.72),
-   bot:'#1c0600',mid:'#481602',topc:'#f4dcc0',spill:'#561c04',rough:0.14,ink:'#2a0a02',inkFill:'#ffffff',foam:0.22,thick:1.4,bub:0},
+   bot:'#2a0a00',mid:'#5a2208',topc:'#f6d9b4',spill:'#64270a',rough:0.14,ink:'#2a0a02',inkFill:'#ffffff',foam:0.22,thick:1.4,bub:0},
   {word:'HOHO',name:'2 · MILK FOR SANTA',lc:'#ffd23f',H:2.1,ro:y=>0.55+0.05*(y/2.1),
    bot:'#e6e0d2',mid:'#fbf7ee',topc:'#ffffff',spill:'#fbf7ee',rough:0.2,ink:'#b3142a',inkFill:'#ffffff',foam:0,thick:1.1,bub:0},
   {word:'BERRY',name:'3 · CRANBERRY PUNCH',lc:'#ffd23f',H:2.25,ro:y=>0.44+0.24*Math.pow(y/2.25,1.3),
@@ -55,7 +55,7 @@ function glassGeo(){const H_=A.H,p=[];const r0=A.ro(0);p.push([0.001,0],[r0-0.03
   return new THREE.LatheGeometry(p.map(([x,y])=>new THREE.Vector2(x,y)),160);}
 let glass=null;const cup=new THREE.Group();scene.add(cup);
 // ---------- líquido ----------
-const liqM=new THREE.MeshPhysicalMaterial({vertexColors:true,side:THREE.DoubleSide,roughness:0.2,clearcoat:1,clearcoatRoughness:0.05,sheen:0.3,sheenColor:new THREE.Color(0xffffff),envMapIntensity:1.0});
+const liqM=new THREE.MeshPhysicalMaterial({vertexColors:true,side:THREE.DoubleSide,roughness:0.2,clearcoat:1,clearcoatRoughness:0.05,sheen:0,envMapIntensity:0.45});
 const topM=new THREE.MeshPhysicalMaterial({vertexColors:true,side:THREE.DoubleSide,roughness:0.2,clearcoat:1,clearcoatRoughness:0.04,envMapIntensity:1.0});
 let foamBump;{const cv=document.createElement('canvas');cv.width=512;cv.height=512;const g=cv.getContext('2d');g.fillStyle='#888';g.fillRect(0,0,512,512);
   for(let i=0;i<5000;i++){const r=1+rnd()*rnd()*7,x=rnd()*512,y=rnd()*512;const rg=g.createRadialGradient(x,y,0,x,y,r);rg.addColorStop(0,'#555');rg.addColorStop(0.8,'#ccc');rg.addColorStop(1,'rgba(136,136,136,0)');g.fillStyle=rg;g.beginPath();g.arc(x,y,r,0,2*PI);g.fill();}
