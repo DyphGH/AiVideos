@@ -1,0 +1,90 @@
+[
+ {
+  "n": "122-2027-words",
+  "mode": "wordsearch",
+  "t1": "THE FIRST 3 WORDS YOU SEE",
+  "t2": "...ARE YOUR 2027!",
+  "acc": "#ffd43b",
+  "bg1": "#1a1033",
+  "bg2": "#6d28d9",
+  "panel": "#fffdf5",
+  "tag": "#e8262b",
+  "ink": "#1d2733",
+  "seed": 3112,
+  "words": [
+   "LOVE",
+   "MONEY",
+   "TRAVEL",
+   "HEALTH",
+   "LUCK",
+   "PEACE",
+   "GROWTH",
+   "CHANGE",
+   "FUN"
+  ]
+ },
+ {
+  "n": "123-rate-2026",
+  "mode": "rate",
+  "t1": "RATE YOUR YEAR",
+  "t2": "1 = NEVER AGAIN · 10 = BEST YEAR EVER",
+  "acc": "#ffe3e3",
+  "bg1": "#7f1d1d",
+  "bg2": "#ea580c",
+  "panel": "#fffaf5",
+  "tag": "#e8262b",
+  "ink": "#1d2733",
+  "big": "2026 WAS A..."
+ },
+ {
+  "n": "124-envelope",
+  "mode": "pick",
+  "t1": "PICK A 2027 ENVELOPE",
+  "t2": "YOUR YEAR IS WAITING IN THE COMMENTS",
+  "acc": "#fff3bf",
+  "bg1": "#7c5a00",
+  "bg2": "#d9a406",
+  "panel": "#fffdf0",
+  "tag": "#e8262b",
+  "ink": "#1d2733",
+  "icon": "env",
+  "pal": [
+   [
+    "#ffc9c9",
+    "#ff8787"
+   ],
+   [
+    "#d0ebff",
+    "#74c0fc"
+   ],
+   [
+    "#d3f9d8",
+    "#8ce99a"
+   ],
+   [
+    "#e5dbff",
+    "#b197fc"
+   ],
+   [
+    "#ffd8a8",
+    "#ffa94d"
+   ],
+   [
+    "#c5f6fa",
+    "#66d9e8"
+   ],
+   [
+    "#ffdeeb",
+    "#faa2c1"
+   ],
+   [
+    "#f1f3f5",
+    "#ced4da"
+   ],
+   [
+    "#fff3bf",
+    "#ffe066"
+   ]
+  ]
+ }
+]

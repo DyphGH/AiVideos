@@ -1,0 +1,157 @@
+[
+ {
+  "n": "116-2026-emojis",
+  "mode": "prompt",
+  "t1": "YOUR 2026 IN 3 EMOJIS",
+  "t2": "NO WORDS ALLOWED!",
+  "acc": "#fff3bf",
+  "bg1": "#7a0b45",
+  "bg2": "#e64980",
+  "panel": "#fff0f6",
+  "tag": "#e8262b",
+  "ink": "#1d2733",
+  "lines": [
+   [
+    "DESCRIBE YOUR YEAR",
+    96
+   ],
+   [
+    "WITH ONLY 3 EMOJIS",
+    96,
+    "#e8262b"
+   ],
+   [
+    "COMMENT YOURS",
+    70
+   ]
+  ],
+  "ys": [
+   330,
+   450,
+   1040
+  ],
+  "boxes": 3,
+  "by": 600
+ },
+ {
+  "n": "117-pyramid",
+  "mode": "pyramid",
+  "t1": "NUMBER PYRAMID",
+  "t2": "WHAT NUMBER GOES ON TOP?",
+  "acc": "#b2f2bb",
+  "bg1": "#14532d",
+  "bg2": "#22a35a",
+  "panel": "#f0fdf4",
+  "tag": "#e8262b",
+  "ink": "#1d2733",
+  "base": [
+   4,
+   1,
+   5,
+   2
+  ],
+  "hide": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    2,
+    0
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    2,
+    2
+   ]
+  ],
+  "q": [
+   0,
+   0
+  ],
+  "cc": [
+   "#d3f9d8",
+   "#d0ebff",
+   "#fff3bf",
+   "#ffd8a8"
+  ]
+ },
+ {
+  "n": "118-key",
+  "mode": "key",
+  "t1": "WHICH KEY OPENS IT?",
+  "t2": "ONE TOOTH CAN CHANGE EVERYTHING",
+  "acc": "#ffec99",
+  "bg1": "#422006",
+  "bg2": "#a16207",
+  "panel": "#fffbeb",
+  "tag": "#e8262b",
+  "ink": "#1d2733",
+  "lock": [
+   2,
+   1,
+   3,
+   1,
+   2
+  ],
+  "keys": [
+   [
+    2,
+    1,
+    3,
+    2,
+    2
+   ],
+   [
+    2,
+    2,
+    3,
+    1,
+    2
+   ],
+   [
+    1,
+    1,
+    3,
+    1,
+    2
+   ],
+   [
+    2,
+    1,
+    3,
+    1,
+    1
+   ],
+   [
+    2,
+    1,
+    3,
+    1,
+    2
+   ],
+   [
+    2,
+    1,
+    2,
+    1,
+    2
+   ]
+  ],
+  "cc": [
+   "#ffd43b",
+   "#ced4da",
+   "#ffa94d",
+   "#ced4da",
+   "#ffd43b",
+   "#ffa94d"
+  ]
+ }
+]

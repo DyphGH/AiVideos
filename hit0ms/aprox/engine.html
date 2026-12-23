@@ -38,6 +38,10 @@ canvas{position:absolute;inset:0}
 #lvbig.imp{color:#ff3b3b;text-shadow:0 0 30px rgba(255,59,59,.8),0 4px 18px rgba(0,0,0,.95)}
 #missed{position:absolute;left:90px;right:90px;top:1232px;text-align:center;font-family:Anton;font-size:66px;letter-spacing:2px;color:#ffd23f;text-shadow:0 4px 18px rgba(0,0,0,.95);display:none}
 #rw{position:absolute;left:70px;top:420px;font-family:Mono;font-size:44px;color:#fff;letter-spacing:3px;opacity:0;text-shadow:0 0 20px rgba(0,0,0,.8)}
+/* clean (opt-in, SC.clean): subtítulo branco com contorno preto e sem o rótulo grande do nível nem "MISSED IT?" (ocupam o lugar do nome da comida) */
+.clean .title h2{color:#fff;font-size:50px;-webkit-text-stroke:10px #0b0f0c;paint-order:stroke fill;text-shadow:none}
+.clean #lvbig,.clean #missed{display:none!important}
+.clean #ask{font-size:40px;white-space:nowrap;left:100px;right:100px}
 </style></head>
 <body>
 <canvas id="cv" width="1080" height="1920"></canvas>
@@ -71,6 +75,7 @@ const SC=(await import('/config.js')).default(K);
 const $=id=>document.getElementById(id);
 $('tag').textContent=SC.tag||'';$('ask').innerHTML=SC.ask||'';if(SC.h2)$('h2').textContent=SC.h2;if(SC.askStyle)Object.assign($('ask').style,SC.askStyle);
 if(SC.series){$('series').textContent=SC.series;$('series').style.display='block';$('onepct').style.display='none';}
+if(SC.clean)$('ui').classList.add('clean');
 window.renderAt=async(f0)=>{const fps=TL.fps;const f=(f0+TL.offset)%TL.total;const A=TL.attempts;const ai=A.findIndex(x=>f>=x.start&&f<x.end);const a=A[ai];const nx=A[(ai+1)%A.length];
   const k=f-a.contact;let st;
   // fases: approach (u 0→1), contact (k==0: congelado no toque), after (k>0: rebenta), rewind (volta atrás e troca para a próxima)

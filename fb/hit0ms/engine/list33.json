@@ -1,0 +1,84 @@
+[
+ {
+  "n": "107-this-or-that",
+  "mode": "vs",
+  "t1": "THIS OR THAT?",
+  "t2": "ANSWER LIKE THIS: A B A A B",
+  "acc": "#fff3bf",
+  "bg1": "#5f3dc4",
+  "bg2": "#9775fa",
+  "panel": "#ffffff",
+  "tag": "#e8262b",
+  "ink": "#1d2733",
+  "cl": "#ffe3ec",
+  "cr": "#d9f0ff",
+  "rows": [
+   {
+    "l": "LEFTOVER|PIZZA",
+    "r": "LEFTOVER|CAKE",
+    "a": "pizza",
+    "b": "cupcake"
+   },
+   {
+    "l": "HOT|COCOA",
+    "r": "COLD|SODA",
+    "a": "cocoa",
+    "b": "soda"
+   },
+   {
+    "l": "SNOW|DAY",
+    "r": "RAINY|DAY",
+    "a": "snow",
+    "b": "rain"
+   },
+   {
+    "l": "SALTY",
+    "r": "SWEET",
+    "a": "popcorn",
+    "b": "donut"
+   },
+   {
+    "l": "TEDDY",
+    "r": "FOOTBALL",
+    "a": "teddy",
+    "b": "ball"
+   }
+  ]
+ },
+ {
+  "n": "108-matches",
+  "mode": "match",
+  "t1": "ONLY 1 MATCH!",
+  "t2": "MOST PEOPLE NEED 3 TRIES",
+  "acc": "#ffd8a8",
+  "bg1": "#3b1d0c",
+  "bg2": "#a0522d",
+  "panel": "#fff8ee",
+  "tag": "#e8262b",
+  "ink": "#1d2733",
+  "eq": "2-3=9"
+ },
+ {
+  "n": "109-diff-winter",
+  "mode": "diff",
+  "t1": "SPOT 8 DIFFERENCES",
+  "t2": "YOU HAVE 60 SECONDS... GO!",
+  "acc": "#a5d8ff",
+  "bg1": "#0b2447",
+  "bg2": "#3b6fb5",
+  "panel": "#ffffff",
+  "tag": "#e8262b",
+  "ink": "#1d2733",
+  "scene": "winter",
+  "diffs": [
+   "star",
+   "ball",
+   "top",
+   "gift",
+   "nose",
+   "btn",
+   "smoke",
+   "door"
+  ]
+ }
+]

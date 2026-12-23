@@ -1,0 +1,65 @@
+[
+ {
+  "n": "104-xmas-treats",
+  "mode": "onego",
+  "t1": "ONE HAS TO GO!",
+  "t2": "WHICH CHRISTMAS TREAT DISAPPEARS FOREVER?",
+  "acc": "#d3f9d8",
+  "bg1": "#0b4a2a",
+  "bg2": "#37b24d",
+  "panel": "#ebfbee",
+  "tag": "#e8262b",
+  "ink": "#1d2733",
+  "items": [
+   "candycane",
+   "gingerman",
+   "cocoa",
+   "yulelog",
+   "cookies",
+   "xpie"
+  ]
+ },
+ {
+  "n": "105-hidden-elves",
+  "mode": "elves",
+  "t1": "HOW MANY ELVES ARE HIDING?",
+  "t2": "THEY LOOK A LOT LIKE THE TREES...",
+  "acc": "#ffe3e3",
+  "bg1": "#8a1a1a",
+  "bg2": "#f03e3e",
+  "panel": "#fff5f5",
+  "tag": "#e8262b",
+  "ink": "#1d2733",
+  "seed": 2516,
+  "n_": 7
+ },
+ {
+  "n": "106-xmas-emoji",
+  "mode": "emoji",
+  "t1": "CHRISTMAS WORDS",
+  "t2": "2 PICTURES = 1 WORD · GET ALL 3?",
+  "acc": "#d0ebff",
+  "bg1": "#0c2d6b",
+  "bg2": "#1c7ed6",
+  "panel": "#f3faff",
+  "tag": "#e8262b",
+  "ink": "#1d2733",
+  "rows": [
+   {
+    "a": "snow",
+    "b": "man",
+    "ans": "SNOWMAN"
+   },
+   {
+    "a": "candy",
+    "b": "cane",
+    "ans": "CANDYCANE"
+   },
+   {
+    "a": "rain",
+    "b": "deer",
+    "ans": "REINDEER"
+   }
+  ]
+ }
+]

@@ -24,6 +24,7 @@ hit0ms/aprox/v*/video_tmp.mp4
 hit0ms/aprox/v*/test_*
 hit0ms/aprox/v*/clean_*
 hit0ms/aprox/v*/render.log
+hit0ms/aprox/node_modules/
 factos-canvas/_cover.html
 factos-canvas/_story.html
 factos-canvas/_shot.js

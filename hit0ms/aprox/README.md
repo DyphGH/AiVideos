@@ -25,3 +25,9 @@ Uma coisa aproxima-se devagar de outra hiper-realista (agulha → balão, dardo 
 6. Capa: frame do 0ms limpo (`node render.js vNN-nome clean <frame>`) + `scratchpad/hcover.js` ou texto grande "PAUSE AT 0ms".
 
 Ideias de cenas: agulha → balão (v01), dardo → balão de água, martelo → copo de vidro, faca → melancia, prego → pneu, pé → bolha de sabão, tesoura → fio esticado, bola → castelo de cartas, gota → fósforo, lápis → bolha de pastilha elástica.
+
+## Kit comum (23/12/2026) — a maneira mais rápida de fazer uma cena nova
+1. `mkdir vNN-nome && cp -r v36-colher-natal-3d/fonts vNN-nome/` e escreve um `config.js` pequeno com `makeKit` (exemplos: v36 colher, v37 queda, v38 prensa, v39 insuflar, v40 faca, v41 martelo, v43 dardo, v49 bola). Cenário em `bg`/`table`/`board`/`props`; objetos com `obj({geo,mat,parts,frac,lava,...})`.
+2. `python3 mktl.py vNN-nome 1.3 1.05 0.8 0.6 --fast`; `som.json` com `{"mech":"spoon","levels":["crunch+wet",...]}` (sons em comum/audio.py).
+3. `node render.js vNN-nome test 40 65 75 148 222 290` e ver os JPG (0ms = 65, 148, 222, 290).
+4. `comum/build.sh vNN-nome hit0ms-aprox-NN-nome "FAIXA CAPA" "TÍTULO STORY" "pergunta" [frame da capa]`.

@@ -1,0 +1,12 @@
+// #43 · 28/12/2026 18:00 · DARDO contra balões cheios (tinta, mel, slime, purpurina). Motor: comum/kit.js
+import {makeKit} from '/comum/kit.js';
+export default K=>{const k=makeKit(K,{seed:2818,bg:{type:'studio',c:['#fffdf6','#f2ece0','#cfc6b8']},blur:1,table:{type:'marble',c:['#f8f5ee','#d8cfc0'],rough:0.3,coat:0.6},board:{type:'none'},yaw:0,camY:2.6,fov:25.5,lookY:0.86,rigX:0.38,dartCol:0x1a1c22,light:{key:[0xffffff,3.4],rim:[0xffffff,2.0],fill:[0xffffff,0.8]},confetti:['#ffd23f','#ffe9a0','#ffffff','#ffb81e']});
+const {obj,body,mix,sst,vc,phys,at,THREE,fbm,vn}=k;const Col=x=>new THREE.Color(x);const G={roughness:0.08,clearcoat:1,clearcoatRoughness:0.03,envMapIntensity:1.5};
+const mk=(a,b,o)=>{const g=body(0.72,0.80,0.72,(x,y,z)=>0.10*sst(-0.2,-1,y)*-1,(x,y,z)=>o.p?o.p(x,y,z):mix(a,b,0.5-0.5*y),1,1,[300,200]);g.translate(0,0.52,0);const kn=new THREE.ConeGeometry(0.09,0.14,20);const st=new THREE.CylinderGeometry(0.045,0.045,0.50,18),bs=new THREE.CylinderGeometry(0.34,0.40,0.08,48);const w=phys({color:0x2a2d33,metalness:0.6,roughness:0.3});
+ obj({geo:g,mat:vc(G),parts:[{geo:kn,mat:phys({color:b,...G}),mat4:at(0,0.56,0)},{geo:st,mat:w,mat4:at(0,0.27,0)},{geo:bs,mat:w,mat4:at(0,0.04,0)}],frac:'chunk',shard:'flat',nc:110,cs:0.12,shardMat:{roughness:0.12,clearcoat:1},cols:[a,b],colsOnly:true,cy:1.28,cr:[0.6,0.6],wordY:1.30,S2:1.9,pR:1.25,core:0.66,...o});};
+mk('#ff4fa8','#d4107a',{lava:0xf01c8c,glow:0.14,lr:0.08,pal:[0xff4fa8,0xf01c8c,0xff8ac8],word:'PAINT',name:'1 · PINK PAINT',edge:'rgba(90,0,50,0.95)'});
+mk('#ffc93a','#e89410',{lava:0xf0a010,glow:0.14,lr:0.04,pal:[0xffc040,0xf0a010,0xffd870],word:'STICKY',name:'2 · HONEY',edge:'rgba(90,44,0,0.95)'});
+mk('#7ae84a','#2ab02a',{lava:0x5ade2a,glow:0.22,lr:0.05,pal:[0x8af05a,0x5ade2a,0xc0ff90],word:'SLIMY',name:'3 · GREEN SLIME',edge:'rgba(4,60,4,0.95)'});
+mk('#5a7aff','#6a2ae0',{p:(x,y,z)=>{const g=vn(x*34,y*34,z*34);const q=mix('#ff5ac8','#3a5aff',0.5-0.55*y+0.3*fbm(x*2,y*2,z*2,3));return g>0.78?Col('#ffffff'):q;},cols:['#ff5ac8','#3a5aff','#8a4aff'],lava:0x7a3cf0,glow:0.2,lm:0.35,lr:0.12,confetti:true,pal:[0xffd23f,0xff5ac8,0x6aa0ff],word:'GALAXY',name:'4 · GALAXY GLITTER',edge:'rgba(24,6,70,0.95)'});
+k.LV.forEach(l=>l.hx=0.715);
+return k.finish({mech:'dart',mcS:1.55,tag:'CHALLENGE #93',h2:'BEFORE THE DART HITS',ask:'WHICH MESS IS THE WORST? 1–4',vig:'40,34,24',askStyle:{background:'#6a2ae0',color:'#fff'},zc:'#ffe04a'});};

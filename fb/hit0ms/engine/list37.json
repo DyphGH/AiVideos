@@ -1,0 +1,103 @@
+[
+ {
+  "n": "119-nye-party",
+  "mode": "budget",
+  "t1": "YOU HAVE $15",
+  "t2": "THROW YOUR NEW YEAR'S PARTY",
+  "acc": "#ffe066",
+  "bg1": "#0b0f3a",
+  "bg2": "#3b3fa8",
+  "panel": "#f8f7ff",
+  "tag": [
+   "#e8590c",
+   "#2f9e44",
+   "#1971c2",
+   "#c2255c"
+  ],
+  "ink": "#1d2733",
+  "money": 15,
+  "rows": [
+   {
+    "p": 6,
+    "items": [
+     "pizza",
+     "sushi",
+     "burger"
+    ]
+   },
+   {
+    "p": 5,
+    "items": [
+     "taco",
+     "nachos",
+     "hotdog"
+    ]
+   },
+   {
+    "p": 3,
+    "items": [
+     "popcorn",
+     "fries",
+     "pretzel"
+    ]
+   },
+   {
+    "p": 1,
+    "items": [
+     "soda",
+     "cupcake",
+     "lollipop"
+    ]
+   }
+  ]
+ },
+ {
+  "n": "120-clocks",
+  "mode": "clocks",
+  "t1": "WHAT TIME COMES NEXT?",
+  "t2": "TICK TOCK... IT'S ALMOST NEW YEAR",
+  "acc": "#ffd6e8",
+  "bg1": "#4a044e",
+  "bg2": "#a21caf",
+  "panel": "#fdf4ff",
+  "tag": "#e8262b",
+  "ink": "#1d2733",
+  "t": [
+   180,
+   315,
+   450,
+   585
+  ],
+  "step": 135,
+  "opts": [
+   "11:45",
+   "12:00",
+   "12:15",
+   "11:30"
+  ]
+ },
+ {
+  "n": "121-find-2027",
+  "mode": "find",
+  "t1": "FIND THE 2027",
+  "t2": "HOW MANY SECONDS DID IT TAKE?",
+  "acc": "#fcc419",
+  "bg1": "#0f172a",
+  "bg2": "#334155",
+  "panel": "#ffffff",
+  "tag": "#e8262b",
+  "ink": "#1d2733",
+  "a": "2026",
+  "b": "2027",
+  "cols": 6,
+  "rowsN": 11,
+  "at": 40,
+  "fs": 66,
+  "cc": [
+   "#1d2733",
+   "#1c7ed6",
+   "#e8590c",
+   "#7048e8"
+  ]
+ }
+]

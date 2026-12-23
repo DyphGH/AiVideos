@@ -1,0 +1,112 @@
+[
+ {
+  "n": "125-word-2027",
+  "mode": "prompt",
+  "t1": "HAPPY 2027!",
+  "t2": "FILL IN THE BLANK",
+  "acc": "#d0ebff",
+  "bg1": "#0b3a75",
+  "bg2": "#4dabf7",
+  "panel": "#f3faff",
+  "tag": "#e8262b",
+  "ink": "#1d2733",
+  "lines": [
+   [
+    "MY WORD FOR",
+    100
+   ],
+   [
+    "2027",
+    250,
+    "#e8262b"
+   ],
+   [
+    "IS...",
+    90
+   ]
+  ],
+  "ys": [
+   300,
+   480,
+   650
+  ],
+  "blank": 1,
+  "by": 740,
+  "icons": [
+   [
+    "balloon",
+    180,
+    480,
+    1.3,
+    -0.15,
+    "#ffd43b"
+   ],
+   [
+    "balloon",
+    900,
+    480,
+    1.3,
+    0.15,
+    "#51cf66"
+   ],
+   [
+    "balloon",
+    300,
+    1010,
+    0.9,
+    -0.1,
+    "#ff6b6b"
+   ],
+   [
+    "balloon",
+    780,
+    1010,
+    0.9,
+    0.1,
+    "#cc5de8"
+   ]
+  ]
+ },
+ {
+  "n": "126-matches-2",
+  "mode": "match",
+  "t1": "FIRST PUZZLE OF 2027",
+  "t2": "WAKE UP YOUR BRAIN",
+  "acc": "#ffe066",
+  "bg1": "#134e4a",
+  "bg2": "#0d9488",
+  "panel": "#f0fdfa",
+  "tag": "#e8262b",
+  "ink": "#1d2733",
+  "eq": "5+7=2",
+  "q": "MOVE 1 MATCH TO FIX IT"
+ },
+ {
+  "n": "127-balloon-2027",
+  "mode": "tangle",
+  "t1": "WHO IS HOLDING 2027?",
+  "t2": "FOLLOW THE STRINGS... NO FINGERS!",
+  "acc": "#ffc9de",
+  "bg1": "#831843",
+  "bg2": "#ec4899",
+  "panel": "#fff5fa",
+  "tag": "#e8262b",
+  "ink": "#1d2733",
+  "seed": 912,
+  "goal": 1,
+  "topI": "kid",
+  "botI": "balloon",
+  "others": [
+   "2024",
+   "",
+   "2025",
+   "2028"
+  ],
+  "rope": [
+   "#495057",
+   "#495057",
+   "#495057",
+   "#495057"
+  ]
+ }
+]

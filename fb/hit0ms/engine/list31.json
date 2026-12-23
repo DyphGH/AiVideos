@@ -1,0 +1,99 @@
+[
+ {
+  "n": "101-xmas-word-search",
+  "mode": "wordsearch",
+  "t1": "THE FIRST WORD YOU SEE",
+  "t2": "...IS WHAT CHRISTMAS BRINGS YOU THIS YEAR",
+  "acc": "#ffd43b",
+  "bg1": "#7a1010",
+  "bg2": "#c92a2a",
+  "panel": "#fffdf5",
+  "tag": "#e8262b",
+  "ink": "#1d2733",
+  "seed": 2412,
+  "words": [
+   "LOVE",
+   "JOY",
+   "MONEY",
+   "PEACE",
+   "MAGIC",
+   "FAMILY",
+   "COOKIES",
+   "SNOW",
+   "NAPS"
+  ]
+ },
+ {
+  "n": "102-santa-ropes",
+  "mode": "tangle",
+  "t1": "WHICH ROPE LEADS TO THE GIFT?",
+  "t2": "FOLLOW IT WITH YOUR EYES ONLY",
+  "acc": "#ffe066",
+  "bg1": "#0b3d2e",
+  "bg2": "#2b8a3e",
+  "panel": "#f4fce3",
+  "tag": "#e8262b",
+  "ink": "#1d2733",
+  "seed": 77,
+  "goal": 2,
+  "topI": "santa",
+  "botI": "house",
+  "rope": [
+   "#1c7ed6",
+   "#f08c00",
+   "#7048e8",
+   "#0ca678"
+  ]
+ },
+ {
+  "n": "103-pick-a-gift",
+  "mode": "pick",
+  "t1": "PICK ONE GIFT",
+  "t2": "DON'T OPEN IT... WHAT'S INSIDE IS IN THE COMMENTS",
+  "acc": "#ffd43b",
+  "bg1": "#4a0d67",
+  "bg2": "#9c36b5",
+  "panel": "#fff9ff",
+  "tag": "#e8262b",
+  "ink": "#1d2733",
+  "icon": "gift",
+  "pal": [
+   [
+    "#e03131",
+    "#ffd43b"
+   ],
+   [
+    "#2f9e44",
+    "#ff6b6b"
+   ],
+   [
+    "#4dabf7",
+    "#ffffff"
+   ],
+   [
+    "#9c36b5",
+    "#ffd43b"
+   ],
+   [
+    "#ff922b",
+    "#4dabf7"
+   ],
+   [
+    "#12b886",
+    "#ffffff"
+   ],
+   [
+    "#f06595",
+    "#ffe066"
+   ],
+   [
+    "#364fc7",
+    "#ff8787"
+   ],
+   [
+    "#ffd43b",
+    "#e03131"
+   ]
+  ]
+ }
+]
