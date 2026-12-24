@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8"><style>@font-face{font-family:A;src:url(fonts/anton.woff2)}html,body{margin:0;background:#000}svg{display:block}</style></head><body>
+<svg id="s" width="1080" height="1920"></svg>
+<script type="module">
+const src=await (await fetch('art/milo-art.js')).text();
+await import(URL.createObjectURL(new Blob([src.replace('export {buildMilo};','window.MZA={person,MILO,JADE,fbubble,rays,defs};')],{type:'text/javascript'})));
+const A=window.MZA;const T=(x,y,s,c,t,sw=14)=>`<text x="${x}" y="${y}" font-family="A" font-size="${s}" text-anchor="middle" fill="${c}" stroke="#141019" stroke-width="${sw}" paint-order="stroke fill">${t}</text>`;
+let g=A.rays(0,'#1a1340','#2a1f60')+'<rect width="540" height="1920" fill="#1b7fd0" opacity=".38"/><rect x="540" width="540" height="1920" fill="#d0337f" opacity=".36"/>';
+g+=T(540,250,64,'#fff','EPISODE 11 · DAY 11/30',10);
+g+=T(540,470,170,'#fff','"WE ERASED');g+=T(540,690,210,'#ff2a3a','THE FAKE."',18);
+const m={...A.MILO,legs:true,x:275,y:1700,s:.56,expr:'sad'},n={...A.MILO,legs:true,x:805,y:1700,s:.56,flip:true,expr:'smug'};
+const ey=(x)=>`<circle cx="${x}" cy="${1700+(522-1520)*.56}" r="29" fill="#fff" stroke="#141019" stroke-width="7"/>`;
+g+='<filter id="gr"><feColorMatrix type="saturate" values="0"/></filter><g opacity=".6" filter="url(#gr)">'+A.person(m,0)+'</g>'+A.fbubble(275,1700-1520*.56+190*.56,'0',1.05);
+g+=A.person(n,0)+ey(805+75*.56)+ey(805-75*.56)+`<g stroke="#ff2a3a" stroke-width="44" stroke-linecap="round"><line x1="640" y1="1000" x2="970" y2="1650"/><line x1="970" y1="1000" x2="640" y2="1650"/></g>`;
+g+=`<rect x="190" y="1760" width="700" height="100" rx="50" fill="#3dffa0" stroke="#141019" stroke-width="8"/>`+T(540,1832,64,'#141019','COMMENT "MILO" ⬇',0);
+document.getElementById('s').innerHTML=g;await document.fonts.load('40px A');window.ready=true;
+</script></body></html>
