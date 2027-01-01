@@ -92,8 +92,8 @@ export const V={
 87:{slug:'real-ou-bolo-4',tool:'hot',som:'fizz+wet',bg:st('#8a6a2a','#40300e','#161004'),table:wd('#5a4a3a','#2e241a','#8a7460'),board:sl('#3a342a'),ask:'WHICH ONE IS <u>NOT</u> CAKE? 1–4',badge:'REAL OR <b>CAKE?</b> 🎂',band:'REAL OR CAKE?',h:'the hot knife tells the truth',foods:[
  {n:'PAINT CAN',w:'PLOT',s:'can',sz:[0.84,0.86],p:[['plain','#d4dade','#b8c0c6'],['rings','#9aa4ac',4,0.08],['drip','#2a7aff',0.72,0.5]],m:'metal',in:{...I('#b8c0c6','#fff','#2a7aff','#7ab8ff'),b:['#2a7aff','#fff0dc','#8ac0ff','#fff0dc','#8ac0ff']}},
  {n:'TREE LOG',w:'TWIST',s:'can',sz:[0.88,0.82],p:[['wood','#6a4424','#3e2410']],m:'matte',in:{...I('#4a2c14','#fff','#8a4a1c','#c8864a'),b:['#7a4a24','#ffe8c0','#7a4a24','#ffe8c0','#7a4a24','#ffe8c0']}},
- {n:'YARN BALL',w:'ITS',p:[['plain','#ff8a9a','#f46a80'],['rods',['#ffb0bc','#e04a66','#ff9aa8'],260,0.16,0.026]],m:'matte',in:I('#f46a80','#fff2dc','#ff3a6a','#ff8aa6')},
- {n:'CANTALOUPE',w:'FRUIT',p:[['plain','#d8c890','#c0ac6c'],['crackle','#f4ecd0',9,0.14,-0.015]],m:'matte',in:{c:'#8aa050',k:'#c8d88a',o:['#c8d88a','#ffb060','#ff9a40','#ffc880'],cr:[0.3,0.4]},pal:['#ff9a40','#ffc880']}]},
+ {n:'CANTALOUPE',w:'ITS',p:[['plain','#d8c890','#c0ac6c'],['crackle','#f4ecd0',9,0.14,-0.015]],m:'matte',in:{c:'#8aa050',k:'#c8d88a',o:['#c8d88a','#ffb060','#ff9a40','#ffc880'],cr:[0.3,0.4]},pal:['#ff9a40','#ffc880']},
+ {n:'YARN BALL',w:'FRUIT',p:[['plain','#ff8a9a','#f46a80'],['rods',['#ffb0bc','#e04a66','#ff9aa8'],260,0.16,0.026]],m:'matte',in:I('#f46a80','#fff2dc','#ff3a6a','#ff8aa6')}]},
 // ---- 20/1
 88:{slug:'queijo-derretido',tool:'fork',som:'wet',bg:til('#ffb84a','#ffa832','#fff0c8'),table:chk('#ffffff','#e0452a'),board:pl(0xffffff,0xe0452a),ask:'BEST CHEESE PULL? 1–4',badge:'SOUND <b>ON</b> 🔊',band:'CHEESE PULL 2',h:'the fork sinks in',foods:[
  {n:'LASAGNA CUBE',w:'IN',s:'cube',sz:[0.86,0.70],p:[['rain',['#f0c060','#c8321c','#f8e4b0','#c8321c','#f0c060','#c8321c','#f8e4b0'],-1,0.9],['toast','#ffc03a',0.80,0.1,1],['spots','#c8641a',5,0.80]],m:'glaze',in:{...I('#c8321c','#fff','#ffc83a','#ffe48a'),b:['#ffc83a','#c8321c','#f8e4b0','#c8321c','#f8e4b0','#c8321c']}},
