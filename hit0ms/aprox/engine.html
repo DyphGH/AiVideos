@@ -33,6 +33,9 @@ canvas{position:absolute;inset:0}
 #secret .a{font-family:Mono;font-size:32px;color:#a8ffc8;letter-spacing:4px}
 #secret .c{font-family:Inter;font-weight:800;font-size:50px;color:#fff;margin-top:6px}
 #secret .c b{color:var(--g)}
+#slots{font-family:Mono;font-weight:700;font-size:34px;color:#ffd23f;letter-spacing:1px;margin-top:8px;white-space:nowrap}
+#slots:empty{display:none}
+.msg #secret{top:404px}.msg #secret .a{display:none}.msg #secret .card{padding:8px 44px 14px;border-width:5px;border-radius:28px}.msg #secret .c{margin-top:0;font-size:46px}.msg #slots{margin-top:2px}
 #series{position:absolute;top:84px;left:50%;transform:translateX(-50%);display:none;padding:10px 34px 8px;border-radius:14px;background:#ff2d55;color:#fff;font-family:Anton;font-size:48px;letter-spacing:3px;white-space:nowrap;border:4px solid #111;box-shadow:0 6px 0 rgba(0,0,0,.4),0 0 40px rgba(255,45,85,.5)}
 #lvbig{position:absolute;left:0;right:0;top:1232px;text-align:center;font-family:Anton;font-size:64px;letter-spacing:3px;color:#fff;text-shadow:0 4px 18px rgba(0,0,0,.95);display:none}
 #lvbig.imp{color:#ff3b3b;text-shadow:0 0 30px rgba(255,59,59,.8),0 4px 18px rgba(0,0,0,.95)}
@@ -50,7 +53,7 @@ canvas{position:absolute;inset:0}
   <div class="title"><h1>PAUSE AT <b>0ms</b></h1><h2 id="h2">BEFORE IT POPS</h2></div>
   <div id="series"></div><div id="lvbig"></div><div id="missed">MISSED IT? WATCH AGAIN &#128257;</div>
   <div id="rw">&#9664;&#9664; REWIND</div>
-  <div id="secret"><div class="card"><div class="a">0 ms &middot; PERFECT</div><div class="c">Comment <b id="word"></b> to prove it</div></div></div>
+  <div id="secret"><div class="card"><div class="a">0 ms &middot; PERFECT</div><div class="c">Comment <b id="word"></b> to prove it</div><div id="slots"></div></div></div>
   <div class="hud" id="hud">
     <div class="top"><span id="lv"></span><span id="sp"></span></div>
     <div class="row"><span class="res" id="res"></span><span class="val" id="val"></span></div>
@@ -75,7 +78,7 @@ const SC=(await import('/config.js')).default(K);
 const $=id=>document.getElementById(id);
 $('tag').textContent=SC.tag||'';$('ask').innerHTML=SC.ask||'';if(SC.h2)$('h2').textContent=SC.h2;if(SC.askStyle)Object.assign($('ask').style,SC.askStyle);
 if(SC.series){$('series').textContent=SC.series;$('series').style.display='block';$('onepct').style.display='none';}
-if(SC.clean)$('ui').classList.add('clean');
+if(SC.clean)$('ui').classList.add('clean');if(SC.badge)$('onepct').innerHTML=SC.badge;
 window.renderAt=async(f0)=>{const fps=TL.fps;const f=(f0+TL.offset)%TL.total;const A=TL.attempts;const ai=A.findIndex(x=>f>=x.start&&f<x.end);const a=A[ai];const nx=A[(ai+1)%A.length];
   const k=f-a.contact;let st;
   // fases: approach (u 0→1), contact (k==0: congelado no toque), after (k>0: rebenta), rewind (volta atrás e troca para a próxima)
@@ -90,7 +93,7 @@ window.renderAt=async(f0)=>{const fps=TL.fps;const f=(f0+TL.offset)%TL.total;con
   $('lv').textContent=`LEVEL ${a.level} / ${A.length}`;$('sp').textContent=`SPEED ${Math.round(a.speed*100)}%`;
   $('res').textContent=res;$('res').style.color=col;$('val').textContent=(ms>0?'+':'')+ms+' ms';$('val').style.color=col;
   $('mk').style.left=(50+Math.max(-1,Math.min(1,ms/1000))*50)+'%';$('hud').classList.toggle('perfect',ms===0);
-  $('secret').style.display=k===0?'flex':'none';$('word').textContent=SC.attempts[ai].word;
+  $('secret').style.display=k===0?'flex':'none';$('word').textContent=SC.attempts[ai].word;if(SC.slots)$('ui').classList.add('msg'),$('slots').textContent=SC.attempts.map((x,j)=>j===ai?x.word:'_____').join(' ');
   // Tensão (semana de teste 13–19/12, opt-in com SC.tension): rótulo do nível com o tempo real de aproximação, IMPOSSIBLE no último,
   // tremor no último nível à volta do toque (o frame do 0ms fica parado), "MISSED IT?" nos últimos 0,5 s antes do loop.
   if(SC.tension){const last=ai===A.length-1;const secs=((a.contact-a.start)/fps).toFixed(1);

@@ -1,0 +1,12 @@
+<!doctype html><canvas id="cv" width="64" height="64"></canvas>
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
+<script type="module">
+import {makeKit,THREE} from '/comum/kit.js';import {makeFood} from '/comum/food.js';import {S} from '/spr.js';
+const c=document.getElementById('cv').getContext('2d');const k=makeKit({c,W:64,H:64},{yaw:0.62});let got=null;k.obj=s=>got=s;const F=makeFood(k,'none');
+const Z=720,R=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});R.setSize(Z,Z,false);R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=0.94;
+const sc=new THREE.Scene();sc.environment=k.scene.environment;const pm=new THREE.PMREMGenerator(R);const {RoomEnvironment}=await import('three/addons/environments/RoomEnvironment.js');sc.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;sc.environmentIntensity=0.7;
+const a=new THREE.DirectionalLight(0xfff4e6,3.0);a.position.set(-4,7,5.5);sc.add(a);const b=new THREE.DirectionalLight(0xbfe0ff,1.6);b.position.set(4.5,3.5,-5);sc.add(b);const d=new THREE.DirectionalLight(0xffffff,0.8);d.position.set(3,1.5,7);sc.add(d);
+const cam=new THREE.PerspectiveCamera(14.8,1,0.1,100);cam.position.set(0,3.0,12);cam.lookAt(0,1.0,0);
+window.spr=async n=>{const big=n.startsWith('big_');if(big)n=n.slice(4);R.setSize(big?2160:Z,big?2160:Z,false);got=null;F({n:'x',w:'x',in:{},...S[n]});const g=new THREE.Group();g.rotation.y=0.62;const m=new THREE.Mesh(got.geo,got.mat);g.add(m);for(const p of got.parts||[]){const q=new THREE.Mesh(p.geo,p.mat);q.matrixAutoUpdate=false;q.matrix.copy(p.mat4);g.add(q);}sc.add(g);R.setClearColor(0,0);R.render(sc,cam);const u=R.domElement.toDataURL(big?'image/webp':'image/png',0.92);sc.remove(g);return u;};
+window.names=Object.keys(S);window.ready=true;
+</script>

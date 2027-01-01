@@ -1,0 +1,1670 @@
+[
+{
+"n": "128-sad-cat",
+"day": 2,
+"hr": 12,
+"mode": "odd",
+"t1": "ONE CAT IS SAD",
+"t2": "CAN YOU FIND IT IN 7 SECONDS?",
+"bg1": "#3a0ca3",
+"bg2": "#f72585",
+"acc": "#ffe14a",
+"cap": "36 cats. 35 are fine. One needs a hug 🥺\n\nFind the sad one and comment the row + number 👇",
+"com": "Take your time… it's the mouth that gives it away 🐱",
+"a": "cat",
+"b": "catsad",
+"at": 20,
+"spr": [
+"cat",
+"catsad"
+],
+"p1": "#bfe0fb",
+"p2": "#8fc0ec"
+},
+{
+"n": "129-fit-basketball",
+"day": 2,
+"hr": 21,
+"mode": "fit",
+"t1": "WHICH PIECE FITS?",
+"t2": "ONLY ONE FITS. NO ROTATING!",
+"bg1": "#03506f",
+"bg2": "#0aa1a1",
+"acc": "#ffe08a",
+"cap": "Somebody broke the basketball 🏀🧩 Which piece puts it back together?\n\nComment the number 👇",
+"com": "Check all 4 sides before you answer. Checking just 2 is the trap 👀",
+"a": "basket",
+"hole": [
+1,
+-1,
+-1,
+1
+],
+"at": 5,
+"spr": [
+"basket"
+]
+},
+{
+"n": "130-count-frogs",
+"day": 3,
+"hr": 12,
+"mode": "count",
+"t1": "HOW MANY FROGS?",
+"t2": "THE BEARS ARE GREEN TOO...",
+"bg1": "#7a1e3a",
+"bg2": "#ff6b4a",
+"acc": "#fff0a0",
+"cap": "Green bears, green blobs and… frogs 🐸 How many frogs can you count?\n\nOne number 👇",
+"com": "Frogs have white ears on top. That's your only clue 🐸",
+"a": [
+"greenbear",
+"blob"
+],
+"b": "frog",
+"n_": 8,
+"seed": 301,
+"spr": [
+"greenbear",
+"blob",
+"frog"
+]
+},
+{
+"n": "131-zoom-dragon",
+"day": 3,
+"hr": 21,
+"mode": "zoom",
+"t1": "WHAT IS THIS?",
+"t2": "LOOK CLOSER... A, B, C OR D?",
+"bg1": "#1b4332",
+"bg2": "#52b788",
+"acc": "#fff3a0",
+"cap": "We zoomed in way too much 🔍 What are you looking at?\n\nA, B, C or D 👇",
+"com": "It was in yesterday's video… if you reached level 4 👀",
+"a": "dragonegg",
+"big": "big_dragonegg",
+"o": [
+"PINEAPPLE",
+"FISH",
+"DRAGON EGG",
+"ARTICHOKE"
+],
+"at": 2,
+"zy": 0.5,
+"spr": [
+"dragonegg",
+"big_dragonegg"
+]
+},
+{
+"n": "132-pink-stripes",
+"day": 4,
+"hr": 12,
+"mode": "odd",
+"t1": "ONE DONUT IS DIFFERENT",
+"t2": "ONLY SHARP EYES FIND IT",
+"bg1": "#240046",
+"bg2": "#9d4edd",
+"acc": "#ffd6ff",
+"cap": "Monday test 🍩 35 donuts are twins. One isn't.\n\nWhere is it? Row + number 👇",
+"com": "Hint: look at the icing lines, not the chocolate",
+"a": "dchoc",
+"b": "dchocp",
+"at": 27,
+"spr": [
+"dchoc",
+"dchocp"
+]
+},
+{
+"n": "133-shadow-pudding",
+"day": 4,
+"hr": 21,
+"mode": "shadow",
+"t1": "WHOSE SHADOW IS IT?",
+"t2": "ONLY ONE SHADOW IS CORRECT",
+"bg1": "#5a2a00",
+"bg2": "#ff9f1c",
+"acc": "#fff6c2",
+"cap": "This pudding lost its shadow 🍮 Can you give it back?\n\nComment the letter 👇",
+"com": "Look at the shape of the sides first, then the top 🍒",
+"a": "h1",
+"opts": [
+"s_flan_be",
+"s_cup_ch",
+"s_flan_cr",
+"s_flan_ch",
+"s_cyl_ch",
+"s_flan_ca"
+],
+"at": 3,
+"spr": [
+"h1",
+"s_flan_be",
+"s_cup_ch",
+"s_flan_cr",
+"s_flan_ch",
+"s_cyl_ch",
+"s_flan_ca"
+]
+},
+{
+"n": "134-word-week",
+"day": 5,
+"hr": 12,
+"mode": "wordsearch",
+"t1": "THE FIRST WORD YOU SEE",
+"t2": "IS HOW YOUR WEEK ENDS",
+"bg1": "#0b2545",
+"bg2": "#3a86ff",
+"acc": "#caf0f8",
+"cap": "Quick, don't think 👀 The FIRST word you see is how your week ends.\n\nWhat did you get? 👇",
+"com": "Now send it to a friend and see if they get the same one 😄",
+"eng": 10,
+"seed": 1501,
+"words": [
+"REST",
+"PIZZA",
+"SURPRISE",
+"MONEY",
+"LAUGHS",
+"PARTY",
+"HUGS",
+"SLEEP",
+"WIN"
+],
+"panel": "#fffdf5",
+"ink": "#1d2733",
+"tag": "#e8262b",
+"noans": 1
+},
+{
+"n": "135-penguin-cheeks",
+"day": 5,
+"hr": 21,
+"mode": "odd",
+"t1": "ONE PENGUIN FORGOT SOMETHING",
+"t2": "FIND IT IN 10 SECONDS",
+"bg1": "#590d22",
+"bg2": "#ff4d8d",
+"acc": "#ffe5ec",
+"cap": "One of these penguins didn't put its blush on today 🐧\n\nRow + number 👇",
+"com": "Everyone else has pink cheeks. That's all we're saying",
+"a": "penguin",
+"b": "penguinnc",
+"at": 14,
+"spr": [
+"penguin",
+"penguinnc"
+]
+},
+{
+"n": "136-fit-cookie",
+"day": 6,
+"hr": 12,
+"mode": "fit",
+"t1": "FIX THE COOKIE!",
+"t2": "ONLY ONE FITS. NO ROTATING!",
+"bg1": "#3a0ca3",
+"bg2": "#f72585",
+"acc": "#ffe14a",
+"cap": "Someone took a bite out of the giant cookie 🍪 Which piece was it?\n\nNumber in the comments 👇",
+"com": "No rotating the pieces… that would be cheating 😏",
+"a": "cookie",
+"hole": [
+-1,
+1,
+1,
+-1
+],
+"at": 2,
+"hy": 40,
+"spr": [
+"cookie"
+]
+},
+{
+"n": "137-count-cats",
+"day": 6,
+"hr": 21,
+"mode": "count",
+"t1": "HOW MANY CATS ARE HIDING?",
+"t2": "THEY THINK THEY ARE BUNNIES",
+"bg1": "#03506f",
+"bg2": "#0aa1a1",
+"acc": "#ffe08a",
+"cap": "A few cats sneaked into the bunny party 🐰🐱 How many?\n\nDrop your number 👇 and see who agrees",
+"com": "Long ears = bunny. Short ears = cat 😼",
+"a": [
+"bunny"
+],
+"b": "cat",
+"n_": 9,
+"seed": 606,
+"spr": [
+"bunny",
+"cat"
+],
+"p1": "#bfe0fb",
+"p2": "#8fc0ec"
+},
+{
+"n": "138-peppermint-spin",
+"day": 7,
+"hr": 12,
+"mode": "odd",
+"t1": "ONE CANDY SPINS THE OTHER WAY",
+"t2": "CAN YOU CATCH IT?",
+"bg1": "#7a1e3a",
+"bg2": "#ff6b4a",
+"acc": "#fff0a0",
+"cap": "All these candies twist the same way… except one rebel 🍬\n\nRow + number 👇",
+"com": "Follow the red lines with your finger 👆",
+"a": "swl",
+"b": "swr",
+"at": 9,
+"spr": [
+"swl",
+"swr"
+]
+},
+{
+"n": "139-rope-cherry",
+"day": 7,
+"hr": 21,
+"mode": "rope",
+"t1": "WHO GETS THE CUPCAKE?",
+"t2": "FOLLOW THE ROPES. EYES ONLY!",
+"bg1": "#1b4332",
+"bg2": "#52b788",
+"acc": "#fff3a0",
+"cap": "Four friends, four ropes, one cupcake 🧁 Who's getting it?\n\nA, B, C or D 👇",
+"com": "Start from the cupcake and go up. It's easier 😉",
+"top": [
+"cat",
+"frog",
+"bear",
+"pig"
+],
+"bot": [
+"cherrycup",
+"kiwi",
+"moon",
+"coco"
+],
+"goal": 2,
+"seed": 707,
+"spr": [
+"cat",
+"frog",
+"bear",
+"pig",
+"cherrycup",
+"kiwi",
+"moon",
+"coco"
+]
+},
+{
+"n": "140-shadow-candles",
+"day": 8,
+"hr": 12,
+"mode": "shadow",
+"t1": "WHICH SHADOW IS REAL?",
+"t2": "ONLY ONE SHADOW IS CORRECT",
+"bg1": "#240046",
+"bg2": "#9d4edd",
+"acc": "#ffd6ff",
+"cap": "Happy birthday to… this cake 🎂 Which shadow belongs to it?\n\nOne letter 👇",
+"com": "Count the candles. Then check the corners 🕯️",
+"a": "h2",
+"opts": [
+"s_cube_ca",
+"s_cyl_c2",
+"s_cube_c2",
+"s_cube_ch",
+"s_flan_c2",
+"s_cube_be"
+],
+"at": 2,
+"spr": [
+"h2",
+"s_cube_ca",
+"s_cyl_c2",
+"s_cube_c2",
+"s_cube_ch",
+"s_flan_c2",
+"s_cube_be"
+]
+},
+{
+"n": "141-koala-ears",
+"day": 8,
+"hr": 21,
+"mode": "odd",
+"t1": "ONE KOALA HAS DIFFERENT EARS",
+"t2": "HOW LONG DID IT TAKE YOU?",
+"bg1": "#5a2a00",
+"bg2": "#ff9f1c",
+"acc": "#fff6c2",
+"cap": "Look at the ears 🐨 One koala is not like the others.\n\nRow + number, and how many seconds? ⏱️",
+"com": "Pink, pink, pink, pink…",
+"a": "koala",
+"b": "koalab",
+"at": 31,
+"spr": [
+"koala",
+"koalab"
+]
+},
+{
+"n": "142-zoom-raspberry",
+"day": 9,
+"hr": 12,
+"mode": "zoom",
+"t1": "GUESS THE FOOD",
+"t2": "LOOK CLOSER... A, B, C OR D?",
+"bg1": "#0b2545",
+"bg2": "#3a86ff",
+"acc": "#caf0f8",
+"cap": "Way too close 🔍😅 What is this?\n\nA, B, C or D 👇",
+"com": "Would you press it or eat it? 🫧",
+"a": "rasp",
+"big": "big_rasp",
+"o": [
+"BUBBLE WRAP",
+"GRAPES",
+"A ROSE",
+"RASPBERRY"
+],
+"at": 3,
+"zy": 0.55,
+"spr": [
+"rasp",
+"big_rasp"
+]
+},
+{
+"n": "143-diff-shelf",
+"day": 9,
+"hr": 21,
+"mode": "diff",
+"t1": "SPOT 5 DIFFERENCES",
+"t2": "TOP SHELF VS BOTTOM SHELF",
+"bg1": "#590d22",
+"bg2": "#ff4d8d",
+"acc": "#ffe5ec",
+"cap": "Same bakery, two photos 📸 Five things changed.\n\nHow many did you find? 👇",
+"com": "Stuck at 4? Keep looking 🕵️",
+"grid": [
+"cherrycup",
+"dchoc",
+"bear",
+"mpink",
+"lemcake",
+"penguin",
+"caramel",
+"burger",
+"cat",
+"heart",
+"dblue",
+"cactus"
+],
+"swap": [
+[
+0,
+"berrycup"
+],
+[
+3,
+"mpinkc"
+],
+[
+5,
+"penguinnc"
+],
+[
+9,
+"heartcr"
+],
+[
+11,
+"cactusnf"
+]
+],
+"spr": [
+"bear",
+"berrycup",
+"burger",
+"cactus",
+"cactusnf",
+"caramel",
+"cat",
+"cherrycup",
+"dblue",
+"dchoc",
+"heart",
+"heartcr",
+"lemcake",
+"mpink",
+"mpinkc",
+"penguin",
+"penguinnc"
+]
+},
+{
+"n": "144-cactus-flower",
+"day": 10,
+"hr": 12,
+"mode": "odd",
+"t1": "ONE CACTUS HAS NO FLOWER",
+"t2": "SUNDAY EYE TEST",
+"bg1": "#3a0ca3",
+"bg2": "#f72585",
+"acc": "#ffe14a",
+"cap": "35 cactuses are in bloom 🌵🌸 One is still waiting.\n\nRow + number 👇",
+"com": "Scan only the tops. Way faster 😉",
+"a": "cactus",
+"b": "cactusnf",
+"at": 22,
+"spr": [
+"cactus",
+"cactusnf"
+]
+},
+{
+"n": "145-count-pigs",
+"day": 10,
+"hr": 21,
+"mode": "count",
+"t1": "HOW MANY PIGS?",
+"t2": "THE PINK BEARS ARE A TRAP",
+"bg1": "#03506f",
+"bg2": "#0aa1a1",
+"acc": "#ffe08a",
+"cap": "Pink bears everywhere… but a few of them are pigs 🐷 How many?\n\nComment your number 👇",
+"com": "Round ears = bear. Pointy ears = pig",
+"a": [
+"pinkbear"
+],
+"b": "pig",
+"n_": 7,
+"seed": 1010,
+"spr": [
+"pinkbear",
+"pig"
+]
+},
+{
+"n": "146-fit-melon",
+"day": 11,
+"hr": 12,
+"mode": "fit",
+"t1": "FIX THE WATERMELON!",
+"t2": "ONLY ONE FITS. NO ROTATING!",
+"bg1": "#7a1e3a",
+"bg2": "#ff6b4a",
+"acc": "#fff0a0",
+"cap": "The watermelon is missing a piece 🍉🧩 Which one fits?\n\nNumber 👇",
+"com": "Two pieces look right. Only one is.",
+"a": "melon",
+"hole": [
+1,
+1,
+-1,
+-1
+],
+"at": 6,
+"hy": 40,
+"spr": [
+"melon"
+]
+},
+{
+"n": "147-sad-pig",
+"day": 11,
+"hr": 21,
+"mode": "odd",
+"t1": "ONE PIG IS HAVING A MONDAY",
+"t2": "FIND IT AND CHEER IT UP",
+"bg1": "#1b4332",
+"bg2": "#52b788",
+"acc": "#fff3a0",
+"cap": "It's Monday and one pig is not okay 🐷💔\n\nWhere is it? Row + number 👇",
+"com": "Tag someone who looks like that today 😂",
+"a": "pig",
+"b": "pigsad",
+"at": 17,
+"spr": [
+"pig",
+"pigsad"
+]
+},
+{
+"n": "148-shadow-heart",
+"day": 12,
+"hr": 12,
+"mode": "shadow",
+"t1": "FIND THE RIGHT SHADOW",
+"t2": "ONLY ONE SHADOW IS CORRECT",
+"bg1": "#240046",
+"bg2": "#9d4edd",
+"acc": "#ffd6ff",
+"cap": "A heart with something on top 💗 Which shadow is the real one?\n\nLetter 👇",
+"com": "It's round and flat… and very crunchy 🍪",
+"a": "h3",
+"opts": [
+"s_heart_ch",
+"s_star_co",
+"s_heart_no",
+"s_heart_cr",
+"s_heart_co",
+"s_heart_be"
+],
+"at": 4,
+"spr": [
+"h3",
+"s_heart_ch",
+"s_star_co",
+"s_heart_no",
+"s_heart_cr",
+"s_heart_co",
+"s_heart_be"
+]
+},
+{
+"n": "149-word-superpower",
+"day": 12,
+"hr": 21,
+"mode": "wordsearch",
+"t1": "THE FIRST WORD YOU SEE",
+"t2": "IS YOUR SECRET SUPERPOWER",
+"bg1": "#5a2a00",
+"bg2": "#ff9f1c",
+"acc": "#fff6c2",
+"cap": "Your secret superpower is the FIRST word you find 🦸\n\nComment it 👇 no second tries!",
+"com": "Be honest… does it fit you? 😏",
+"eng": 10,
+"seed": 1602,
+"words": [
+"KINDNESS",
+"SPEED",
+"HUMOR",
+"COOKING",
+"MEMORY",
+"DANCE",
+"LUCK",
+"FOCUS",
+"NAPS"
+],
+"panel": "#f8f9ff",
+"ink": "#1d2733",
+"tag": "#e8262b",
+"noans": 1
+},
+{
+"n": "150-cupcake-top",
+"day": 13,
+"hr": 12,
+"mode": "odd",
+"t1": "ONE CUPCAKE IS DIFFERENT",
+"t2": "LOOK AT THE TOP... OR NOT",
+"bg1": "#0b2545",
+"bg2": "#3a86ff",
+"acc": "#caf0f8",
+"cap": "Cherry, cherry, cherry, cherry… wait 🍒\n\nWhich cupcake is different? Row + number 👇",
+"com": "One of them prefers another fruit 🍓",
+"a": "cherrycup",
+"b": "berrycup",
+"at": 11,
+"spr": [
+"cherrycup",
+"berrycup"
+]
+},
+{
+"n": "151-zoom-cantaloupe",
+"day": 13,
+"hr": 21,
+"mode": "zoom",
+"t1": "WHAT IS THIS?",
+"t2": "LOOK CLOSER... A, B, C OR D?",
+"bg1": "#590d22",
+"bg2": "#ff4d8d",
+"acc": "#ffe5ec",
+"cap": "Your brain will say one thing first. Is it right? 🧠\n\nA, B, C or D 👇",
+"com": "It's in your kitchen. Sometimes 🍈",
+"a": "canta",
+"big": "big_canta",
+"o": [
+"DRY LAND",
+"CANTALOUPE",
+"TURTLE SHELL",
+"OLD WALL"
+],
+"at": 1,
+"zy": 0.55,
+"spr": [
+"canta",
+"big_canta"
+],
+"zs": 1700
+},
+{
+"n": "152-count-koalas",
+"day": 14,
+"hr": 12,
+"mode": "count",
+"t1": "HOW MANY KOALAS?",
+"t2": "THE MICE LOOK ALMOST THE SAME",
+"bg1": "#3a0ca3",
+"bg2": "#f72585",
+"acc": "#ffe14a",
+"cap": "Mice and koalas, all mixed up 🐭🐨 How many koalas are there?\n\nNumber 👇",
+"com": "Koalas have the BIG ears",
+"a": [
+"mouse"
+],
+"b": "koala",
+"n_": 8,
+"seed": 1414,
+"spr": [
+"mouse",
+"koala"
+]
+},
+{
+"n": "153-small-ears",
+"day": 14,
+"hr": 21,
+"mode": "odd",
+"t1": "ONE BEAR IS DIFFERENT",
+"t2": "ALMOST NOBODY SEES IT",
+"bg1": "#03506f",
+"bg2": "#0aa1a1",
+"acc": "#ffe08a",
+"cap": "They all look the same. They are not 🐻\n\nRow + number 👇 if you can",
+"com": "It's about size, not color 📏",
+"a": "bear",
+"b": "bearsmall",
+"at": 8,
+"spr": [
+"bear",
+"bearsmall"
+]
+},
+{
+"n": "154-fit-galaxy",
+"day": 15,
+"hr": 12,
+"mode": "fit",
+"t1": "GALAXY PUZZLE",
+"t2": "ONLY ONE FITS. NO ROTATING!",
+"bg1": "#7a1e3a",
+"bg2": "#ff6b4a",
+"acc": "#fff0a0",
+"cap": "The galaxy cake lost a piece in space 🌌🧩\n\nWhich number fits? 👇",
+"com": "Ignore the colors, look at the edges",
+"a": "galaxyc",
+"hole": [
+-1,
+-1,
+1,
+1
+],
+"at": 0,
+"hy": 40,
+"spr": [
+"galaxyc"
+]
+},
+{
+"n": "155-shadow-cat",
+"day": 15,
+"hr": 21,
+"mode": "shadow",
+"t1": "WHOSE SHADOW IS THIS?",
+"t2": "ONLY ONE SHADOW IS CORRECT",
+"bg1": "#1b4332",
+"bg2": "#52b788",
+"acc": "#fff3a0",
+"cap": "Six shadows, one orange cat 🐈 Which one is really his?\n\nLetter 👇",
+"com": "Ears first, then the body",
+"a": "h4",
+"opts": [
+"s_ball_be2",
+"s_egg_ea",
+"s_ball_ea",
+"s_ball_bu",
+"s_cube_ea",
+"s_ball_no"
+],
+"at": 2,
+"spr": [
+"h4",
+"s_ball_be2",
+"s_egg_ea",
+"s_ball_ea",
+"s_ball_bu",
+"s_cube_ea",
+"s_ball_no"
+]
+},
+{
+"n": "156-macaron-filling",
+"day": 16,
+"hr": 12,
+"mode": "odd",
+"t1": "ONE MACARON IS DIFFERENT",
+"t2": "WEEKEND EYE TEST",
+"bg1": "#240046",
+"bg2": "#9d4edd",
+"acc": "#ffd6ff",
+"cap": "A tray of blue macarons with one mistake 💙\n\nCan you find it? Row + number 👇",
+"com": "Turn your screen brightness up ☀️",
+"a": "mblue",
+"b": "mviol",
+"at": 25,
+"spr": [
+"mblue",
+"mviol"
+]
+},
+{
+"n": "157-rope-star",
+"day": 16,
+"hr": 21,
+"mode": "rope",
+"t1": "WHO GETS THE DONUT?",
+"t2": "FOLLOW THE ROPES. NO FINGERS!",
+"bg1": "#5a2a00",
+"bg2": "#ff9f1c",
+"acc": "#fff6c2",
+"cap": "Saturday night, last donut 🍩 Who wins it?\n\nA, B, C or D 👇",
+"com": "If you used your finger, we know 👀",
+"top": [
+"penguin",
+"bunny",
+"koala",
+"chick"
+],
+"bot": [
+"dspr",
+"canta",
+"tennis",
+"kiwi"
+],
+"goal": 1,
+"seed": 1616,
+"spr": [
+"penguin",
+"bunny",
+"koala",
+"chick",
+"dspr",
+"canta",
+"tennis",
+"kiwi"
+]
+},
+{
+"n": "158-zoom-kiwi",
+"day": 17,
+"hr": 12,
+"mode": "zoom",
+"t1": "GUESS WHAT IT IS",
+"t2": "LOOK CLOSER... A, B, C OR D?",
+"bg1": "#0b2545",
+"bg2": "#3a86ff",
+"acc": "#caf0f8",
+"cap": "Fuzzy. Brown. Not a teddy bear. Or is it? 🧸\n\nA, B, C or D 👇",
+"com": "It's green on the inside… okay that's a big hint",
+"a": "kiwi",
+"big": "big_kiwi",
+"o": [
+"TEDDY BEAR",
+"CARPET",
+"KIWI",
+"COCONUT"
+],
+"at": 2,
+"zy": 0.6,
+"spr": [
+"kiwi",
+"big_kiwi"
+],
+"zs": 1500
+},
+{
+"n": "159-count-chicks",
+"day": 17,
+"hr": 21,
+"mode": "count",
+"t1": "HOW MANY CHICKS?",
+"t2": "THE YELLOW BEARS DO NOT COUNT",
+"bg1": "#590d22",
+"bg2": "#ff4d8d",
+"acc": "#ffe5ec",
+"cap": "Yellow bears and little chicks 🐥 Count only the chicks!\n\nHow many? 👇",
+"com": "Chicks have a tiny crest on top",
+"a": [
+"ybear"
+],
+"b": "chick",
+"n_": 9,
+"seed": 1717,
+"spr": [
+"ybear",
+"chick"
+]
+},
+{
+"n": "160-sad-chick",
+"day": 18,
+"hr": 12,
+"mode": "odd",
+"t1": "ONE CHICK WANTS THE WEEKEND BACK",
+"t2": "FIND IT FAST",
+"bg1": "#3a0ca3",
+"bg2": "#f72585",
+"acc": "#ffe14a",
+"cap": "New week, same faces… except one 🐥😢\n\nRow + number 👇",
+"com": "It's hiding in the bottom half",
+"a": "chick",
+"b": "chicksad",
+"at": 33,
+"spr": [
+"chick",
+"chicksad"
+]
+},
+{
+"n": "161-fit-burger",
+"day": 18,
+"hr": 21,
+"mode": "fit",
+"t1": "FIX THE BURGER!",
+"t2": "ONLY ONE FITS. NO ROTATING!",
+"bg1": "#03506f",
+"bg2": "#0aa1a1",
+"acc": "#ffe08a",
+"cap": "Who took a piece of the burger? 🍔🧩 Put it back!\n\nWhich number? 👇",
+"com": "Top side first. That removes half of them",
+"a": "burger",
+"hole": [
+1,
+-1,
+1,
+-1
+],
+"at": 3,
+"hy": 46,
+"spr": [
+"burger"
+]
+},
+{
+"n": "162-shadow-star",
+"day": 19,
+"hr": 12,
+"mode": "shadow",
+"t1": "WHICH SHADOW MATCHES?",
+"t2": "ONLY ONE SHADOW IS CORRECT",
+"bg1": "#7a1e3a",
+"bg2": "#ff6b4a",
+"acc": "#fff0a0",
+"cap": "A star with a cherry on top ⭐🍒 Find its shadow!\n\nLetter 👇",
+"com": "Cherry, strawberry or just a stem? Look closely",
+"a": "h5",
+"opts": [
+"s_star_ch",
+"s_star_be",
+"s_star_cr",
+"s_heart_ch",
+"s_star_no",
+"s_star_st"
+],
+"at": 0,
+"spr": [
+"h5",
+"s_star_ch",
+"s_star_be",
+"s_star_cr",
+"s_heart_ch",
+"s_star_no",
+"s_star_st"
+]
+},
+{
+"n": "163-cracked-heart",
+"day": 19,
+"hr": 21,
+"mode": "odd",
+"t1": "ONE HEART IS BROKEN",
+"t2": "CAN YOU FIND IT?",
+"bg1": "#1b4332",
+"bg2": "#52b788",
+"acc": "#fff3a0",
+"cap": "35 happy hearts and a broken one 💔\n\nFind it before you scroll. Row + number 👇",
+"com": "Send this to someone who can fix it ❤️‍🩹",
+"a": "heart",
+"b": "heartcr",
+"at": 6,
+"spr": [
+"heart",
+"heartcr"
+]
+},
+{
+"n": "164-word-need",
+"day": 20,
+"hr": 12,
+"mode": "wordsearch",
+"t1": "THE FIRST WORD YOU SEE",
+"t2": "IS WHAT YOU NEED RIGHT NOW",
+"bg1": "#240046",
+"bg2": "#9d4edd",
+"acc": "#ffd6ff",
+"cap": "Look for one second and stop 🛑 The first word is what you need right now.\n\nWhat is it? 👇",
+"com": "Did you get the one you wanted? 😄",
+"eng": 10,
+"seed": 2003,
+"words": [
+"COFFEE",
+"SLEEP",
+"HOLIDAY",
+"CHOCOLATE",
+"QUIET",
+"MUSIC",
+"HUG",
+"BEACH"
+],
+"panel": "#fff8f0",
+"ink": "#1d2733",
+"tag": "#e8262b",
+"noans": 1
+},
+{
+"n": "165-diff-zoo",
+"day": 20,
+"hr": 21,
+"mode": "diff",
+"t1": "SPOT 6 DIFFERENCES",
+"t2": "THE PETS MOVED... OR DID THEY?",
+"bg1": "#5a2a00",
+"bg2": "#ff9f1c",
+"acc": "#fff6c2",
+"cap": "Two shelves of friends, six little changes 🐻🐸🐷\n\nHow many can you spot? 👇",
+"com": "One of them changed its mood 🙃",
+"grid": [
+"cat",
+"frog",
+"koala",
+"pig",
+"bear",
+"chick",
+"bunny",
+"penguin",
+"grumphappy",
+"gcat",
+"ybear",
+"blob"
+],
+"swap": [
+[
+0,
+"catsad"
+],
+[
+2,
+"koalab"
+],
+[
+4,
+"bearsmall"
+],
+[
+6,
+"bunnyshort"
+],
+[
+8,
+"grump"
+],
+[
+3,
+"pinkbear"
+]
+],
+"spr": [
+"bear",
+"bearsmall",
+"blob",
+"bunny",
+"bunnyshort",
+"cat",
+"catsad",
+"chick",
+"frog",
+"gcat",
+"grump",
+"grumphappy",
+"koala",
+"koalab",
+"penguin",
+"pig",
+"pinkbear",
+"ybear"
+]
+},
+{
+"n": "166-count-dogs",
+"day": 21,
+"hr": 12,
+"mode": "count",
+"t1": "HOW MANY DOGS?",
+"t2": "THE BEARS ARE COVERING FOR THEM",
+"bg1": "#0b2545",
+"bg2": "#3a86ff",
+"acc": "#caf0f8",
+"cap": "A pack of brown bears with a few dogs undercover 🐻🐶\n\nHow many dogs? 👇",
+"com": "Pointy ears. That's the giveaway",
+"a": [
+"bear"
+],
+"b": "dog",
+"n_": 6,
+"seed": 2121,
+"spr": [
+"bear",
+"dog"
+]
+},
+{
+"n": "167-frog-blush",
+"day": 21,
+"hr": 21,
+"mode": "odd",
+"t1": "ONE FROG IS DIFFERENT",
+"t2": "YOU HAVE 10 SECONDS",
+"bg1": "#590d22",
+"bg2": "#ff4d8d",
+"acc": "#ffe5ec",
+"cap": "One frog isn't blushing 🐸 Which one?\n\nRow + number 👇",
+"com": "Cheeks! Look at the cheeks!",
+"a": "frog",
+"b": "frognc",
+"at": 19,
+"spr": [
+"frog",
+"frognc"
+]
+},
+{
+"n": "168-fit-dice",
+"day": 22,
+"hr": 12,
+"mode": "fit",
+"t1": "FIX THE DICE!",
+"t2": "ONLY ONE FITS. NO ROTATING!",
+"bg1": "#3a0ca3",
+"bg2": "#f72585",
+"acc": "#ffe14a",
+"cap": "The dice is broken 🎲🧩 Which piece completes it?\n\nNumber 👇",
+"com": "The dots can't help you this time",
+"a": "dice",
+"hole": [
+-1,
+1,
+-1,
+1
+],
+"at": 7,
+"hx": -60,
+"hy": 60,
+"spr": [
+"dice"
+]
+},
+{
+"n": "169-shadow-cupcake",
+"day": 22,
+"hr": 21,
+"mode": "shadow",
+"t1": "FIND THE CUPCAKE SHADOW",
+"t2": "ONLY ONE SHADOW IS CORRECT",
+"bg1": "#03506f",
+"bg2": "#0aa1a1",
+"acc": "#ffe08a",
+"cap": "Friday brain test 🧁 Only one shadow is right.\n\nWhich letter? 👇",
+"com": "Is there a cherry on it or not? 🤔",
+"a": "h6",
+"opts": [
+"s_cup_be",
+"s_cup_ch",
+"s_flan_cr",
+"s_cup_co",
+"s_cyl_cr",
+"s_cup_cr"
+],
+"at": 5,
+"spr": [
+"h6",
+"s_cup_be",
+"s_cup_ch",
+"s_flan_cr",
+"s_cup_co",
+"s_cyl_cr",
+"s_cup_cr"
+]
+},
+{
+"n": "170-dark-caramel",
+"day": 23,
+"hr": 12,
+"mode": "odd",
+"t1": "ONE PUDDING HAS DARKER SAUCE",
+"t2": "NOT EASY!",
+"bg1": "#7a1e3a",
+"bg2": "#ff6b4a",
+"acc": "#fff0a0",
+"cap": "Mango pudding for 36 🥭 but one got a different sauce.\n\nRow + number 👇",
+"com": "Squint a little. It helps, really",
+"a": "mango",
+"b": "mangod",
+"at": 28,
+"spr": [
+"mango",
+"mangod"
+]
+},
+{
+"n": "171-zoom-moon",
+"day": 23,
+"hr": 21,
+"mode": "zoom",
+"t1": "WHERE ARE WE?",
+"t2": "LOOK CLOSER... A, B, C OR D?",
+"bg1": "#1b4332",
+"bg2": "#52b788",
+"acc": "#fff3a0",
+"cap": "Zoomed in from very, very far away 🔭\n\nA, B, C or D? 👇",
+"com": "One small step for you… 🧑‍🚀",
+"a": "moon",
+"big": "big_moon",
+"o": [
+"SWISS CHEESE",
+"A GOLF BALL",
+"THE MOON",
+"A SPONGE"
+],
+"at": 2,
+"zy": 0.55,
+"spr": [
+"moon",
+"big_moon"
+],
+"zs": 1250
+},
+{
+"n": "172-count-graycats",
+"day": 24,
+"hr": 12,
+"mode": "count",
+"t1": "HOW MANY GRAY CATS?",
+"t2": "KOALAS AND MICE DO NOT COUNT",
+"bg1": "#240046",
+"bg2": "#9d4edd",
+"acc": "#ffd6ff",
+"cap": "Gray cats hiding with koalas AND mice 🐱🐨🐭\n\nHow many cats? 👇",
+"com": "Sunday mode: count them twice 😴",
+"a": [
+"koala",
+"mouse"
+],
+"b": "gcat",
+"n_": 7,
+"seed": 2424,
+"spr": [
+"koala",
+"mouse",
+"gcat"
+]
+},
+{
+"n": "173-short-ears",
+"day": 24,
+"hr": 21,
+"mode": "odd",
+"t1": "ONE BUNNY HAS SHORT EARS",
+"t2": "FIND IT BEFORE YOU SLEEP",
+"bg1": "#5a2a00",
+"bg2": "#ff9f1c",
+"acc": "#fff6c2",
+"cap": "Long ears, long ears, long ears… 🐰\n\nWhere's the one with short ears? Row + number 👇",
+"com": "It's in the top half 🐇",
+"a": "bunny",
+"b": "bunnyshort",
+"at": 13,
+"spr": [
+"bunny",
+"bunnyshort"
+],
+"p1": "#bfe0fb",
+"p2": "#8fc0ec"
+},
+{
+"n": "174-word-friend",
+"day": 25,
+"hr": 12,
+"mode": "wordsearch",
+"t1": "THE FIRST WORD YOU SEE",
+"t2": "IS THE KIND OF FRIEND YOU ARE",
+"bg1": "#0b2545",
+"bg2": "#3a86ff",
+"acc": "#caf0f8",
+"cap": "What kind of friend are you? The first word decides 👀\n\nComment it and tag a friend to do the same 👇",
+"com": "Funny, loyal, hungry… all valid 😂",
+"eng": 10,
+"seed": 2504,
+"words": [
+"FUNNY",
+"LOYAL",
+"HUNGRY",
+"SLEEPY",
+"WISE",
+"CRAZY",
+"SWEET",
+"LATE",
+"BRAVE"
+],
+"panel": "#f6fff8",
+"ink": "#1d2733",
+"tag": "#e8262b",
+"noans": 1
+},
+{
+"n": "175-fit-earth",
+"day": 25,
+"hr": 21,
+"mode": "fit",
+"t1": "SAVE THE PLANET!",
+"t2": "ONLY ONE FITS. NO ROTATING!",
+"bg1": "#590d22",
+"bg2": "#ff4d8d",
+"acc": "#ffe5ec",
+"cap": "Earth is missing a piece 🌍🧩 Quick, which one fits?\n\nNumber 👇",
+"com": "Three sides go out, one goes in… or is it the other way around?",
+"a": "earth",
+"hole": [
+1,
+1,
+1,
+-1
+],
+"at": 1,
+"hy": 40,
+"spr": [
+"earth"
+]
+},
+{
+"n": "176-lime-slice",
+"day": 26,
+"hr": 12,
+"mode": "odd",
+"t1": "ONE CAKE HAS THE WRONG FRUIT",
+"t2": "LEMON OR LIME?",
+"bg1": "#3a0ca3",
+"bg2": "#f72585",
+"acc": "#ffe14a",
+"cap": "35 lemon cakes and a chef who wasn't paying attention 🍋\n\nFind the lime one! Row + number 👇",
+"com": "Green is the color you're looking for 🟢",
+"a": "lemcake",
+"b": "limecake",
+"at": 16,
+"spr": [
+"lemcake",
+"limecake"
+]
+},
+{
+"n": "177-shadow-pear",
+"day": 26,
+"hr": 21,
+"mode": "shadow",
+"t1": "WHICH SHADOW IS THE PEAR?",
+"t2": "ONLY ONE SHADOW IS CORRECT",
+"bg1": "#03506f",
+"bg2": "#0aa1a1",
+"acc": "#ffe08a",
+"cap": "Pear vs shadows 🍐 Only one is telling the truth.\n\nLetter 👇",
+"com": "Look at the leaf 🍃",
+"a": "h7",
+"opts": [
+"s_pear_st",
+"s_pear_le",
+"s_egg_le",
+"s_pear_cw",
+"s_pear_no",
+"s_ball_le"
+],
+"at": 1,
+"spr": [
+"h7",
+"s_pear_st",
+"s_pear_le",
+"s_egg_le",
+"s_pear_cw",
+"s_pear_no",
+"s_ball_le"
+]
+},
+{
+"n": "178-diff-sweets",
+"day": 27,
+"hr": 12,
+"mode": "diff",
+"t1": "SPOT 5 DIFFERENCES",
+"t2": "YOU HAVE 30 SECONDS",
+"bg1": "#7a1e3a",
+"bg2": "#ff6b4a",
+"acc": "#fff0a0",
+"cap": "The sweet shelf got rearranged 🍭 Five things are not the same.\n\nHow many did you get? 👇",
+"com": "Hint: one of them is upside… no, twisted 🌀",
+"grid": [
+"swl",
+"seg",
+"mango",
+"dspr",
+"mgreen",
+"bluecup",
+"cookie",
+"orange",
+"taro",
+"dmat",
+"rollc",
+"lemcake"
+],
+"swap": [
+[
+0,
+"swr"
+],
+[
+1,
+"segnl"
+],
+[
+2,
+"mangod"
+],
+[
+9,
+"dyel"
+],
+[
+11,
+"limecake"
+]
+],
+"spr": [
+"bluecup",
+"cookie",
+"dmat",
+"dspr",
+"dyel",
+"lemcake",
+"limecake",
+"mango",
+"mangod",
+"mgreen",
+"orange",
+"rollc",
+"seg",
+"segnl",
+"swl",
+"swr",
+"taro"
+]
+},
+{
+"n": "179-count-oranges",
+"day": 27,
+"hr": 21,
+"mode": "count",
+"t1": "HOW MANY ORANGES?",
+"t2": "THE BASKETBALLS ARE NOT FRUIT",
+"bg1": "#1b4332",
+"bg2": "#52b788",
+"acc": "#fff3a0",
+"cap": "Oranges or basketballs? 🍊🏀 Count only the fruit!\n\nHow many? 👇",
+"com": "You can't eat the ones with black lines 😅",
+"a": [
+"basket"
+],
+"b": "orange",
+"n_": 8,
+"seed": 2727,
+"spr": [
+"basket",
+"orange"
+]
+},
+{
+"n": "180-egg-leaf",
+"day": 28,
+"hr": 12,
+"mode": "odd",
+"t1": "ONE EGG IS MISSING ITS LEAF",
+"t2": "CAN YOU SEE IT?",
+"bg1": "#240046",
+"bg2": "#9d4edd",
+"acc": "#ffd6ff",
+"cap": "Strawberry eggs for everyone 🍓🥚 One lost its leaf.\n\nRow + number 👇",
+"com": "Green on top… green on top… no green on top!",
+"a": "seg",
+"b": "segnl",
+"at": 29,
+"spr": [
+"seg",
+"segnl"
+]
+},
+{
+"n": "181-rope-heart",
+"day": 28,
+"hr": 21,
+"mode": "rope",
+"t1": "WHO GETS THE HEART?",
+"t2": "FOLLOW THE ROPES WITH YOUR EYES",
+"bg1": "#5a2a00",
+"bg2": "#ff9f1c",
+"acc": "#fff6c2",
+"cap": "Someone here is getting a heart ❤️ Who?\n\nA, B, C or D 👇",
+"com": "Tag the person you'd send yours to 💌",
+"top": [
+"gcat",
+"dog",
+"ybear",
+"greenbear"
+],
+"bot": [
+"heart",
+"coco",
+"moon",
+"canta"
+],
+"goal": 0,
+"seed": 2829,
+"spr": [
+"gcat",
+"dog",
+"ybear",
+"greenbear",
+"heart",
+"coco",
+"moon",
+"canta"
+]
+},
+{
+"n": "182-zoom-dragonfruit",
+"day": 29,
+"hr": 12,
+"mode": "zoom",
+"t1": "WHAT ARE YOU LOOKING AT?",
+"t2": "LOOK CLOSER... A, B, C OR D?",
+"bg1": "#0b2545",
+"bg2": "#3a86ff",
+"acc": "#caf0f8",
+"cap": "Pink, green and very zoomed in 🔍\n\nA, B, C or D 👇",
+"com": "Yes, you can eat it 😋",
+"a": "dragonf",
+"big": "big_dragonf",
+"o": [
+"A DRAGON FRUIT",
+"A FLOWER",
+"A PARROT",
+"AN ONION"
+],
+"at": 0,
+"zy": 0.5,
+"spr": [
+"dragonf",
+"big_dragonf"
+],
+"zs": 1500
+},
+{
+"n": "183-fit-roll",
+"day": 29,
+"hr": 21,
+"mode": "fit",
+"t1": "FIX THE CAKE ROLL!",
+"t2": "ONLY ONE FITS. NO ROTATING!",
+"bg1": "#590d22",
+"bg2": "#ff4d8d",
+"acc": "#ffe5ec",
+"cap": "One slice missing, eight options 🍰🧩\n\nWhich number fits? 👇",
+"com": "Only the right shape counts, not the stripes",
+"a": "rollc",
+"hole": [
+-1,
+-1,
+-1,
+1
+],
+"at": 4,
+"hy": 50,
+"spr": [
+"rollc"
+]
+},
+{
+"n": "184-shadow-bunny",
+"day": 30,
+"hr": 12,
+"mode": "shadow",
+"t1": "FIND THE BUNNY EGG SHADOW",
+"t2": "ONLY ONE SHADOW IS CORRECT",
+"bg1": "#3a0ca3",
+"bg2": "#f72585",
+"acc": "#ffe14a",
+"cap": "Is it a bunny? Is it an egg? 🐰🥚 Find the right shadow!\n\nLetter 👇",
+"com": "Long ears AND an egg body. Both!",
+"a": "h8",
+"opts": [
+"s_ball_bu",
+"s_egg_ea",
+"s_cube_bu",
+"s_egg_cw",
+"s_egg_bu",
+"s_egg_be2"
+],
+"at": 4,
+"spr": [
+"h8",
+"s_ball_bu",
+"s_egg_ea",
+"s_cube_bu",
+"s_egg_cw",
+"s_egg_bu",
+"s_egg_be2"
+]
+},
+{
+"n": "185-count-grumpy",
+"day": 30,
+"hr": 21,
+"mode": "count",
+"t1": "HOW MANY ARE GRUMPY?",
+"t2": "EVERYONE ELSE IS FINE",
+"bg1": "#03506f",
+"bg2": "#0aa1a1",
+"acc": "#ffe08a",
+"cap": "A crowd of jelly cubes… and some woke up on the wrong side 😠\n\nHow many grumpy ones? 👇",
+"com": "Smile = fine. The rest = Monday people",
+"a": [
+"grumphappy"
+],
+"b": "grump",
+"n_": 8,
+"seed": 3030,
+"spr": [
+"grumphappy",
+"grump"
+]
+},
+{
+"n": "186-happy-cube",
+"day": 31,
+"hr": 12,
+"mode": "odd",
+"t1": "ONE OF THEM IS HAPPY",
+"t2": "FIND THE SMILE",
+"bg1": "#7a1e3a",
+"bg2": "#ff6b4a",
+"acc": "#fff0a0",
+"cap": "Last day of January and only one of them is smiling 💜\n\nFind it! Row + number 👇",
+"com": "Be that one in February 😄",
+"a": "grump",
+"b": "grumphappy",
+"at": 10,
+"spr": [
+"grump",
+"grumphappy"
+]
+},
+{
+"n": "187-word-february",
+"day": 31,
+"hr": 21,
+"mode": "wordsearch",
+"t1": "THE FIRST WORD YOU SEE",
+"t2": "IS YOUR FEBRUARY",
+"bg1": "#1b4332",
+"bg2": "#52b788",
+"acc": "#fff3a0",
+"cap": "January is over 👋 The first word you see is your February.\n\nComment it and come back on the 28th 👇",
+"com": "Save this post to check if it was right 🔮",
+"eng": 10,
+"seed": 3105,
+"words": [
+"LOVE",
+"TRAVEL",
+"MONEY",
+"PEACE",
+"CHANGE",
+"FRIENDS",
+"HEALTH",
+"CAKE",
+"SUCCESS"
+],
+"panel": "#fff5fa",
+"ink": "#1d2733",
+"tag": "#e8262b",
+"noans": 1
+}
+]

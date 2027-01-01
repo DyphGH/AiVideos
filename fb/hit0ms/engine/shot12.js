@@ -1,0 +1,6 @@
+// node shot12.js jan27.json .. [filtro] → imagens com fb11.html (ou fb10.html se "eng":10) + "-resposta"
+const {chromium}=require('playwright');const path=require('path'),http=require('http'),fs=require('fs');const L=require(path.resolve(process.argv[2])),OUT=process.argv[3]||'.',Q=process.argv[4];
+const srv=http.createServer((q,r)=>{fs.readFile(path.join(__dirname,'..',decodeURIComponent(q.url.split('?')[0])),(e,d)=>{if(e){r.writeHead(404);return r.end();}r.writeHead(200,{'Content-Type':q.url.includes('.html')?'text/html':'application/octet-stream'});r.end(d);});}).listen(0);
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1350}});p.on('pageerror',e=>console.log('ERRO',e.message));
+for(const it of L){if(Q&&!new RegExp(Q).test(it.n))continue;for(const answer of it.noans?[false]:[false,true]){await p.goto('about:blank');await p.goto(`http://localhost:${srv.address().port}/engine/fb${it.eng||11}.html#`+encodeURIComponent(JSON.stringify({...it,answer})));await p.waitForFunction('window.done',null,{timeout:20000}).catch(()=>console.log('FALHOU',it.n));if(!answer)console.log(it.n,JSON.stringify(await p.evaluate(()=>window.check)));await p.screenshot({path:`${OUT}/fb-hit0ms-${it.n}${answer?'-resposta':''}.jpg`,type:'jpeg',quality:90});}}
+await b.close();srv.close();})();
