@@ -1,23 +1,38 @@
 # Regras deste repositório (AiVideos)
 
-- Este repositório é a fonte de verdade dos vídeos do Daniel (2 Factos + 30 dias pra salvar a oficina).
-- Antes de criar ou mudar um vídeo, ver primeiro o que já existe aqui (`remotion/art-src`, `remotion/src`, `roteiros/`, `capas/`, `sfx/`).
-- Tudo o que for criado de novo (código/arte, composições, vozes, roteiros, capas, sons) vai para este repositório: commit + push para `main` no fim de cada trabalho.
-- **Agendar, mudar ou cancelar posts: ler primeiro `agentes/agendar.md`.** Diz que redes saem pelo agendador próprio do Daniel e quais ainda saem pelo Metricool. Nunca pôr a mesma rede nos dois.
-- Os MP4 finais só vão para o git quando o Daniel pedir explicitamente (pasta `videos/`) ou quando pedir para agendar o vídeo, porque o agendador precisa de um link público; por defeito vão para a pasta do PC `AiVideos\videos\...` (2-factos / oficina / stories).
-- Depois de mudar `remotion/art-src/*.js`, correr `sh build-art.sh` para regenerar `remotion/src/art.js`.
-- Regras de conteúdo (hook, retenção, duração) estão na memória do utilizador (`/topics/shorts-regras.md`).
+Arrumado a 01/01/2027. Se dois ficheiros disserem coisas diferentes, manda a regra com a data mais recente. As versões antigas estão em `agentes/arquivo/` (não ler, salvo se for preciso).
 
-## Rotina diária (pedido do Daniel a 28/11/2026 — substitui as regras anteriores de publicação e agentes)
-- Só existe UMA tarefa de trabalho: às **09:00** (`agentes/manha-09h.txt`). Vê o que está a dar certo e:
-  - 3 posts em imagem (desafios) no **Facebook da Hit0Ms** às **12:00, 15:00 e 18:00**;
-  - vídeo **Hit0Ms às 12:00** + story com link às 12:30;
-  - vídeo **Hit0Ms às 18:00** + story com link às 18:30 (por ter story, sai como REEL normal no IG);
-  - guião da **2 Factos para as 12:30** (só a ideia/guião; o Daniel gera a voz e manda o MP3 numa conversa, e aí faz-se o vídeo).
-  - Hit0Ms: Instagram REEL + Facebook REEL + TikTok + YouTube. 2 Factos: Instagram TRIAL_REEL + Facebook REEL + TikTok + YouTube + story com link (+30 min).
-- Comentários: só na **primeira hora de cada vídeo**, a cada ~25 min (`agentes/primeira-hora.txt`; tarefas às 12:25, 12:50, 13:20, 18:25, 18:50, modelo Haiku).
-- Não há Oficina nem rondas extra (poupar limite). As tarefas leem as instruções do GitHub em cada execução: para mudar o comportamento, muda os ficheiros em `agentes/`.
-- **Hit0Ms: SEMPRE 10 s certos e no estilo dos que bombaram no Facebook — ler `hit0ms/ESTILO-FB.md` antes de cada vídeo.**
-- Hit0Ms tem dois formatos: "queda" (`hit0ms/engine/vNN`) e "aprox" 3D (`hit0ms/aprox`, ver README).
-- Legendas da 2 Factos: sempre sincronizadas com a voz via `factos-canvas/align3.py`. Nunca dividir a linha em partes iguais.
-- **Hit0Ms: não repetir (pedido do Daniel a 17/12/2026).** Mecânicas, objetos, imagens e Trial Reels seguem `agentes/plano-variado.md`, que manda sobre as horas e formatos acima.
+## Abrir sem gastar
+O repositório inteiro pesa mais de 4 GB por causa dos vídeos. Para ler regras ou programar, fazer a cópia leve (cerca de 1 MB):
+```
+git clone -q --depth 1 --filter=blob:none --no-checkout https://github.com/DyphGH/AiVideos && cd AiVideos
+git sparse-checkout set --no-cone '/*.md' '/agentes/' '!/agentes/arquivo/' '/hit0ms/*.md' '/hit0ms/aprox/*' '!/hit0ms/aprox/v*/' '/hit0ms/aprox/comum/' '/milozero/*.md'
+git checkout -q main
+```
+Juntar depois só a pasta precisa: `git sparse-checkout add /hit0ms/aprox/v97-*/`.
+
+## Que ficheiro ler (só o do trabalho em mãos)
+| Trabalho | Ler |
+|---|---|
+| Agendar, mudar ou cancelar um post | `agentes/agendar.md` |
+| Plano da Hit 0 Ms (vídeos, mensagens, imagens do mês) | `agentes/plano-variado.md`, só até à primeira linha `---` |
+| Fazer um vídeo ou imagem da Hit 0 Ms | `hit0ms/aprox/README.md`, secção mais recente |
+| Episódio do Milo | `milozero/REGRAS.md` |
+| Confirmar o dia / responder a comentários | `agentes/manha-09h.txt` / `agentes/primeira-hora.txt` |
+
+## Estado dos canais
+- **Hit 0 Ms**: ativo. 2 vídeos por dia (15:00 e 18:00) e 2 imagens no Facebook (12:00 e 21:00).
+- **Milo Zero**: o Daniel pensa passar a conta para o jogo Shuttle Rush (26/12/2026). Confirmar com ele antes de fazer episódios novos.
+- **2 Factos**: parado, o Daniel desistiu (26/12/2026). **Oficina**: parada.
+- As tarefas automáticas das 09:00 e dos comentários estão em pausa. Não as voltar a ligar sem ele pedir.
+
+## Regras de sempre
+- Ver o que já existe antes de criar. O que for novo (código, roteiros, capas, sons) entra com commit + push para `main`.
+- MP4 finais só entram quando o Daniel pedir, ou quando pedir para agendar (o agendador precisa de um link público).
+- A mesma rede nunca é agendada no agendador próprio e no Metricool.
+- Hit 0 Ms: 10 s certos, 4 níveis, loop perfeito, sem música, sem repetir cenas já publicadas.
+- Nunca gerar vídeos com o Higgsfield.
+- Ver sempre o primeiro frame, os primeiros 3 s, a duração e os ecrãs parados antes de entregar.
+- Conteúdo feito com IA vai marcado como tal. Nada de marcas, logótipos ou personagens conhecidas.
+- Este repositório é público: nunca pôr aqui chaves, tokens, palavras-passe ou dados pessoais.
+- Depois de mudar `remotion/art-src/*.js`, correr `sh build-art.sh`. Legendas da 2 Factos: `factos-canvas/align3.py`; do Milo: `align3.py` e depois `align4.py`.

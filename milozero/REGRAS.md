@@ -1,5 +1,7 @@
 # @milozero_ — regras da série
 
+> **Estado (26/12/2026):** o Daniel pensa passar esta conta para o jogo Shuttle Rush. Confirmar com ele antes de fazer episódios novos.
+
 Série animada em inglês: o Milo "Zero" tem 30 dias para existir em Brightwell. Os seguidores do Milo são os seguidores desta conta. Formato baseado no @caiozerinho, com ideias adaptadas do @esse.e.o.zeca.
 
 ## Episódios
@@ -8,7 +10,7 @@ Série animada em inglês: o Milo "Zero" tem 30 dias para existir em Brightwell.
 - Cada episódio puxa comentários e acaba sempre a dizer/mostrar que os seguidores do Milo são os seguidores deste perfil e que o Milo lê os comentários.
 - Usar **comentários reais do episódio anterior** como ideias de história, sempre com o **@ de quem comentou** (balões de comentário com nome + texto). O Windsor não dá o @ — pedir prints ao Daniel.
 - Novos follows aparecem com o nome de quem seguiu.
-- Duração ~35–45 s de fala + **cartão final de 1,5–2 s** (ver "Cartão final"). Nada mais depois do cartão.
+- Duração **máx. 25–30 s** (regra de 07/12, ver "Retenção"; antes 35–45 s), já com o **cartão final de 1,5–2 s** (ver "Cartão final"). Nada mais depois do cartão.
 
 ## Gancho (0–3 s) — a regra mais importante
 Dados reais (Windsor, 06/12): skip nos primeiros 3 s subiu de 27,5% (ep. 1) para 35,6% (ep. 2) e 44,6% (ep. 3). O ep. 3 abria com uma explicação do mundo ("In Brightwell, at midnight, zeros get deleted…") e quem não conhecia a série passava à frente. O gancho tem de ser **fortíssimo** e funcionar para quem **nunca viu** nenhum episódio.
@@ -97,7 +99,7 @@ Cada **ciclo** tem 4 passos; uma boa história faz 1 ciclo, as melhores fazem v�
 
 ## Mundo (regras dentro da história)
 - **Toda a gente tem SEMPRE o número de seguidores por cima da cabeça** (balão `fbubble`: branco para normais, dourado com coroa para milhões) — Milo, Jade, Skye, figurantes, cão, vilões — em **todos os planos**, sem exceção.
-- **Personagens SEMPRE de corpo inteiro, com pernas e pés visíveis.** Nada de grandes planos que cortem as pernas; as legendas ficam abaixo dos pés (y ≈ 1650) para não os tapar.
+- **Personagens SEMPRE de corpo inteiro, com pernas e pés visíveis.** Nada de grandes planos que cortem as pernas; as legendas ficam a meio do ecrã (regra de 07/12, ver "Legendas").
 - À meia-noite, quem tem 0 é **apagado** por uma borracha gigante (relógio 23:59 → 00:00).
 - Quem tem 0 está a cinzento; ganha cor quando ganha seguidores.
 - Portas/sítios com mínimo de seguidores ("MIN: 2,000"); cada marca real abre um sítio novo.

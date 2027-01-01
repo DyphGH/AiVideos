@@ -2,8 +2,11 @@
 
 Vídeos curtos animados feitos em código (Remotion + arte SVG desenhada em JavaScript).
 
-- **2 Factos** — factos curiosos em PT-PT (Instagram, TikTok, YouTube Shorts)
-- **30 dias pra salvar a oficina** — série interativa em PT-BR (@salvaaoficina), votação nos comentários
+- **Hit 0 Ms** — desafios "pause at 0ms" em inglês (ativo)
+- **Milo Zero** — série animada em inglês (@milozero_)
+- **2 Factos** e **30 dias pra salvar a oficina** — parados
+
+Regras de trabalho: `CLAUDE.md`.
 
 ## Pastas
 
