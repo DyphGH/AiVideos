@@ -31,3 +31,10 @@ Ideias de cenas: agulha → balão (v01), dardo → balão de água, martelo →
 2. `python3 mktl.py vNN-nome 1.3 1.05 0.8 0.6 --fast`; `som.json` com `{"mech":"spoon","levels":["crunch+wet",...]}` (sons em comum/audio.py).
 3. `node render.js vNN-nome test 40 65 75 148 222 290` e ver os JPG (0ms = 65, 148, 222, 290).
 4. `comum/build.sh vNN-nome hit0ms-aprox-NN-nome "FAIXA CAPA" "TÍTULO STORY" "pergunta" [frame da capa]`.
+
+## Cenas de janeiro de 2027 (v52 a v111): a maneira ainda mais curta
+- `comum/food.js` tem as formas, padrões e coberturas das comidas; `comum/cena.js` monta a cena (`cena({tool,bg,table,board,foods,ask,badge,band})`); as 60 cenas estão em `comum/jan27.js`, `jan27b.js` e `jan27c.js` (uma linha por comida: nome, palavra, forma, padrão, recheio).
+- Ferramentas: `knife hot cleaver katana spoon gold wood fork hammer press`.
+- `comum/mes.sh NN "FAIXA DA CAPA"` faz o vídeo e a capa (precisa da pasta `vNN-slug-3d`). Cerca de 5 minutos por vídeo, 2 em paralelo.
+- As 4 palavras dos níveis formam uma frase; os espaços aparecem no cartão do 0ms.
+- Imagens do Facebook com as mesmas comidas: `fb/hit0ms/engine/fb11.html` + `jan27.json` + `shot12.js` (sprites com `spr-make.js`).

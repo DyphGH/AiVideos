@@ -1,3 +1,63 @@
+# Hit0Ms — plano de janeiro de 2027 (2 a 31/1)
+
+Feito a 1/1/2027 a pedido do Daniel ("vídeos e posts do Facebook para o resto do mês, e formas de prender mais o público"). **Substitui as tabelas de dezembro** (em baixo só ficam como histórico). Está tudo feito e agendado: a tarefa das 09:00 só confirma e copia as palavras do dia (`agentes/palavras-2027-01-DD.json`).
+
+## O que os números de dezembro mostraram (Metricool, 10/12 a 1/1)
+- Facebook: os reels com 40 a 57 mil views são quase todos **talher ou faca a entrar em comida com recheio**. Quedas, balões, líquidos a transbordar e objetos que não são comida ficam entre 300 e 1700.
+- Instagram: os melhores têm "skip rate" de 34–36%, os fracos de 60–76%. O que decide são os primeiros 3 segundos.
+- Imagens FB: só as de **procurar com os olhos** passam das 1000 views (o diferente, a peça que encaixa, caras, sombras). Opinião e orçamento ficam abaixo de 250.
+
+## Regras novas
+1. Só comida (ou coisa que parece comida) + ferramenta que corta, esmaga ou parte, com recheio de cor viva. Nada de quedas, balões nem líquidos a transbordar.
+2. Uma família de 4 por vídeo, comida grande, câmara a aproximar-se do recheio no corte.
+3. Nível 1 mais lento (1,6 s); `mktl.py vNN 1.6 1.2 0.85 0.6 --fast`. 0ms nos frames 74, 156, 227 e 290.
+4. **As 4 pausas formam uma mensagem de 4 palavras** (os espaços aparecem no cartão): quem apanha uma quer as outras.
+5. Séries que voltam: REAL OR CAKE? (1 em 4 não é bolo; 6 episódios), FOOD CRIMES, WHAT'S INSIDE?
+6. A mesma ferramenta nunca nos dois vídeos do dia; a mesma comida só volta com sabores e cenário novos.
+7. Facebook: **2 imagens por dia (12:00 e 21:00)**, só formatos visuais, com as comidas 3D dos vídeos.
+8. YouTube sai pelo agendador próprio, Instagram + Facebook + TikTok pelo Metricool (`agentes/agendar.md`).
+9. Sem stories manuais com link: o Metricool não regista nenhuma publicada desde 18/12.
+
+## Vídeos
+| Dia | 15:00 | pergunta | mensagem | 18:00 | pergunta | mensagem |
+|---|---|---|---|---|---|---|
+| sáb 2 | v52 · COLHER · ovos mágicos | WHICH EGG WOULD YOU CRACK? | YOU CRACK ME UP | v53 · FACA QUENTE · donuts gigantes | WHICH ONE WOULD YOU BITE? | YOU OWE ME DONUTS |
+| dom 3 | v54 · PRENSA · pãezinhos com cara de animal | WHO GETS SQUISHED FIRST? | SORRY ABOUT YOUR FACE | v55 · FACA · real ou bolo 1 (o tijolo é real) | WHICH ONE IS NOT CAKE? | TRUST NOBODY WITH CAKE |
+| seg 4 | v56 · COLHER DOURADA · pudins | WHICH ONE IS YOURS? | SAVE ME A SPOON | v57 · CUTELO · doces gigantes | WHICH CANDY SURVIVES? | LIFE IS SHORT SNACK |
+| ter 5 | v58 · MARTELO · ovos de chocolate | WHAT'S YOUR FILLING? | BREAK THE ICE FRIEND | v59 · COLHER · lava cakes | BEST LAVA? | MY HEART IS MELTING |
+| qua 6 | v60 · FACA · queijos | WHICH CHEESE WINS? | YOU ARE SO CHEESY | v61 · PRENSA · cubos de gelatina | MOST SATISFYING? | STOP PUSHING MY BUTTONS |
+| qui 7 | v62 · FACA QUENTE · gelados | WHICH FLAVOR? | YOU MELT MY HEART | v63 · GARFO · mochi | WHICH MOCHI FIRST? | THANK YOU SO MOCHI |
+| sex 8 | v64 · KATANA · sushi | WHICH ROLL IS YOURS? | THATS HOW WE ROLL | v65 · COLHER · food crimes 3 | WHICH ONE IS A CRIME? | WHO HURT YOU CHEF |
+| sáb 9 | v66 · FACA · pães recheados | WHICH BREAD WINS? | LETS GET THIS BREAD | v67 · PRENSA · bagas gigantes | JUICIEST SPLASH? | YOU ARE BERRY SWEET |
+| dom 10 | v68 · CUTELO · real ou bolo 2 (a melancia é real) | WHICH ONE IS NOT CAKE? | I KNEW IT CAKE | v69 · GARFO · panquecas | SWEETEST BITE? | GOOD THINGS TAKE TIME |
+| seg 11 | v70 · FACA QUENTE · macarons gigantes | PICK YOUR MACARON! | LIVE LAUGH LOVE EAT | v71 · MARTELO · geodos de açúcar | RAREST ONE? | YOU ROCK MY WORLD |
+| ter 12 | v72 · COLHER · ovos esquisitos | WOULD YOU EAT IT? | DARE YOU TO EAT | v73 · FACA · real ou bolo 3 (a batata é real) | WHICH ONE IS NOT CAKE? | FAKE IT TILL BAKE |
+| qua 13 | v74 · GARFO · cupcakes | PICK YOUR CUPCAKE! | YOU TAKE THE CAKE | v75 · FACA QUENTE · bolas de chocolate | BEST MELT? | TREAT YOURSELF LIKE CHOCOLATE |
+| qui 14 | v76 · PRENSA · burgers | WHICH BURGER LOSES? | NEVER SKIP BURGER DAY | v77 · COLHER DOURADA · crème brûlée | WHICH CRACK IS BEST? | CRACK A SMILE TODAY |
+| sex 15 | v78 · KATANA · fruta | CLEANEST CUT? | SLICE OF LIFE HACK | v79 · COLHER · slimes | RATE THE SQUISH! 1-10 | RELAX ITS ONLY SLIME |
+| sáb 16 | v80 · GARFO · cheesecakes | PICK YOUR SLICE! | SAY CHEESE AND DIG | v81 · MARTELO · cubos congelados | COLDEST SMASH? | CHILL OUT ITS JANUARY |
+| dom 17 | v82 · CUTELO · bolos pinhata | WHAT'S INSIDE? | SURPRISE YOUR BEST FRIEND | v83 · COLHER · pudins 2 | WHICH ONE WIGGLES BEST? | JIGGLE NOW WORRY LATER |
+| seg 18 | v84 · PRENSA · monstrinhos de gelatina | WHO POPS FIRST? | MONDAY MOOD IN PROGRESS | v85 · FACA · tartes | WHICH PIE WINS? | EASY AS PIE HUMAN |
+| ter 19 | v86 · COLHER DE PAU · bombas de cacau | WHICH BOMB WOULD YOU OPEN? | CRACK OPEN YOUR WEEK | v87 · FACA QUENTE · real ou bolo 4 (a meloa é real) | WHICH ONE IS NOT CAKE? | PLOT TWIST ITS FRUIT |
+| qua 20 | v88 · GARFO · queijo derretido | BEST CHEESE PULL? | IN QUESO OF EMERGENCY | v89 · CUTELO · gomas gigantes | WHICH GUMMY WINS? | BEAR WITH ME TODAY |
+| qui 21 | v90 · FACA · mirror cakes | PRETTIEST SLICE? | MIRROR MIRROR PRETTIEST SLICE | v91 · PRENSA · animais de marshmallow | WHO NEEDS A HUG? | SEND THIS AS A HUG |
+| sex 22 | v92 · FACA · real ou bolo 5 (o kiwi é real) | WHICH ONE IS NOT CAKE? | I AM NOT CAKE | v93 · PRENSA · donuts | BIGGEST JELLY SPLAT? | DONUT WORRY BE HAPPY |
+| sáb 23 | v94 · FACA QUENTE · bolachas recheadas | WHICH COOKIE? | ONE SMART COOKIE HERE | v95 · COLHER · cúpulas de gelatina | WHICH ONE WOULD YOU POKE? | DO NOT POKE JELLY |
+| dom 24 | v96 · GARFO · manteiga de amendoim | CRUNCHY OR SMOOTH? | GO NUTS ITS WEEKEND | v97 · CUTELO · o que está lá dentro 2 | WHAT'S INSIDE? | GUESS WHO PAYS TONIGHT |
+| seg 25 | v98 · COLHER DOURADA · sobremesas de luxo | WHICH ONE COSTS MORE? | THE BILL IS YOURS | v99 · FACA QUENTE · sabonetes | CLEANEST SLICE? | CLEAN YOUR PLATE MONDAY |
+| ter 26 | v100 · FACA · planetas | WHICH PLANET TASTES BEST? | OUT OF THIS WORLD | v101 · GARFO · dumplings | JUICIEST BITE? | YOU ARE MY DUMPLING |
+| qua 27 | v102 · FACA · bolos de chocolate | HOW MANY SLICES? | CHOCOLATE FIXES ALMOST ANYTHING | v103 · PRENSA · fruta gigante | MOST SATISFYING SPLAT? | HAVE A GRAPE DAY |
+| qui 28 | v104 · COLHER · gelado com casca | BEST CRACK? | STAY COOL STAY SWEET | v105 · CUTELO · real ou bolo 6 (a abóbora é real) | WHICH ONE IS NOT CAKE? | ONE MORE SLICE PLEASE |
+| sex 29 | v106 · KATANA · fruta caramelizada | LOUDEST CRUNCH? | FRIDAY IS CRUNCH TIME | v107 · COLHER · food crimes 4 | WHICH ONE IS A CRIME? | TAG THE WORST COOK |
+| sáb 30 | v108 · GARFO · folhados | PICK YOUR PASTRY! | BUTTER LATE THAN NEVER | v109 · MARTELO · corações de chocolate | WHOSE HEART BREAKS? | HANDLE WITH CARE PLEASE |
+| dom 31 | v110 · COLHER DE PAU · sobremesas de café | PICK YOUR COFFEE! | BUT FIRST DESSERT PLEASE | v111 · FACA · adeus janeiro | RATE YOUR JANUARY! 1-10 | BYE JANUARY HELLO FEBRUARY |
+
+## Imagens Facebook 128–187 (legendas e comentários em `fb/hit0ms/engine/jan27.json`)
+128 = 2/1 às 12:00, 129 = 2/1 às 21:00, e assim por diante até à 187 = 31/1 às 21:00. Cada uma tem um ficheiro `-resposta.jpg`.
+Respostas: 128 linha 4 n.º 3 · 129 n.º 6 · 130 8 · 131 C · 132 linha 5 n.º 4 · 133 D · 134 livre · 135 linha 3 n.º 3 · 136 n.º 3 · 137 9 · 138 linha 2 n.º 4 · 139 B · 140 C · 141 linha 6 n.º 2 · 142 D · 143 5 diferenças · 144 linha 4 n.º 5 · 145 7 · 146 n.º 7 · 147 linha 3 n.º 6 · 148 E · 149 livre · 150 linha 2 n.º 6 · 151 B · 152 8 · 153 linha 2 n.º 3 · 154 n.º 1 · 155 C · 156 linha 5 n.º 2 · 157 D · 158 C · 159 9 · 160 linha 6 n.º 4 · 161 n.º 4 · 162 A · 163 linha 2 n.º 1 · 164 livre · 165 6 diferenças · 166 6 · 167 linha 4 n.º 2 · 168 n.º 8 · 169 F · 170 linha 5 n.º 5 · 171 C · 172 7 · 173 linha 3 n.º 2 · 174 livre · 175 n.º 2 · 176 linha 3 n.º 5 · 177 B · 178 5 diferenças · 179 8 · 180 linha 5 n.º 6 · 181 C · 182 A · 183 n.º 5 · 184 E · 185 8 · 186 linha 2 n.º 5 · 187 livre
+
+---
+
 # Hit0Ms — plano variado 18 a 31/12/2026
 
 Pedido do Daniel a 17/12/2026: as publicações estavam muito parecidas e o Instagram sinalizou um Trial Reel como semelhante a conteúdo já publicado. Este plano substitui a semana de teste a partir de 18/12.
