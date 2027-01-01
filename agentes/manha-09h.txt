@@ -5,6 +5,10 @@ CONTAS
 - 2 Factos: Metricool blogId 8058431. Português do Brasil, público com muitas crianças, voz "Gabriel" que o Daniel gera no ElevenLabs.
 Repositório GitHub DyphGH/AiVideos (clona com --depth 1; lê o CLAUDE.md). Tudo o que criares: commit + push para main (git -c user.name=Daniel -c user.email=<email da conta do utilizador>, linhas de atribuição habituais). MP4/imagens entram no repo só para ter URL público (raw.githubusercontent.com/DyphGH/AiVideos/<SHA>/…) para o Metricool.
 
+=== AGENDAR (regra de 01/01/2027, MANDA sobre tudo o que em baixo diz "agenda no Metricool") ===
+Antes de agendar lê agentes/agendar.md. Em resumo: o YouTube da Hit0Ms sai pelo agendador próprio do Daniel (conector Cloudflare, tabela agenda), à mesma hora do resto; Instagram, Facebook e TikTok da Hit0Ms e tudo da 2 Factos continuam no Metricool. No Metricool NÃO ponhas youtube nos posts da Hit0Ms. No ponto 0, vê os dois sítios. Se o conector Cloudflare não estiver disponível, agenda o YouTube no Metricool como antes e avisa o Daniel numa linha.
+=== fim do bloco agendar ===
+
 === PLANO VARIADO A PARTIR DE 18/12/2026 (pedido do Daniel a 17/12: nada repetido; o Instagram sinalizou um Trial Reel como semelhante) ===
 Este bloco MANDA sobre os pontos 0-6 abaixo e sobre o estilo fixo do ESTILO-FB.md. Substitui a semana de teste (13-19/12), que acabou mais cedo. Lê SEMPRE agentes/plano-variado.md e faz a linha do dia (mecânica, objetos, pergunta, imagens).
 A) ANTES DE CRIAR: Metricool getScheduledPosts dos últimos 3 dias (no máximo 3 dias por chamada, senão dá erro de tamanho) + tabela do plano. Se a mecânica, o objeto, o cenário, a pergunta ou o início da legenda coincidir com as regras de não repetição do plano, muda antes de renderizar.

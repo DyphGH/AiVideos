@@ -64,7 +64,7 @@ Cada vez que um formato volta: tema, cores de fundo, objetos e texto da legenda 
 Não voltar a contar pernas, triângulos, quadrados nem "spot the letter" (renderam pouco).
 
 ## Shorts "Secret Letter" (YouTube)
-Um de 3 em 3 ou 4 em 4 dias, em vez de todos os dias: letra 6 a 20/12, 7 a 23/12, 8 a 27/12, 9 a 30/12, última a 3/1.
+Um de 3 em 3 ou 4 em 4 dias, em vez de todos os dias: letra 6 a 20/12, 7 a 23/12, 8 a 27/12, 9 a 30/12, última a 3/1 (21:30, pelo agendador próprio: ver `agentes/agendar.md`).
 
 ## Ocorrências
 (anotar aqui trocas de mecânica, avisos do Instagram e o que rendeu)
