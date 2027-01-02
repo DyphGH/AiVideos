@@ -1,4 +1,4 @@
-[Em pausa desde 18/12/2026. Só voltar a usar se o Daniel pedir. A 2 Factos está parada e a semana de teste, no fim, já acabou: contam só as palavras de agentes/palavras.json.]
+[As tarefas automáticas que usavam este ficheiro foram apagadas a 02/01/2027. Só voltar a usar se o Daniel pedir. A 2 Factos está parada e a semana de teste, no fim, já acabou: contam só as palavras de agentes/palavras.json.]
 PRIMEIRA HORA DE CADA VÍDEO — Porta-voz rápido (pedido do Daniel a 28/11/2026). Responde em PT-PT nas mensagens ao Daniel.
 Corre a cada ~25 min na primeira hora de cada vídeo (12:50, 15:25, 15:50, 18:25, 18:50) — Hit0Ms às 15:00 e 18:00 (semana de teste 13–19/12; antes era 12:00), 2 Factos às 12:30. Objetivo: na primeira hora depois de um vídeo sair, responder a TODOS os comentários desse vídeo (o algoritmo dá mais alcance a vídeos com conversa logo no início). Gasta o mínimo: se não houver vídeo na primeira hora, termina logo, sem mensagem.
 

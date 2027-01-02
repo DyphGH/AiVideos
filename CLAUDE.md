@@ -24,7 +24,7 @@ Juntar depois só a pasta precisa: `git sparse-checkout add /hit0ms/aprox/v97-*/
 - **Hit 0 Ms**: ativo. 2 vídeos por dia (15:00 e 18:00) e 2 imagens no Facebook (12:00 e 21:00).
 - **Milo Zero**: o Daniel pensa passar a conta para o jogo Shuttle Rush (26/12/2026). Confirmar com ele antes de fazer episódios novos.
 - **2 Factos**: parado, o Daniel desistiu (26/12/2026). **Oficina**: parada.
-- As tarefas automáticas das 09:00 e dos comentários estão em pausa. Não as voltar a ligar sem ele pedir.
+- A tarefa automática das 09:00 está em pausa. As três dos comentários foram apagadas a 02/01/2027, a pedido do Daniel. Não voltar a ligar nem criar nenhuma sem ele pedir.
 
 ## Regras de sempre
 - Ver o que já existe antes de criar. O que for novo (código, roteiros, capas, sons) entra com commit + push para `main`.
