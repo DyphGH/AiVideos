@@ -6,7 +6,7 @@ O Daniel está a trocar o Metricool pelo agendador dele, que não se paga: o pro
 
 Esta tabela manda.
 
-**Estado a 01/01/2027:** o ensaio do YouTube passou (envio em privado e apagado). Falta ver o primeiro vídeo a ficar público. Até esta linha ser atualizada, confirmar alguns minutos depois da hora marcada que o `passo` está `publicado`, e avisar o Daniel se não estiver.
+**Estado a 02/01/2027:** YouTube confirmado. O primeiro vídeo a sério (v52, 15:00) ficou público à hora certa e com o primeiro comentário. Instagram e Facebook continuam à espera da publicação da app na Meta.
 
 | Conta | YouTube | Instagram | Facebook | TikTok |
 |---|---|---|---|---|
