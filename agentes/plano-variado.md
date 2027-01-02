@@ -1,6 +1,6 @@
 # Hit0Ms — plano de janeiro de 2027 (2 a 31/1)
 
-Feito a 1/1/2027 a pedido do Daniel ("vídeos e posts do Facebook para o resto do mês, e formas de prender mais o público"). **Substitui as tabelas de dezembro** (em baixo só ficam como histórico). Está tudo feito e agendado: a tarefa das 09:00 só confirma e copia as palavras do dia (`agentes/palavras-2027-01-DD.json`).
+Feito a 1/1/2027 a pedido do Daniel ("vídeos e posts do Facebook para o resto do mês, e formas de prender mais o público"). **Substitui as tabelas de dezembro** (em baixo só ficam como histórico). **Tudo feito, agendado e conferido a 2/1/2027**: 60 vídeos (Metricool: Instagram, Facebook e TikTok; agendador próprio: YouTube) e 60 imagens no Facebook. Palavras de cada dia em `agentes/palavras-2027-01-DD.json`.
 
 ## O que os números de dezembro mostraram (Metricool, 10/12 a 1/1)
 - Facebook: os reels com 40 a 57 mil views são quase todos **talher ou faca a entrar em comida com recheio**. Quedas, balões, líquidos a transbordar e objetos que não são comida ficam entre 300 e 1700.
@@ -12,7 +12,7 @@ Feito a 1/1/2027 a pedido do Daniel ("vídeos e posts do Facebook para o resto d
 2. Uma família de 4 por vídeo, comida grande, câmara a aproximar-se do recheio no corte.
 3. Nível 1 mais lento (1,6 s); `mktl.py vNN 1.6 1.2 0.85 0.6 --fast`. 0ms nos frames 74, 156, 227 e 290.
 4. **As 4 pausas formam uma mensagem de 4 palavras** (os espaços aparecem no cartão): quem apanha uma quer as outras.
-5. Séries que voltam: REAL OR CAKE? (1 em 4 não é bolo; 6 episódios), FOOD CRIMES, WHAT'S INSIDE?
+5. Séries que voltam: REAL OR CAKE? (1 em 4 não é bolo; 6 episódios; o que não é bolo nunca é o n.º 4, porque o vídeo abre com o corte do n.º 4 e estragava a surpresa), FOOD CRIMES, WHAT'S INSIDE?
 6. A mesma ferramenta nunca nos dois vídeos do dia; a mesma comida só volta com sabores e cenário novos.
 7. Facebook: **2 imagens por dia (12:00 e 21:00)**, só formatos visuais, com as comidas 3D dos vídeos.
 8. YouTube sai pelo agendador próprio, Instagram + Facebook + TikTok pelo Metricool (`agentes/agendar.md`).
